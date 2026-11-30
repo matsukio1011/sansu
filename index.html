@@ -116,7 +116,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-0">
+  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-0">
 
     <!-- Title & Instruction -->
     <div class="text-center mb-4 shrink-0">
@@ -124,12 +124,12 @@
         <span>どの算数トレーニングを始めますか？</span>
       </h2>
       <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">8</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
+        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">9</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
       </p>
     </div>
 
-    <!-- App Cards Grid (8 Cards) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-3 w-full shrink-0 animate-pop">
+    <!-- App Cards Grid (9 Cards) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-3 w-full shrink-0 animate-pop">
 
       <!-- APP 1: 分数・整数マスター -->
       <a href="seisubunsu.html" id="cardSeisubunsu" class="app-card group glass-card rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-orange-500 dark:hover:border-orange-500 shadow-md hover:shadow-xl hover:shadow-orange-500/10 p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden cursor-pointer">
@@ -427,6 +427,43 @@
         </div>
       </a>
 
+      <!-- APP 9: 分数・倍 フラッシュカード -->
+      <a href="flashcard.html" id="cardFlashcard" class="app-card group glass-card rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-500 shadow-md hover:shadow-xl hover:shadow-blue-500/10 p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden cursor-pointer">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-base sm:text-lg shadow-inner group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-clone"></i>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+              A × □ ＝ B
+            </span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-blue-600 group-hover:text-white text-slate-500 dark:text-slate-300 font-mono font-black text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors shadow-xs">
+              9
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-1 mb-2.5">
+          <h3 class="text-sm sm:text-base font-black tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center gap-1.5">
+            <span>分数・倍 フラッシュカード</span>
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+            かけ算の□を瞬時に分数でつかむ！1桁・2桁の選択や自動めくり、復習マーク対応。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1 mb-3">
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">1桁・2桁</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">上下分数</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">自動めくり</span>
+        </div>
+
+        <div class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 group-hover:from-blue-700 group-hover:to-indigo-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition-all">
+          <span>カードへ</span>
+          <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+
     </div>
 
   </main>
@@ -437,10 +474,10 @@
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-700 dark:text-slate-300">算数トレーニング道場</span>
         <span>•</span>
-        <span>全8アプリ収録</span>
+        <span>全9アプリ収録</span>
       </div>
       <div class="text-[11px] text-slate-400">
-        キーボードショートカット対応 (1〜8 / 矢印 / Enter / F)
+        キーボードショートカット対応 (1〜9 / 矢印 / Enter / F)
       </div>
     </div>
   </footer>
@@ -455,6 +492,7 @@
       cardDopaBaisuu: document.getElementById('cardDopaBaisuu'),
       cardWariai: document.getElementById('cardWariai'),
       cardTani: document.getElementById('cardTani'),
+      cardFlashcard: document.getElementById('cardFlashcard'),
       themeToggleBtn: document.getElementById('themeToggleBtn'),
       themeIcon: document.getElementById('themeIcon'),
       fullscreenToggleBtn: document.getElementById('fullscreenToggleBtn'),
@@ -470,7 +508,8 @@
       el.cardHayasa,
       el.cardDopaBaisuu,
       el.cardWariai,
-      el.cardTani
+      el.cardTani,
+      el.cardFlashcard
     ];
 
     function updateCardFocus() {
@@ -534,7 +573,7 @@
       document.addEventListener('MSFullscreenChange', updateFullscreenUI);
     }
 
-    // Keyboard Navigation: 1-8, ArrowLeft, ArrowRight, Enter, F
+    // Keyboard Navigation: 1-9, ArrowLeft, ArrowRight, Enter, F
     window.addEventListener('keydown', (e) => {
       if (e.key === '1') {
         e.preventDefault();
@@ -560,6 +599,9 @@
       } else if (e.key === '8') {
         e.preventDefault();
         window.location.href = 'tani.html';
+      } else if (e.key === '9') {
+        e.preventDefault();
+        window.location.href = 'flashcard.html';
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         selectedIndex = (selectedIndex - 1 + cards.length) % cards.length;

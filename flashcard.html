@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>かけ算・分数フラッシュカード | 算数トレーニング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-glow-1: rgba(56, 189, 248, 0.12);
+      --bg-glow-2: rgba(245, 158, 11, 0.10);
+      --surface: #0f172a;
+      --surface-elevated: #162033;
+      --surface-card-front: #111c33;
+      --surface-card-back: #0f1f2e;
+      --surface-pill: #1e293b;
+      --surface-hover: #26354d;
+      --border: #283548;
+      --border-strong: #3b4f6b;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --answer: #fbbf24;
+      --answer-soft: rgba(251, 191, 36, 0.15);
+      --answer-border: rgba(251, 191, 36, 0.45);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --star: #f59e0b;
+      --shadow-card: 0 24px 60px -15px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.12);
+      --kbd-bg: #1e293b;
+      --kbd-border: #334155;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-glow-1: rgba(14, 165, 233, 0.10);
+      --bg-glow-2: rgba(245, 158, 11, 0.10);
+      --surface: #ffffff;
+      --surface-elevated: #f8fafc;
+      --surface-card-front: #ffffff;
+      --surface-card-back: #f8fafc;
+      --surface-pill: #e2e8f0;
+      --surface-hover: #cbd5e1;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #0284c7;
+      --accent-strong: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --answer: #d97706;
+      --answer-soft: rgba(217, 119, 6, 0.12);
+      --answer-border: rgba(217, 119, 6, 0.40);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --star: #d97706;
+      --shadow-card: 0 20px 50px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --kbd-bg: #e2e8f0;
+      --kbd-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "M PLUS Rounded 1c", "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--bg-glow-1), transparent 45%),
+        radial-gradient(circle at 82% 80%, var(--bg-glow-2), transparent 45%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== HEADER ==================== */
+    .header {
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-pill);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 900;
+    }
+
+    .review-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .review-toggle-btn:hover {
+      border-color: var(--star);
+      color: var(--text);
+    }
+
+    .review-toggle-btn.active,
+    .review-toggle-btn.is-active {
+      background: var(--answer-soft);
+      border-color: var(--star);
+      color: var(--answer);
+    }
+
+    #fullscreenBtn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .auto-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .auto-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .auto-btn:hover {
+      color: var(--text);
+    }
+
+    .auto-btn.active {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    [data-theme="light"] .auto-btn.active {
+      color: #ffffff;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .icon-btn.is-active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ==================== MAIN STAGE ==================== */
+    .main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px 12px;
+      gap: 12px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      padding: 9px 16px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-pill);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+    }
+
+    [data-theme="light"] .seg-btn.active {
+      color: #ffffff;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+    }
+
+    /* ==================== FLASHCARD ==================== */
+    .stage-center {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+    }
+
+    .card-scene {
+      width: min(880px, 92vw);
+      height: clamp(300px, 59vh, 520px);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-inner.no-anim {
+      transition: none !important;
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 32px;
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: linear-gradient(160deg, var(--surface-card-front), var(--surface));
+      border: 2px solid var(--border-strong);
+    }
+
+    .card-back {
+      background: linear-gradient(160deg, var(--surface-card-back), var(--surface));
+      border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: rotateY(180deg);
+    }
+
+    .auto-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .auto-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--answer));
+      transition: width 0.05s linear;
+    }
+
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .side-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .side-tag-front {
+      background: var(--surface-pill);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .side-tag-back {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pattern-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .star-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn:hover {
+      border-color: var(--star);
+      color: var(--star);
+      transform: scale(1.06);
+    }
+
+    .star-btn.starred {
+      background: var(--answer-soft);
+      border-color: var(--star);
+      color: var(--star);
+    }
+
+    /* Card Center Expressions */
+    .card-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2.2vh, 24px);
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    .formula-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 0.28em;
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .formula-row.is-two-digit {
+      font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+    }
+
+    .card-back .formula-row {
+      font-size: clamp(2.0rem, min(4.6vw, 6.0vh), 4.0rem);
+    }
+
+    .card-back .formula-row.is-two-digit {
+      font-size: clamp(1.9rem, min(4.3vw, 5.6vh), 3.7rem);
+    }
+
+    .card-back .formula-row.has-reduced {
+      font-size: clamp(1.75rem, min(3.7vw, 5.0vh), 3.2rem);
+    }
+
+    .meaning-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 0.22em;
+      font-size: clamp(1.65rem, min(3.6vw, 4.7vh), 3.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-secondary);
+    }
+
+    .meaning-row.is-two-digit {
+      font-size: clamp(1.55rem, min(3.4vw, 4.4vh), 2.9rem);
+    }
+
+    .unknown-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.15em;
+      height: 1.15em;
+      border: 0.08em solid var(--accent);
+      border-radius: 0.16em;
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.15);
+      vertical-align: middle;
+    }
+
+    .op-symbol {
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .num-highlight-a {
+      color: var(--text);
+    }
+
+    .num-highlight-b {
+      color: var(--text);
+    }
+
+    /* Fraction: NO slash, numerator and denominator strictly SAME size (1em) as surrounding text */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.08em;
+      line-height: 1.0;
+      font-size: 1em;
+    }
+
+    .frac-num,
+    .frac-den {
+      display: block;
+      font-size: 1em;
+      font-weight: 900;
+      padding: 0 0.22em;
+      min-width: 1.15em;
+      text-align: center;
+    }
+
+    .frac-num {
+      border-bottom: 0.075em solid currentColor;
+      padding-bottom: 0.04em;
+    }
+
+    .frac-den {
+      padding-top: 0.05em;
+    }
+
+    .answer-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--answer);
+      background: var(--answer-soft);
+      border: 2px solid var(--answer-border);
+      border-radius: 16px;
+      padding: 0.06em 0.20em;
+    }
+
+    .reduced-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22em;
+      color: var(--green);
+      margin-left: 0.15em;
+    }
+
+    .reduced-badge {
+      font-size: 0.38em;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
+      border-radius: 999px;
+      padding: 0.25em 0.7em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .card-bottom-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ==================== ACTION BAR ==================== */
+    .action-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .action-btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: transparent;
+      color: #ffffff;
+      min-width: 200px;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28);
+    }
+
+    .action-btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #38bdf8, #3b82f6);
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.36);
+    }
+
+    .action-btn-next {
+      background: var(--surface-elevated);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      color: var(--accent);
+      min-width: 170px;
+    }
+
+    .action-btn-next:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .action-btn-star.starred {
+      background: var(--answer-soft);
+      border-color: var(--star);
+      color: var(--answer);
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 20px;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 75%, transparent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kbd-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Compact height support for 720p / 768p laptops */
+    @media (max-height: 760px) {
+      .header { height: 50px; }
+      .main { padding: 8px 20px 8px; gap: 8px; }
+      .controls-bar { padding: 7px 14px; }
+      .card-scene { height: clamp(260px, 56vh, 450px); }
+      .card-face { padding: 14px 26px; }
+      .action-btn { padding: 9px 18px; font-size: 0.9rem; }
+      .footer { height: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-left">
+      <a href="index.html" class="back-link" title="アプリ選択ポータルへ戻る">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>ポータル</span>
+      </a>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+        </div>
+        <h1 class="brand-title">分数・倍 フラッシュカード</h1>
+        <span class="brand-badge">□ ＝ 分数</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="stat-pill" title="めくった枚数">
+        <span>学習</span>
+        <strong id="countDisplay">1</strong>
+        <span>枚目</span>
+      </div>
+
+      <button id="reviewModeBtn" class="review-toggle-btn" title="★マークしたカードだけを復習 [R]">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>復習</span>
+        <strong id="starCountDisplay">0</strong>
+      </button>
+
+      <div class="auto-group" title="自動めくり設定 [A]">
+        <button class="auto-btn active" data-auto="0">手動</button>
+        <button class="auto-btn" data-auto="2000">2秒</button>
+        <button class="auto-btn" data-auto="3500">3.5秒</button>
+        <button class="auto-btn" data-auto="5000">5秒</button>
+      </div>
+
+      <button id="themeToggleBtn" class="icon-btn" title="ダーク・ライト切替 [T]">
+        <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <button id="fullscreenBtn" class="review-toggle-btn" title="全画面表示切替 [F]">
+        <svg id="fsEnterIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        <svg id="fsExitIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+        <span id="fsLabel">全画面</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="main">
+
+    <!-- 桁数・出題設定バー -->
+    <section class="controls-bar" aria-label="出題設定">
+      <div class="control-group">
+        <span class="control-label">左の数</span>
+        <div class="seg-group" id="digitsAGroup">
+          <button class="seg-btn active" data-digits-a="1">1桁</button>
+          <button class="seg-btn" data-digits-a="2">2桁</button>
+          <button class="seg-btn" data-digits-a="mix">1・2桁</button>
+        </div>
+      </div>
+
+      <div class="divider-v" aria-hidden="true"></div>
+
+      <div class="control-group">
+        <span class="control-label">右の数</span>
+        <div class="seg-group" id="digitsBGroup">
+          <button class="seg-btn active" data-digits-b="1">1桁</button>
+          <button class="seg-btn" data-digits-b="2">2桁</button>
+          <button class="seg-btn" data-digits-b="mix">1・2桁</button>
+        </div>
+      </div>
+
+      <div class="divider-v" aria-hidden="true"></div>
+
+      <div class="control-group">
+        <span class="control-label">出題タイプ</span>
+        <div class="seg-group" id="modeGroup">
+          <button class="seg-btn active" data-mode="coprime">約分なし</button>
+          <button class="seg-btn" data-mode="fraction">約分あり</button>
+          <button class="seg-btn" data-mode="all">すべて</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- フラッシュカード本体 -->
+    <section class="stage-center">
+      <div class="card-scene" id="cardScene" role="button" tabindex="0" aria-label="フラッシュカード。クリックまたはスペースキーで裏返します">
+        <div class="card-inner" id="cardInner">
+
+          <!-- 表面：問題 -->
+          <div class="card-face card-front">
+            <div class="auto-progress-track"><div class="auto-progress-fill" id="progressFront"></div></div>
+            <div class="card-top-bar">
+              <span class="side-tag side-tag-front">問題（表）</span>
+              <div class="card-top-right">
+                <span class="pattern-tag" id="patternTagFront">1桁 × □ ＝ 1桁</span>
+                <button type="button" class="star-btn" id="starBtnFront" title="あとで復習リストに追加 [S]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body" id="frontBody">
+              <!-- JSで描画 -->
+            </div>
+
+            <div class="card-bottom-hint">
+              クリック または Space ・ Enter で答えを見る
+            </div>
+          </div>
+
+          <!-- 裏面：答えと意味 -->
+          <div class="card-face card-back">
+            <div class="auto-progress-track"><div class="auto-progress-fill" id="progressBack"></div></div>
+            <div class="card-top-bar">
+              <span class="side-tag side-tag-back">答えと意味（裏）</span>
+              <div class="card-top-right">
+                <span class="pattern-tag" id="patternTagBack">1桁 × □ ＝ 1桁</span>
+                <button type="button" class="star-btn" id="starBtnBack" title="あとで復習リストに追加 [S]">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body" id="backBody">
+              <!-- JSで描画 -->
+            </div>
+
+            <div class="card-bottom-hint">
+              クリック または Space で表に戻る ・ → キーで次のカードへ
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 操作ボタン -->
+    <section class="action-bar" aria-label="カード操作">
+      <button type="button" class="action-btn" id="prevBtn" disabled>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>前のカード</span>
+      </button>
+
+      <button type="button" class="action-btn action-btn-primary" id="flipBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span id="flipBtnLabel">答えを見る</span>
+      </button>
+
+      <button type="button" class="action-btn action-btn-star" id="starActionBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="starActionLabel">復習マーク</span>
+      </button>
+
+      <button type="button" class="action-btn action-btn-next" id="nextBtn">
+        <span>次のカード</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <span class="kbd-item"><kbd>Space</kbd> / <kbd>Enter</kbd> めくる</span>
+    <span class="kbd-item"><kbd>→</kbd> / <kbd>N</kbd> 次へ</span>
+    <span class="kbd-item"><kbd>←</kbd> / <kbd>P</kbd> 前へ</span>
+    <span class="kbd-item"><kbd>S</kbd> 復習マーク</span>
+    <span class="kbd-item"><kbd>A</kbd> 自動切替</span>
+    <span class="kbd-item"><kbd>T</kbd> テーマ</span>
+    <span class="kbd-item"><kbd>F</kbd> 全画面</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const state = {
+        digitsA: '1',       // '1' | '2' | 'mix'
+        digitsB: '1',       // '1' | '2' | 'mix'
+        mode: 'coprime',    // 'coprime' | 'fraction' | 'all'
+        isFlipped: false,
+        history: [],        // { a, b }
+        historyIndex: -1,
+        seenCount: 0,
+        starred: [],        // [{ a, b }]
+        reviewOnly: false,
+        reviewCursor: 0,
+        autoMs: 0,
+        autoTimerId: null,
+        autoProgressId: null,
+        autoStepStart: 0
+      };
+
+      const el = {
+        cardScene: document.getElementById('cardScene'),
+        cardInner: document.getElementById('cardInner'),
+        frontBody: document.getElementById('frontBody'),
+        backBody: document.getElementById('backBody'),
+        patternTagFront: document.getElementById('patternTagFront'),
+        patternTagBack: document.getElementById('patternTagBack'),
+        starBtnFront: document.getElementById('starBtnFront'),
+        starBtnBack: document.getElementById('starBtnBack'),
+        starActionBtn: document.getElementById('starActionBtn'),
+        starActionLabel: document.getElementById('starActionLabel'),
+        prevBtn: document.getElementById('prevBtn'),
+        flipBtn: document.getElementById('flipBtn'),
+        flipBtnLabel: document.getElementById('flipBtnLabel'),
+        nextBtn: document.getElementById('nextBtn'),
+        countDisplay: document.getElementById('countDisplay'),
+        starCountDisplay: document.getElementById('starCountDisplay'),
+        reviewModeBtn: document.getElementById('reviewModeBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSun: document.getElementById('themeIconSun'),
+        themeIconMoon: document.getElementById('themeIconMoon'),
+        fullscreenBtn: document.getElementById('fullscreenBtn'),
+        fsEnterIcon: document.getElementById('fsEnterIcon'),
+        fsExitIcon: document.getElementById('fsExitIcon'),
+        fsLabel: document.getElementById('fsLabel'),
+        progressFront: document.getElementById('progressFront'),
+        progressBack: document.getElementById('progressBack'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1800);
+      }
+
+      function gcd(x, y) {
+        let a = Math.abs(x);
+        let b = Math.abs(y);
+        while (b !== 0) {
+          const t = a % b;
+          a = b;
+          b = t;
+        }
+        return a;
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRange(digitsSetting, isLeft) {
+        let d = digitsSetting;
+        if (d === 'mix') {
+          d = Math.random() < 0.5 ? '1' : '2';
+        }
+        if (d === '1') {
+          return isLeft ? [2, 9] : [1, 9];
+        }
+        return [10, 99];
+      }
+
+      function isValidPair(a, b, mode) {
+        if (a === b) return false;
+        if (a <= 1) return false;
+        const g = gcd(a, b);
+        if (mode === 'coprime') {
+          return g === 1;
+        }
+        if (mode === 'fraction') {
+          return b % a !== 0;
+        }
+        return true;
+      }
+
+      function generateCard(prevCard) {
+        if (state.reviewOnly && state.starred.length > 0) {
+          const idx = state.reviewCursor % state.starred.length;
+          state.reviewCursor = (idx + 1) % state.starred.length;
+          return { ...state.starred[idx] };
+        }
+
+        for (let i = 0; i < 400; i++) {
+          const [minA, maxA] = pickRange(state.digitsA, true);
+          const [minB, maxB] = pickRange(state.digitsB, false);
+          const a = randInt(minA, maxA);
+          const b = randInt(minB, maxB);
+          if (!isValidPair(a, b, state.mode)) continue;
+          if (prevCard && prevCard.a === a && prevCard.b === b) continue;
+          return { a, b };
+        }
+
+        // フォールバック
+        const [minA, maxA] = pickRange(state.digitsA, true);
+        const [minB, maxB] = pickRange(state.digitsB, false);
+        const a = randInt(minA, maxA);
+        let b = randInt(minB, maxB);
+        if (a === b) b = b < maxB ? b + 1 : b - 1;
+        return { a, b };
+      }
+
+      function createFractionHTML(num, den) {
+        return `<span class="frac" aria-label="${den}分の${num}"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+
+      function digitLabel(val) {
+        if (val === '1') return '1桁';
+        if (val === '2') return '2桁';
+        return '1・2桁';
+      }
+
+      function cardKey(card) {
+        return `${card.a}x${card.b}`;
+      }
+
+      function isStarred(card) {
+        if (!card) return false;
+        const key = cardKey(card);
+        return state.starred.some(c => cardKey(c) === key);
+      }
+
+      function updateStarUI() {
+        const card = state.history[state.historyIndex];
+        const active = isStarred(card);
+
+        [el.starBtnFront, el.starBtnBack, el.starActionBtn].forEach(btn => {
+          btn.classList.toggle('starred', active);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
+        });
+        el.starActionLabel.textContent = active ? 'マーク済み' : '復習マーク';
+        el.starCountDisplay.textContent = state.starred.length;
+      }
+
+      function renderCard(card, animateReset = true) {
+        const { a, b } = card;
+        const twoDigit = a >= 10 || b >= 10;
+        const g = gcd(a, b);
+        const isInt = b % a === 0;
+        const canReduce = !isInt && g > 1;
+        const redNum = b / g;
+        const redDen = a / g;
+
+        const tagText = `${a >= 10 ? '2桁' : '1桁'} × □ ＝ ${b >= 10 ? '2桁' : '1桁'}`;
+        el.patternTagFront.textContent = tagText;
+        el.patternTagBack.textContent = tagText;
+
+        const sizeCls = twoDigit ? ' is-two-digit' : '';
+
+        // 表面：3 × □ = 2
+        el.frontBody.innerHTML = `
+          <div class="formula-row${sizeCls}">
+            <span class="num-highlight-a">${a}</span>
+            <span class="op-symbol">×</span>
+            <span class="unknown-box" aria-label="四角"></span>
+            <span class="op-symbol">＝</span>
+            <span class="num-highlight-b">${b}</span>
+          </div>
+        `;
+
+        // 裏面：
+        // 1行目: 3 × [2/3] = 2（約分可なら右に約分表示、整数なら整数表示）
+        // 2行目: 3 の [2/3] 倍 は 2
+        let answerChipHTML = '';
+        let reducedHTML = '';
+        let meaningFractionHTML = '';
+
+        if (isInt) {
+          const intVal = b / a;
+          answerChipHTML = `<span class="answer-chip">${intVal}</span>`;
+          reducedHTML = `<span class="reduced-inline"><span class="reduced-badge">分数では</span>${createFractionHTML(b, a)}</span>`;
+          meaningFractionHTML = `<span class="answer-chip">${intVal}</span>`;
+        } else {
+          answerChipHTML = `<span class="answer-chip">${createFractionHTML(b, a)}</span>`;
+          if (canReduce) {
+            reducedHTML = `<span class="reduced-inline"><span class="reduced-badge">約分</span>${createFractionHTML(redNum, redDen)}</span>`;
+            meaningFractionHTML = `<span class="answer-chip">${createFractionHTML(redNum, redDen)}</span>`;
+          } else {
+            meaningFractionHTML = `<span class="answer-chip">${createFractionHTML(b, a)}</span>`;
+          }
+        }
+
+        const extraCls = (canReduce || isInt) ? ' has-reduced' : '';
+
+        el.backBody.innerHTML = `
+          <div class="formula-row${sizeCls}${extraCls}">
+            <span class="num-highlight-a">${a}</span>
+            <span class="op-symbol">×</span>
+            ${answerChipHTML}
+            <span class="op-symbol">＝</span>
+            <span class="num-highlight-b">${b}</span>
+            ${reducedHTML}
+          </div>
+          <div class="meaning-row${sizeCls}">
+            <span>${a}</span>
+            <span>の</span>
+            ${meaningFractionHTML}
+            <span>倍</span>
+            <span>は</span>
+            <span>${b}</span>
+          </div>
+        `;
+
+        if (animateReset && state.isFlipped) {
+          el.cardInner.classList.add('no-anim');
+          state.isFlipped = false;
+          el.cardInner.classList.remove('is-flipped');
+          void el.cardInner.offsetWidth;
+          el.cardInner.classList.remove('no-anim');
+        } else {
+          el.cardInner.classList.toggle('is-flipped', state.isFlipped);
+        }
+
+        el.flipBtnLabel.textContent = state.isFlipped ? '問題に戻る' : '答えを見る';
+        el.prevBtn.disabled = state.historyIndex <= 0;
+        el.countDisplay.textContent = state.seenCount;
+        updateStarUI();
+      }
+
+      function flipCard(forceState = null) {
+        const nextFlip = forceState === null ? !state.isFlipped : forceState;
+        if (nextFlip === state.isFlipped) return;
+        state.isFlipped = nextFlip;
+        el.cardInner.classList.toggle('is-flipped', state.isFlipped);
+        el.flipBtnLabel.textContent = state.isFlipped ? '問題に戻る' : '答えを見る';
+        restartAutoCycle();
+      }
+
+      function goNextCard() {
+        if (state.historyIndex < state.history.length - 1) {
+          state.historyIndex++;
+        } else {
+          const prev = state.history[state.historyIndex] || null;
+          const next = generateCard(prev);
+          state.history.push(next);
+          state.historyIndex = state.history.length - 1;
+          state.seenCount++;
+        }
+        state.isFlipped = false;
+        renderCard(state.history[state.historyIndex], true);
+        restartAutoCycle();
+      }
+
+      function goPrevCard() {
+        if (state.historyIndex <= 0) return;
+        state.historyIndex--;
+        state.isFlipped = false;
+        renderCard(state.history[state.historyIndex], true);
+        restartAutoCycle();
+      }
+
+      function resetAndNext() {
+        state.history = [];
+        state.historyIndex = -1;
+        state.isFlipped = false;
+        const first = generateCard(null);
+        state.history.push(first);
+        state.historyIndex = 0;
+        state.seenCount++;
+        renderCard(first, true);
+        restartAutoCycle();
+      }
+
+      function toggleStar() {
+        const card = state.history[state.historyIndex];
+        if (!card) return;
+        const key = cardKey(card);
+        const idx = state.starred.findIndex(c => cardKey(c) === key);
+        if (idx >= 0) {
+          state.starred.splice(idx, 1);
+          showToast('復習マークを外しました');
+          if (state.reviewOnly && state.starred.length === 0) {
+            state.reviewOnly = false;
+            el.reviewModeBtn.classList.remove('active');
+            showToast('復習カードが0枚になったため通常モードに戻りました');
+            resetAndNext();
+            return;
+          }
+        } else {
+          state.starred.push({ ...card });
+          showToast('復習リストに追加しました ★');
+        }
+        updateStarUI();
+      }
+
+      // ==================== AUTO PLAY ====================
+      function clearAutoTimers() {
+        if (state.autoTimerId) {
+          clearTimeout(state.autoTimerId);
+          state.autoTimerId = null;
+        }
+        if (state.autoProgressId) {
+          cancelAnimationFrame(state.autoProgressId);
+          state.autoProgressId = null;
+        }
+        el.progressFront.style.width = '0%';
+        el.progressBack.style.width = '0%';
+      }
+
+      function restartAutoCycle() {
+        clearAutoTimers();
+        if (state.autoMs <= 0) return;
+
+        state.autoStepStart = performance.now();
+        const duration = state.autoMs;
+
+        function tick(now) {
+          if (state.autoMs <= 0) return;
+          const elapsed = now - state.autoStepStart;
+          const pct = Math.min(100, (elapsed / duration) * 100);
+          if (state.isFlipped) {
+            el.progressBack.style.width = `${pct}%`;
+          } else {
+            el.progressFront.style.width = `${pct}%`;
+          }
+          if (pct < 100) {
+            state.autoProgressId = requestAnimationFrame(tick);
+          }
+        }
+        state.autoProgressId = requestAnimationFrame(tick);
+
+        state.autoTimerId = setTimeout(() => {
+          if (!state.isFlipped) {
+            flipCard(true);
+          } else {
+            goNextCard();
+          }
+        }, duration);
+      }
+
+      function setAutoSpeed(ms) {
+        state.autoMs = ms;
+        document.querySelectorAll('.auto-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.auto) === ms);
+        });
+        if (ms > 0) {
+          showToast(`自動めくり: ${(ms / 1000).toFixed(ms % 1000 === 0 ? 0 : 1)}秒`);
+          restartAutoCycle();
+        } else {
+          showToast('自動めくり: 手動');
+          clearAutoTimers();
+        }
+      }
+
+      // ==================== THEME & FULLSCREEN ====================
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        el.themeIconSun.style.display = isDark ? 'block' : 'none';
+        el.themeIconMoon.style.display = isDark ? 'none' : 'block';
+        try {
+          localStorage.setItem('flashcard_theme', theme);
+        } catch (e) {}
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      }
+
+      function isFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      }
+
+      function updateFullscreenUI() {
+        const fs = isFullscreen();
+        el.fsEnterIcon.style.display = fs ? 'none' : 'block';
+        el.fsExitIcon.style.display = fs ? 'block' : 'none';
+        el.fsLabel.textContent = fs ? '解除' : '全画面';
+        el.fullscreenBtn.classList.toggle('is-active', fs);
+        el.fullscreenBtn.title = fs ? '全画面表示を解除 [Esc / F]' : '全画面表示 [F]';
+      }
+
+      function toggleFullscreen() {
+        try {
+          if (!isFullscreen()) {
+            const docEl = document.documentElement;
+            if (docEl.requestFullscreen) {
+              docEl.requestFullscreen().catch(() => {});
+            } else if (docEl.webkitRequestFullscreen) {
+              docEl.webkitRequestFullscreen();
+            } else if (docEl.msRequestFullscreen) {
+              docEl.msRequestFullscreen();
+            }
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen().catch(() => {});
+            } else if (document.webkitExitFullscreen) {
+              document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) {
+              document.msExitFullscreen();
+            }
+          }
+        } catch (e) {}
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      el.cardScene.addEventListener('click', (e) => {
+        if (e.target.closest('.star-btn')) return;
+        flipCard();
+      });
+
+      [el.starBtnFront, el.starBtnBack, el.starActionBtn].forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleStar();
+        });
+      });
+
+      el.flipBtn.addEventListener('click', () => flipCard());
+      el.nextBtn.addEventListener('click', goNextCard);
+      el.prevBtn.addEventListener('click', goPrevCard);
+
+      el.reviewModeBtn.addEventListener('click', () => {
+        if (!state.reviewOnly && state.starred.length === 0) {
+          showToast('まずは★ボタンで復習したいカードをマークしてください');
+          return;
+        }
+        state.reviewOnly = !state.reviewOnly;
+        el.reviewModeBtn.classList.toggle('active', state.reviewOnly);
+        showToast(state.reviewOnly ? '復習モード（★のみ出題）' : '通常モードに戻りました');
+        resetAndNext();
+      });
+
+      document.getElementById('digitsAGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.digitsA = btn.dataset.digitsA;
+        document.querySelectorAll('#digitsAGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.reviewOnly) {
+          state.reviewOnly = false;
+          el.reviewModeBtn.classList.remove('active');
+        }
+        resetAndNext();
+      });
+
+      document.getElementById('digitsBGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.digitsB = btn.dataset.digitsB;
+        document.querySelectorAll('#digitsBGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.reviewOnly) {
+          state.reviewOnly = false;
+          el.reviewModeBtn.classList.remove('active');
+        }
+        resetAndNext();
+      });
+
+      document.getElementById('modeGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('#modeGroup .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        if (state.reviewOnly) {
+          state.reviewOnly = false;
+          el.reviewModeBtn.classList.remove('active');
+        }
+        resetAndNext();
+      });
+
+      document.querySelector('.auto-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('.auto-btn');
+        if (!btn) return;
+        setAutoSpeed(Number(btn.dataset.auto));
+      });
+
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.fullscreenBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', updateFullscreenUI);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+      document.addEventListener('msfullscreenchange', updateFullscreenUI);
+
+      // ボタンクリック後にフォーカスを残さない（Space/Enterでカードめくりが二重反応しないように）
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (btn) btn.blur();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        const key = e.key;
+        if (key === ' ' || key === 'Enter') {
+          e.preventDefault();
+          flipCard();
+        } else if (key === 'ArrowRight' || key === 'n' || key === 'N') {
+          e.preventDefault();
+          goNextCard();
+        } else if (key === 'ArrowLeft' || key === 'p' || key === 'P') {
+          e.preventDefault();
+          goPrevCard();
+        } else if (key === 's' || key === 'S') {
+          e.preventDefault();
+          toggleStar();
+        } else if (key === 'f' || key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (key === 't' || key === 'T') {
+          e.preventDefault();
+          toggleTheme();
+        } else if (key === 'r' || key === 'R') {
+          e.preventDefault();
+          el.reviewModeBtn.click();
+        } else if (key === 'a' || key === 'A') {
+          e.preventDefault();
+          const speeds = [0, 2000, 3500, 5000];
+          const nextIdx = (speeds.indexOf(state.autoMs) + 1) % speeds.length;
+          setAutoSpeed(speeds[nextIdx]);
+        }
+      });
+
+      // ==================== INIT ====================
+      // デフォルトはダークモード（ユーザー指定）
+      let initialTheme = 'dark';
+      try {
+        const saved = localStorage.getItem('flashcard_theme');
+        if (saved === 'light' || saved === 'dark') {
+          initialTheme = saved;
+        }
+      } catch (e) {}
+      applyTheme(initialTheme);
+      updateFullscreenUI();
+      resetAndNext();
+    })();
+  </script>
+</body>
+</html>
