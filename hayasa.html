@@ -54,6 +54,189 @@
     .correct-glow {
       animation: pulseGlow 0.5s ease-in-out;
     }
+    .pdf-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .pdf-scroll::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 9999px;
+    }
+    .pdf-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.5);
+      border-radius: 9999px;
+    }
+    .pdf-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.8);
+    }
+    #printContainer {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        width: auto !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body > *:not(#printContainer) {
+        display: none !important;
+      }
+      #printContainer {
+        display: block !important;
+        width: 100%;
+        color: #111827;
+        background: #ffffff;
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      }
+      .print-page {
+        width: 100%;
+        min-height: 268mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        break-after: page;
+        padding: 2mm 0;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 3.5mm;
+        border-bottom: 1.8px solid #111827;
+        margin-bottom: 4mm;
+      }
+      .print-head-title {
+        font-size: 15pt;
+        font-weight: 800;
+        color: #111827;
+      }
+      .print-head-title.is-ans {
+        color: #dc2626;
+      }
+      .print-head-meta {
+        font-size: 9pt;
+        font-weight: 700;
+        color: #374151;
+        margin-top: 1.5mm;
+      }
+      .print-head-right {
+        font-size: 10pt;
+        font-weight: 700;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .print-head-right.is-ans {
+        color: #dc2626;
+        font-weight: 800;
+      }
+      .print-grid {
+        flex: 1;
+        display: grid;
+        gap: 2mm 8mm;
+        align-content: stretch;
+      }
+      .print-grid-1col {
+        grid-template-columns: 1fr;
+      }
+      .print-grid-2col {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-flow: column;
+        column-gap: 10mm;
+      }
+      .print-card-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.5mm 0;
+        border-bottom: 0.6px dashed #e5e7eb;
+      }
+      .print-q-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 2mm;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .print-num {
+        min-width: 9mm;
+        font-weight: 800;
+        color: #111827;
+      }
+      .print-q-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .print-ans-line {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 2mm;
+        margin-top: 1.5mm;
+        font-weight: 700;
+      }
+      .print-ans-blank {
+        display: inline-block;
+        min-width: 34mm;
+        height: 1.45em;
+        border-bottom: 1.5px solid #374151;
+      }
+      .print-ans-val {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4mm 2.6mm;
+        border: 1.5px solid #dc2626;
+        border-radius: 2mm;
+        background: #fef2f2;
+        color: #dc2626;
+        font-weight: 800;
+      }
+      .print-exp-line {
+        margin-left: 11mm;
+        margin-top: 1mm;
+        font-size: 8.4pt;
+        color: #4b5563;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .print-frac {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        vertical-align: middle;
+        line-height: 1.05;
+        font-size: 0.82em;
+        margin: 0 0.6mm;
+      }
+      .print-frac-n {
+        border-bottom: 1.3px solid currentColor;
+        padding: 0 1.1mm 0.3mm;
+      }
+      .print-frac-d {
+        padding: 0.3mm 1.1mm 0;
+      }
+      .print-foot {
+        text-align: center;
+        font-size: 8.8pt;
+        color: #6b7280;
+        padding-top: 2mm;
+      }
+    }
   </style>
 </head>
 <body class="h-full overflow-hidden bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 no-select">
@@ -101,6 +284,7 @@
         <div class="flex items-center gap-1.5 flex-wrap">
           <button type="button" id="practiceMenuBtn" onclick="openPracticeModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-emerald-500/70 text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap">📘 練習</button>
           <button type="button" id="testMenuBtn" onclick="openTestModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-rose-500/70 text-rose-600 dark:text-rose-300 bg-rose-50/70 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap">📝 テスト</button>
+          <button type="button" id="pdfBtn" onclick="openPdfModal()" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-amber-500/70 text-amber-700 dark:text-amber-300 bg-amber-50/80 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap">📄 PDF作成</button>
           <button type="button" id="historyBtn" onclick="openHistory()" title="解答履歴を見る" class="px-2.5 py-1 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap">📜 履歴 (0)</button>
         </div>
 
@@ -485,6 +669,258 @@
       <div id="historyBody" class="p-4 overflow-y-auto flex-1 flex flex-col gap-2"></div>
     </div>
   </div>
+
+  <!-- PDF MODAL (問題選択 & A4プリント作成) -->
+  <div id="pdfModal" onclick="if(event.target===this) closePdfModal()" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-6xl max-h-[94vh] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col animate-pop" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+      <!-- Header -->
+      <div class="px-4 sm:px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-base text-white font-extrabold shadow-sm">
+            📄
+          </div>
+          <div>
+            <h2 id="pdfModalTitle" class="text-sm sm:text-base font-black text-slate-800 dark:text-white">速さ問題プリント PDF作成（A4縦）</h2>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">問題形式・求めるもの・答えの形や個別の文章題を選んでPDFプリントを作成できます</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePdfModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer" title="閉じる [Esc]">✕ 閉じる</button>
+      </div>
+
+      <!-- Body (Left: A4 Preview / Right: Config) -->
+      <div class="flex-1 overflow-y-auto pdf-scroll p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-4 min-h-0">
+        <!-- Left Pane -->
+        <div class="min-w-0 bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-between min-h-[340px]">
+          <div class="w-full flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <button id="btnPdfPrevPage" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-700 transition cursor-pointer">
+                ◀ 前へ
+              </button>
+              <span id="pdfPageIndicator" class="text-xs font-mono font-extrabold text-slate-700 dark:text-slate-200 px-2 min-w-[4.5rem] text-center">1 / 2</span>
+              <button id="btnPdfNextPage" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-300 dark:border-slate-700 transition cursor-pointer">
+                次へ ▶
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pdfPageTypeBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                問題用紙
+              </span>
+              <button id="btnPdfJumpAnswer" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-[11px] font-extrabold border border-rose-500/30 transition cursor-pointer">
+                答えページを見る
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 w-full flex items-center justify-center bg-slate-200/70 dark:bg-slate-900 rounded-xl p-2 border border-slate-300/70 dark:border-slate-800 overflow-hidden">
+            <canvas id="pdfPreviewCanvas" width="1654" height="2339" class="max-h-[56vh] lg:max-h-[64vh] w-auto max-w-full rounded-md shadow-xl bg-white"></canvas>
+          </div>
+        </div>
+
+        <!-- Right Pane -->
+        <div class="min-w-0 flex flex-col gap-3 min-h-0">
+          <!-- ① 問題の選択 -->
+          <div class="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">① 問題の選択</span>
+                <span id="pdfSelectedSummary" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">出題 8問</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="btnPdfSyncCurrent" type="button" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold border border-emerald-500/30 transition cursor-pointer" title="画面のフィルター設定に合わせる">今の設定に合わせる</button>
+                <button id="btnPdfSelectAll" type="button" class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] font-bold border border-slate-300 dark:border-slate-700 transition cursor-pointer">全条件ON</button>
+              </div>
+            </div>
+
+            <!-- モード切替タブ -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 dark:bg-slate-800/80 p-1 rounded-xl">
+              <button id="pdfModeAutoBtn" type="button" class="py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm">
+                🎯 条件から自動作成
+              </button>
+              <button id="pdfModeManualBtn" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+                ☑️ 1問ずつ選んで作成
+              </button>
+            </div>
+
+            <!-- 自動選択パネル -->
+            <div id="pdfAutoPanel" class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">問題形式</div>
+                  <div class="grid grid-cols-2 gap-1">
+                    <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60 has-[:checked]:text-emerald-700 dark:has-[:checked]:text-emerald-300 select-none">
+                      <input type="checkbox" class="pdf-level-cb accent-emerald-600" value="basic" checked> 基本問題
+                    </label>
+                    <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60 has-[:checked]:text-emerald-700 dark:has-[:checked]:text-emerald-300 select-none">
+                      <input type="checkbox" class="pdf-level-cb accent-emerald-600" value="standard" checked> 標準問題
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">求めるもの</div>
+                  <div class="grid grid-cols-3 gap-1">
+                    <label class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60 has-[:checked]:text-blue-700 dark:has-[:checked]:text-blue-300 select-none">
+                      <input type="checkbox" class="pdf-cat-cb accent-blue-600" value="speed" checked> 速さ
+                    </label>
+                    <label class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60 has-[:checked]:text-blue-700 dark:has-[:checked]:text-blue-300 select-none">
+                      <input type="checkbox" class="pdf-cat-cb accent-blue-600" value="distance" checked> 道のり
+                    </label>
+                    <label class="flex items-center justify-center gap-1 py-1.5 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60 has-[:checked]:text-blue-700 dark:has-[:checked]:text-blue-300 select-none">
+                      <input type="checkbox" class="pdf-cat-cb accent-blue-600" value="time" checked> 時間
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">答えの形</div>
+                <div class="grid grid-cols-3 gap-1">
+                  <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-purple-500 has-[:checked]:bg-purple-50 dark:has-[:checked]:bg-purple-950/60 has-[:checked]:text-purple-700 dark:has-[:checked]:text-purple-300 select-none">
+                    <input type="checkbox" class="pdf-anstype-cb accent-purple-600" value="integer" checked> 整数
+                  </label>
+                  <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-purple-500 has-[:checked]:bg-purple-50 dark:has-[:checked]:bg-purple-950/60 has-[:checked]:text-purple-700 dark:has-[:checked]:text-purple-300 select-none">
+                    <input type="checkbox" class="pdf-anstype-cb accent-purple-600" value="decimal" checked> 小数
+                  </label>
+                  <label class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-purple-500 has-[:checked]:bg-purple-50 dark:has-[:checked]:bg-purple-950/60 has-[:checked]:text-purple-700 dark:has-[:checked]:text-purple-300 select-none">
+                    <input type="checkbox" class="pdf-anstype-cb accent-purple-600" value="fraction" checked> 分数
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 個別選択パネル -->
+            <div id="pdfManualPanel" class="hidden min-w-0 space-y-1.5">
+              <div class="grid grid-cols-3 gap-1.5">
+                <select id="pdfManualLevelFilter" aria-label="問題形式絞り込み" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-200 outline-none">
+                  <option value="all">形式：すべて</option>
+                  <option value="basic">基本問題</option>
+                  <option value="standard">標準問題</option>
+                </select>
+                <select id="pdfManualCatFilter" aria-label="求めるもの絞り込み" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-200 outline-none">
+                  <option value="all">内容：すべて</option>
+                  <option value="speed">速さ</option>
+                  <option value="distance">道のり</option>
+                  <option value="time">時間</option>
+                </select>
+                <select id="pdfManualAnsTypeFilter" aria-label="答えの形絞り込み" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold text-slate-700 dark:text-slate-200 outline-none">
+                  <option value="all">形：すべて</option>
+                  <option value="integer">整数</option>
+                  <option value="decimal">小数</option>
+                  <option value="fraction">分数</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1 flex-wrap">
+                <button id="btnPdfManualPick10" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 cursor-pointer">ランダム10問</button>
+                <button id="btnPdfManualAll" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 cursor-pointer">表示中全選択</button>
+                <button id="btnPdfManualClear" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700 cursor-pointer">全解除</button>
+              </div>
+              <div id="pdfManualList" class="max-h-36 overflow-y-auto pdf-scroll space-y-1 pr-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1.5"></div>
+            </div>
+          </div>
+
+          <!-- ② 問題数 & ③ 1ページの問題数 -->
+          <div class="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2.5">
+            <div id="pdfTotalSection">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">② 問題数（合計）</span>
+                <div class="flex items-center gap-1">
+                  <input id="pdfTotalCountInput" type="number" min="1" max="100" value="8" class="w-16 text-center text-xs font-mono font-extrabold py-1 px-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-500">
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">問</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-pdf-total="5" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">5問</button>
+                <button type="button" data-pdf-total="6" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">6問</button>
+                <button type="button" data-pdf-total="8" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">8問</button>
+                <button type="button" data-pdf-total="10" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">10問</button>
+                <button type="button" data-pdf-total="12" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">12問</button>
+                <button type="button" data-pdf-total="16" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">16問</button>
+                <button type="button" data-pdf-total="20" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">20問</button>
+                <button type="button" data-pdf-total="30" class="pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">30問</button>
+              </div>
+            </div>
+            <div id="pdfManualCountNote" class="hidden text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2">
+              ☑️ 個別選択モード：リストでチェックした問題を出題します
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">③ 1ページの問題数</span>
+                <div class="flex items-center gap-1">
+                  <input id="pdfPerPageInput" type="number" min="1" max="20" value="8" class="w-16 text-center text-xs font-mono font-extrabold py-1 px-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:border-emerald-500">
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">問/頁</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-pdf-perpage="5" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">5問</button>
+                <button type="button" data-pdf-perpage="6" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">6問</button>
+                <button type="button" data-pdf-perpage="8" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">8問</button>
+                <button type="button" data-pdf-perpage="10" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">10問</button>
+                <button type="button" data-pdf-perpage="12" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">12問(2列)</button>
+                <button type="button" data-pdf-perpage="16" class="pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">16問(2列)</button>
+              </div>
+              <p id="pdfPageCountSummary" class="text-[11px] text-slate-500 dark:text-slate-400 font-bold mt-1.5"></p>
+            </div>
+          </div>
+
+          <!-- ④ 解答ページ・表示オプション -->
+          <div class="bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 space-y-2">
+            <span class="text-xs font-extrabold text-rose-600 dark:text-rose-400 block">④ 解答ページ・表示オプション</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-pdf-answer-mode="both" class="pdf-ansmode-btn py-2 px-2 rounded-xl text-[11px] font-bold transition cursor-pointer text-center leading-tight">
+                あり<br><span class="text-[9px] opacity-85">問題＋答え用紙</span>
+              </button>
+              <button type="button" data-pdf-answer-mode="none" class="pdf-ansmode-btn py-2 px-2 rounded-xl text-[11px] font-bold transition cursor-pointer text-center leading-tight">
+                なし<br><span class="text-[9px] opacity-80">問題用紙のみ</span>
+              </button>
+              <button type="button" data-pdf-answer-mode="only" class="pdf-ansmode-btn py-2 px-2 rounded-xl text-[11px] font-bold transition cursor-pointer text-center leading-tight">
+                答えのみ<br><span class="text-[9px] opacity-80">答え書き込み版</span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">速さの単位表記</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-pdf-unit="kanji" class="pdf-unit-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer">時速km</button>
+                <button type="button" data-pdf-unit="slash" class="pdf-unit-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer">km/時</button>
+              </div>
+            </div>
+
+            <div class="space-y-1 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="pdfShowExpCheck" checked class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">解答ページに式・解説も載せる</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="pdfShowFormulaFooterCheck" checked class="w-4 h-4 rounded accent-emerald-600 cursor-pointer">
+                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">問題用紙の下部に速さの公式（み・は・じ）を表示する</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- アクションボタン -->
+          <div class="flex flex-col gap-2">
+            <button id="btnPdfRegenerate" type="button" class="w-full py-2 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs border border-slate-300 dark:border-slate-700 transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+              <span>🔄</span>
+              <span>問題をシャッフル（作り直す）</span>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button id="btnPdfDownload" type="button" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <span>📥</span>
+                <span>PDFをダウンロード</span>
+              </button>
+              <button id="btnPdfPrint" type="button" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <span>🖨️</span>
+                <span>印刷 / ブラウザPDF保存</span>
+              </button>
+            </div>
+            <div id="pdfDownloadToast" class="hidden text-center text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-xl py-1.5 px-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT CONTAINER (Vector A4) -->
+  <div id="printContainer" aria-hidden="true"></div>
 
   <!-- SCRIPT -->
   <script>
@@ -2943,6 +3379,7 @@
       const inSession = isTestMode || isPracticeMode;
       const practiceBtn = document.getElementById('practiceMenuBtn');
       const testBtn = document.getElementById('testMenuBtn');
+      const pdfBtn = document.getElementById('pdfBtn');
       const historyBtn = document.getElementById('historyBtn');
       const themeBtn = document.getElementById('theme-btn');
       const mobileThemeBtn = document.getElementById('mobileThemeBtn');
@@ -2953,6 +3390,7 @@
 
       if (practiceBtn) practiceBtn.disabled = inSession;
       if (testBtn) testBtn.disabled = inSession;
+      if (pdfBtn) pdfBtn.disabled = isTestMode;
       if (historyBtn) historyBtn.disabled = isTestMode;
       if (themeBtn) themeBtn.disabled = isTestMode;
       if (mobileThemeBtn) mobileThemeBtn.disabled = isTestMode;
@@ -3534,7 +3972,7 @@
     function isAnyModalOpen() {
       const passModal = document.getElementById('passModal');
       const passOpen = passModal && !passModal.classList.contains('pointer-events-none');
-      const ids = ['testModal', 'practiceModal', 'sessionResultModal', 'historyModal'];
+      const ids = ['testModal', 'practiceModal', 'sessionResultModal', 'historyModal', 'pdfModal'];
       return passOpen || ids.some((id) => {
         const el = document.getElementById(id);
         return el && !el.classList.contains('hidden');
@@ -3543,6 +3981,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('pdfModal').classList.contains('hidden')) closePdfModal();
         if (!document.getElementById('historyModal').classList.contains('hidden')) closeHistory();
         if (!document.getElementById('testModal').classList.contains('hidden')) closeTestModal();
         if (!document.getElementById('practiceModal').classList.contains('hidden')) closePracticeModal();
@@ -3567,6 +4006,1258 @@
         toggleFullscreen();
       }
     });
+
+    // ----------------------------------------------------
+    // PDF PROBLEM SELECTION & WORKSHEET GENERATOR
+    // ----------------------------------------------------
+    const PDF_LEVEL_ORDER = ['basic', 'standard'];
+    const PDF_CAT_ORDER = ['speed', 'distance', 'time'];
+    const PDF_ANSTYPE_ORDER = ['integer', 'decimal', 'fraction'];
+
+    const pdfState = {
+      initialized: false,
+      selectionMode: 'auto', // 'auto' | 'manual'
+      levels: new Set(['basic', 'standard']),
+      cats: new Set(['speed', 'distance', 'time']),
+      ansTypes: new Set(['integer', 'decimal', 'fraction']),
+      manualLevelFilter: 'all',
+      manualCatFilter: 'all',
+      manualAnsTypeFilter: 'all',
+      manualSelectedIds: new Set(),
+      totalCount: 8,
+      perPage: 8,
+      answerMode: 'both', // 'both' | 'none' | 'only'
+      unitStyle: 'kanji', // 'kanji' | 'slash'
+      showExplanation: true,
+      showFormulaFooter: true,
+      problems: [],
+      pagesMeta: [],
+      previewPageIndex: 0
+    };
+
+    function shuffleHayasaArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatHayasaTextForUnitStyle(text, unitStyle) {
+      if (!text || unitStyle !== 'slash') return text;
+      return String(text)
+        .replace(/\\text\{時速\s*\}\s*\\frac\{([^}]+)\}\{([^}]+)\}\\text\{\s*km\}/g, '\\frac{$1}{$2}\\text{ km/時}')
+        .replace(/\\text\{分速\s*\}\s*\\frac\{([^}]+)\}\{([^}]+)\}\\text\{\s*km\}/g, '\\frac{$1}{$2}\\text{ km/分}')
+        .replace(/\\text\{分速\s*\}\s*\\frac\{([^}]+)\}\{([^}]+)\}\\text\{\s*m\}/g, '\\frac{$1}{$2}\\text{ m/分}')
+        .replace(/\\text\{秒速\s*\}\s*\\frac\{([^}]+)\}\{([^}]+)\}\\text\{\s*m\}/g, '\\frac{$1}{$2}\\text{ m/秒}')
+        .replace(/時速\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*km/g, '\\frac{$1}{$2} km/時')
+        .replace(/分速\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*km/g, '\\frac{$1}{$2} km/分')
+        .replace(/分速\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*m/g, '\\frac{$1}{$2} m/分')
+        .replace(/秒速\s*\\frac\{([^}]+)\}\{([^}]+)\}\s*m/g, '\\frac{$1}{$2} m/秒')
+        .replace(/時速\s*([0-9\.]+)\s*km/g, '$1km/時')
+        .replace(/分速\s*([0-9\.]+)\s*km/g, '$1km/分')
+        .replace(/分速\s*([0-9\.]+)\s*m/g, '$1m/分')
+        .replace(/秒速\s*([0-9\.]+)\s*m/g, '$1m/秒')
+        .replace(/の時速を求めなさい/g, 'の速さ（km/時）を求めなさい')
+        .replace(/の秒速を求めなさい/g, 'の速さ（m/秒）を求めなさい')
+        .replace(/の分速を求めなさい/g, 'の速さ（m/分）を求めなさい')
+        .replace(/時速何km/g, '何km/時')
+        .replace(/秒速何m/g, '何m/秒')
+        .replace(/分速何m/g, '何m/分')
+        .replace(/毎時何km/g, '何km/時')
+        .replace(/毎分何m/g, '何m/分')
+        .replace(/毎秒何m/g, '何m/秒');
+    }
+
+    function syncPdfStateFromApp() {
+      pdfState.levels = state.level === 'all'
+        ? new Set(PDF_LEVEL_ORDER)
+        : new Set([state.level]);
+      pdfState.cats = state.category === 'all'
+        ? new Set(PDF_CAT_ORDER)
+        : new Set([state.category]);
+      pdfState.ansTypes = state.ansType === 'all'
+        ? new Set(PDF_ANSTYPE_ORDER)
+        : new Set([state.ansType]);
+      pdfState.unitStyle = state.unitStyle === 'slash' ? 'slash' : 'kanji';
+    }
+
+    function syncPdfInputsFromState() {
+      document.querySelectorAll('.pdf-level-cb').forEach(cb => {
+        cb.checked = pdfState.levels.has(cb.value);
+      });
+      document.querySelectorAll('.pdf-cat-cb').forEach(cb => {
+        cb.checked = pdfState.cats.has(cb.value);
+      });
+      document.querySelectorAll('.pdf-anstype-cb').forEach(cb => {
+        cb.checked = pdfState.ansTypes.has(cb.value);
+      });
+      const expCb = document.getElementById('pdfShowExpCheck');
+      if (expCb) expCb.checked = pdfState.showExplanation;
+      const formulaCb = document.getElementById('pdfShowFormulaFooterCheck');
+      if (formulaCb) formulaCb.checked = pdfState.showFormulaFooter;
+    }
+
+    function getFilteredHayasaPdfPool() {
+      const pool = [];
+      PROBLEMS.forEach((p, idx) => {
+        if (pdfState.levels.has(p.level) &&
+            pdfState.cats.has(p.category) &&
+            pdfState.ansTypes.has(p.ansType)) {
+          pool.push({ ...p, _dbIndex: idx });
+        }
+      });
+      return pool;
+    }
+
+    function hasValidHayasaPdfSelection() {
+      if (pdfState.selectionMode === 'manual') {
+        return pdfState.manualSelectedIds.size > 0;
+      }
+      return pdfState.levels.size > 0 &&
+        pdfState.cats.size > 0 &&
+        pdfState.ansTypes.size > 0 &&
+        getFilteredHayasaPdfPool().length > 0;
+    }
+
+    function regeneratePdfProblems(preserveExisting = false) {
+      if (!hasValidHayasaPdfSelection()) {
+        pdfState.problems = [];
+        computePdfPagesMeta();
+        renderPdfPreview();
+        return;
+      }
+
+      if (pdfState.selectionMode === 'manual') {
+        const list = [];
+        PROBLEMS.forEach((p, idx) => {
+          if (pdfState.manualSelectedIds.has(idx)) {
+            list.push({ ...p, _dbIndex: idx });
+          }
+        });
+        pdfState.problems = preserveExisting ? list : shuffleHayasaArray(list);
+      } else {
+        const targetCount = Math.max(1, Math.min(100, pdfState.totalCount));
+        const pool = getFilteredHayasaPdfPool();
+        const picked = [];
+        const usedIds = new Set();
+
+        if (preserveExisting) {
+          for (const p of pdfState.problems) {
+            if (picked.length >= targetCount) break;
+            if (pdfState.levels.has(p.level) &&
+                pdfState.cats.has(p.category) &&
+                pdfState.ansTypes.has(p.ansType)) {
+              picked.push(p);
+              usedIds.add(p._dbIndex);
+            }
+          }
+        }
+
+        for (const p of shuffleHayasaArray(pool)) {
+          if (picked.length >= targetCount) break;
+          if (!usedIds.has(p._dbIndex)) {
+            picked.push(p);
+            usedIds.add(p._dbIndex);
+          }
+        }
+
+        while (picked.length < targetCount && pool.length > 0) {
+          for (const p of shuffleHayasaArray(pool)) {
+            if (picked.length >= targetCount) break;
+            picked.push({ ...p });
+          }
+        }
+
+        pdfState.problems = picked;
+      }
+
+      computePdfPagesMeta();
+      renderPdfPreview();
+    }
+
+    function computePdfPagesMeta() {
+      const total = pdfState.problems.length;
+      const perPage = Math.max(1, Math.min(20, pdfState.perPage));
+      const chunks = [];
+
+      for (let i = 0; i < total; i += perPage) {
+        chunks.push({
+          startNumber: i + 1,
+          problems: pdfState.problems.slice(i, i + perPage)
+        });
+      }
+
+      const totalProbPages = chunks.length;
+      const pages = [];
+
+      if (pdfState.answerMode === 'none' || pdfState.answerMode === 'both') {
+        chunks.forEach((chunk, idx) => {
+          pages.push({
+            isAnswerPage: false,
+            problemPageIndex: idx,
+            totalProblemPages: totalProbPages,
+            startNumber: chunk.startNumber,
+            problems: chunk.problems
+          });
+        });
+      }
+
+      if (pdfState.answerMode === 'both' || pdfState.answerMode === 'only') {
+        chunks.forEach((chunk, idx) => {
+          pages.push({
+            isAnswerPage: true,
+            problemPageIndex: idx,
+            totalProblemPages: totalProbPages,
+            startNumber: chunk.startNumber,
+            problems: chunk.problems
+          });
+        });
+      }
+
+      pdfState.pagesMeta = pages;
+      if (pdfState.previewPageIndex >= pages.length) {
+        pdfState.previewPageIndex = Math.max(0, pages.length - 1);
+      }
+      updatePdfSettingsUI();
+    }
+
+    function updatePdfSettingsUI() {
+      const isManual = pdfState.selectionMode === 'manual';
+      const autoBtn = document.getElementById('pdfModeAutoBtn');
+      const manualBtn = document.getElementById('pdfModeManualBtn');
+      const autoPanel = document.getElementById('pdfAutoPanel');
+      const manualPanel = document.getElementById('pdfManualPanel');
+      const totalSection = document.getElementById('pdfTotalSection');
+      const manualNote = document.getElementById('pdfManualCountNote');
+
+      if (autoBtn && manualBtn) {
+        autoBtn.className = !isManual
+          ? 'py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+          : 'py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+        manualBtn.className = isManual
+          ? 'py-1.5 px-2 rounded-lg text-xs font-extrabold transition cursor-pointer bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
+          : 'py-1.5 px-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+      }
+      if (autoPanel) autoPanel.classList.toggle('hidden', isManual);
+      if (manualPanel) manualPanel.classList.toggle('hidden', !isManual);
+      if (totalSection) totalSection.classList.toggle('hidden', isManual);
+      if (manualNote) {
+        manualNote.classList.toggle('hidden', !isManual);
+        manualNote.textContent = `☑️ 個別選択モード：選択中の ${pdfState.manualSelectedIds.size}問 を出題します`;
+      }
+
+      const summaryBadge = document.getElementById('pdfSelectedSummary');
+      if (summaryBadge) {
+        if (isManual) {
+          summaryBadge.textContent = `個別選択 ${pdfState.manualSelectedIds.size}問`;
+        } else {
+          const poolLen = getFilteredHayasaPdfPool().length;
+          summaryBadge.textContent = `出題 ${pdfState.problems.length}問（候補 ${poolLen}問）`;
+        }
+      }
+
+      document.querySelectorAll('.pdf-total-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.pdfTotal, 10) === pdfState.totalCount;
+        btn.className = active
+          ? 'pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white border border-emerald-600 transition cursor-pointer'
+          : 'pdf-total-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition cursor-pointer';
+      });
+      const totalInput = document.getElementById('pdfTotalCountInput');
+      if (totalInput && document.activeElement !== totalInput) {
+        totalInput.value = pdfState.totalCount;
+      }
+
+      document.querySelectorAll('.pdf-perpage-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.pdfPerpage, 10) === pdfState.perPage;
+        btn.className = active
+          ? 'pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white border border-emerald-600 transition cursor-pointer'
+          : 'pdf-perpage-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition cursor-pointer';
+      });
+      const perPageInput = document.getElementById('pdfPerPageInput');
+      if (perPageInput && document.activeElement !== perPageInput) {
+        perPageInput.value = pdfState.perPage;
+      }
+
+      document.querySelectorAll('.pdf-ansmode-btn').forEach(btn => {
+        const active = btn.dataset.pdfAnswerMode === pdfState.answerMode;
+        btn.className = active
+          ? 'pdf-ansmode-btn py-2 px-2 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow border border-rose-400/60 transition cursor-pointer text-center leading-tight'
+          : 'pdf-ansmode-btn py-2 px-2 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition cursor-pointer text-center leading-tight';
+      });
+
+      document.querySelectorAll('.pdf-unit-btn').forEach(btn => {
+        const active = btn.dataset.pdfUnit === pdfState.unitStyle;
+        btn.className = active
+          ? 'pdf-unit-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-600 text-white border border-emerald-600 transition cursor-pointer'
+          : 'pdf-unit-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 transition cursor-pointer';
+      });
+
+      const valid = hasValidHayasaPdfSelection() && pdfState.pagesMeta.length > 0;
+      ['btnPdfRegenerate', 'btnPdfDownload', 'btnPdfPrint'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = !valid;
+      });
+
+      const summaryText = document.getElementById('pdfPageCountSummary');
+      if (summaryText) {
+        if (!hasValidHayasaPdfSelection()) {
+          summaryText.textContent = isManual
+            ? '※ 一覧から問題を1問以上チェックしてください'
+            : '※ 条件（形式・求めるもの・答えの形）を各1つ以上選択してください';
+          summaryText.className = 'text-[11px] text-rose-600 dark:text-rose-400 font-bold mt-1.5';
+        } else {
+          const perPage = Math.max(1, Math.min(20, pdfState.perPage));
+          const probPages = Math.ceil(pdfState.problems.length / perPage);
+          const layoutText = perPage > 10 ? '2列レイアウト' : '1列レイアウト';
+          let breakdown = `問題 ${probPages}ページ`;
+          if (pdfState.answerMode === 'both') {
+            breakdown = `問題 ${probPages}頁 ＋ 答え ${probPages}頁 ＝ 計 ${probPages * 2}ページ`;
+          } else if (pdfState.answerMode === 'only') {
+            breakdown = `答え書き込み ${probPages}ページ`;
+          }
+          summaryText.textContent = `レイアウト: ${layoutText} ／ ${breakdown}`;
+          summaryText.className = 'text-[11px] text-slate-500 dark:text-slate-400 font-bold mt-1.5';
+        }
+      }
+    }
+
+    function getFilteredManualHayasaEntries() {
+      const entries = [];
+      PROBLEMS.forEach((p, idx) => {
+        if (pdfState.manualLevelFilter !== 'all' && p.level !== pdfState.manualLevelFilter) return;
+        if (pdfState.manualCatFilter !== 'all' && p.category !== pdfState.manualCatFilter) return;
+        if (pdfState.manualAnsTypeFilter !== 'all' && p.ansType !== pdfState.manualAnsTypeFilter) return;
+        entries.push({ p, idx });
+      });
+      return entries;
+    }
+
+    function renderManualProblemList() {
+      const listEl = document.getElementById('pdfManualList');
+      if (!listEl) return;
+      const entries = getFilteredManualHayasaEntries();
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-4 text-xs text-slate-400">該当する問題がありません</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      entries.forEach(({ p, idx }) => {
+        const row = document.createElement('label');
+        row.className = 'flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 text-xs cursor-pointer select-none';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'pdf-manual-item-cb accent-emerald-600 shrink-0';
+        cb.dataset.problemIdx = String(idx);
+        cb.checked = pdfState.manualSelectedIds.has(idx);
+
+        const lvlText = p.level === 'basic' ? '基本' : '標準';
+        const catText = HAYASA_CAT_LABELS[p.category] || p.category;
+        const qPlain = latexToPlainText(formatHayasaTextForUnitStyle(p.q, pdfState.unitStyle));
+        const ansPlain = latexToPlainText(formatHayasaTextForUnitStyle(p.ansType === 'fraction' ? p.ansLatex : p.ans, pdfState.unitStyle));
+
+        const span = document.createElement('span');
+        span.className = 'truncate font-semibold text-slate-700 dark:text-slate-200';
+        span.textContent = `[${lvlText}・${catText}] ${qPlain} （答: ${ansPlain}）`;
+
+        row.append(cb, span);
+        frag.appendChild(row);
+      });
+      listEl.replaceChildren(frag);
+    }
+
+    function parseHayasaMathTokens(rawStr, color, bold = false) {
+      const normalized = String(rawStr || '')
+        .replace(/\\text\{([^}]*)\}/g, '$1')
+        .replace(/\\times/g, '×')
+        .replace(/\\div/g, '÷')
+        .replace(/\\,/g, ' ');
+      const tokens = [];
+      const re = /\\frac\{([^}]+)\}\{([^}]+)\}/g;
+      let lastIdx = 0;
+      let match;
+      while ((match = re.exec(normalized)) !== null) {
+        if (match.index > lastIdx) {
+          tokens.push({ type: 'text', value: normalized.slice(lastIdx, match.index), color, bold });
+        }
+        tokens.push({ type: 'frac', num: match[1].trim(), den: match[2].trim(), color, bold });
+        lastIdx = re.lastIndex;
+      }
+      if (lastIdx < normalized.length) {
+        tokens.push({ type: 'text', value: normalized.slice(lastIdx), color, bold });
+      }
+      return tokens;
+    }
+
+    function measureHayasaTokensWidth(ctx, tokens, fontSize, fontFamily) {
+      let width = 0;
+      ctx.save();
+      for (const tk of tokens) {
+        if (tk.type === 'text') {
+          ctx.font = `${tk.bold ? 700 : 600} ${fontSize}px ${fontFamily}`;
+          width += ctx.measureText(tk.value).width;
+        } else if (tk.type === 'frac') {
+          const fracFont = Math.round(fontSize * 0.78);
+          ctx.font = `${tk.bold ? 800 : 700} ${fracFont}px ${fontFamily}`;
+          const fw = Math.max(ctx.measureText(tk.num).width, ctx.measureText(tk.den).width) + fontSize * 0.34;
+          width += fw + fontSize * 0.14;
+        }
+      }
+      ctx.restore();
+      return width;
+    }
+
+    function wrapHayasaTokens(ctx, tokens, fontSize, fontFamily, maxWidth, maxLines = 3) {
+      const lines = [];
+      let currentLine = [];
+      let currentWidth = 0;
+
+      const pushChar = (ch, color, bold) => {
+        ctx.font = `${bold ? 700 : 600} ${fontSize}px ${fontFamily}`;
+        const chW = ctx.measureText(ch).width;
+        if (currentWidth + chW > maxWidth && currentLine.length > 0) {
+          lines.push(currentLine);
+          currentLine = [];
+          currentWidth = 0;
+        }
+        const last = currentLine[currentLine.length - 1];
+        if (last && last.type === 'text' && last.color === color && last.bold === bold) {
+          last.value += ch;
+        } else {
+          currentLine.push({ type: 'text', value: ch, color, bold });
+        }
+        currentWidth += chW;
+      };
+
+      const fracGap = fontSize * 0.14;
+      ctx.save();
+      for (const tk of tokens) {
+        if (tk.type === 'text') {
+          for (const ch of tk.value) {
+            pushChar(ch, tk.color, tk.bold);
+          }
+        } else if (tk.type === 'frac') {
+          const fracFont = Math.round(fontSize * 0.78);
+          ctx.font = `${tk.bold ? 800 : 700} ${fracFont}px ${fontFamily}`;
+          const fw = Math.max(ctx.measureText(tk.num).width, ctx.measureText(tk.den).width) + fontSize * 0.34 + fracGap;
+          if (currentWidth + fw > maxWidth && currentLine.length > 0) {
+            lines.push(currentLine);
+            currentLine = [];
+            currentWidth = 0;
+          }
+          currentLine.push(tk);
+          currentWidth += fw;
+        }
+      }
+      ctx.restore();
+
+      if (currentLine.length > 0) lines.push(currentLine);
+      if (lines.length > maxLines) {
+        const sliced = lines.slice(0, maxLines);
+        const lastLine = sliced[maxLines - 1];
+        const lastTk = lastLine[lastLine.length - 1];
+        if (lastTk && lastTk.type === 'text' && lastTk.value.length > 1) {
+          lastTk.value = lastTk.value.slice(0, -1) + '…';
+        } else {
+          lastLine.push({ type: 'text', value: '…', color: '#4b5563', bold: false });
+        }
+        return sliced;
+      }
+      return lines;
+    }
+
+    function drawHayasaFraction(ctx, x, cy, numStr, denStr, fontSize, fontFamily, color, weight = 700) {
+      const fracFont = Math.round(fontSize * 0.78);
+      ctx.save();
+      ctx.font = `${weight} ${fracFont}px ${fontFamily}`;
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const w = Math.max(ctx.measureText(numStr).width, ctx.measureText(denStr).width) + fontSize * 0.34;
+      const centerX = x + w / 2;
+
+      ctx.fillText(numStr, centerX, cy - fracFont * 0.56);
+      ctx.lineWidth = Math.max(2, fontSize * 0.062);
+      ctx.beginPath();
+      ctx.moveTo(x + 2, cy);
+      ctx.lineTo(x + w - 2, cy);
+      ctx.stroke();
+      ctx.fillText(denStr, centerX, cy + fracFont * 0.60);
+      ctx.restore();
+      return w;
+    }
+
+    function drawHayasaTokenLine(ctx, startX, cy, lineTokens, fontSize, fontFamily) {
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      let x = startX;
+      const fracPad = fontSize * 0.07;
+
+      for (const tk of lineTokens) {
+        if (tk.type === 'text') {
+          ctx.font = `${tk.bold ? 700 : 600} ${fontSize}px ${fontFamily}`;
+          ctx.fillStyle = tk.color || '#111827';
+          ctx.fillText(tk.value, x, cy);
+          x += ctx.measureText(tk.value).width;
+        } else if (tk.type === 'frac') {
+          x += fracPad;
+          const fw = drawHayasaFraction(ctx, x, cy, tk.num, tk.den, fontSize, fontFamily, tk.color || '#111827', tk.bold ? 800 : 700);
+          x += fw + fracPad;
+        }
+      }
+      ctx.restore();
+      return x;
+    }
+
+    function drawHayasaRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function getHayasaPdfHeaderSummary() {
+      if (pdfState.selectionMode === 'manual') {
+        return `個別選択 (${pdfState.problems.length}問)`;
+      }
+      const lvls = PDF_LEVEL_ORDER.filter(l => pdfState.levels.has(l)).map(l => HAYASA_LEVEL_LABELS[l]);
+      const cats = PDF_CAT_ORDER.filter(c => pdfState.cats.has(c)).map(c => HAYASA_CAT_LABELS[c]);
+      const anss = PDF_ANSTYPE_ORDER.filter(a => pdfState.ansTypes.has(a)).map(a => HAYASA_ANS_LABELS[a]);
+      return `${lvls.join('・')} ／ ${cats.join('・')} ／ ${anss.join('・')}`;
+    }
+
+    function drawHayasaWorksheetCanvas(canvas, pageMeta) {
+      const W = 1654;
+      const H = 2339;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const fontFamily = '"Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif';
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      if (!pageMeta || !pageMeta.problems || pageMeta.problems.length === 0) {
+        ctx.fillStyle = '#6b7280';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 36px ${fontFamily}`;
+        ctx.fillText('出題する問題・条件を1つ以上選択してください', W / 2, H / 2);
+        return;
+      }
+
+      const marginX = 104;
+      const isAns = pageMeta.isAnswerPage;
+      const perPage = Math.max(1, Math.min(20, pdfState.perPage));
+      const isTwoCol = perPage > 10;
+
+      // ヘッダー
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = isAns ? '#dc2626' : '#111827';
+      ctx.font = `800 42px ${fontFamily}`;
+      ctx.fillText(isAns ? '速さ・道のり・時間 練習プリント【答え】' : '速さ・道のり・時間 練習プリント', marginX, 95);
+
+      ctx.fillStyle = '#374151';
+      ctx.font = `700 22px ${fontFamily}`;
+      const pageLabel = pageMeta.totalProblemPages > 1
+        ? `（${pageMeta.problemPageIndex + 1} / ${pageMeta.totalProblemPages} ページ）`
+        : '';
+      const condText = `全${pdfState.problems.length}問${pageLabel} ／ ${getHayasaPdfHeaderSummary()}`;
+      ctx.fillText(condText, marginX, 156, 890);
+
+      ctx.textAlign = 'right';
+      if (isAns) {
+        ctx.fillStyle = '#dc2626';
+        ctx.font = `800 28px ${fontFamily}`;
+        ctx.fillText('【解答用紙（答え書き込み）】', W - marginX, 152);
+      } else {
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 26px ${fontFamily}`;
+        ctx.fillText(`名前：＿＿＿＿＿＿＿＿＿＿＿　点：　　／ ${pageMeta.problems.length}`, W - marginX, 154);
+      }
+
+      // 区切り線
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(marginX, 210);
+      ctx.lineTo(W - marginX, 210);
+      ctx.stroke();
+
+      // 問題グリッド
+      const listTop = 236;
+      const listBottom = 2230;
+      const availH = listBottom - listTop;
+      const rowsPerCol = isTwoCol ? Math.ceil(perPage / 2) : perPage;
+      const rowH = availH / rowsPerCol;
+      const colGap = 56;
+      const colW = isTwoCol ? (W - marginX * 2 - colGap) / 2 : (W - marginX * 2);
+
+      if (isTwoCol) {
+        ctx.strokeStyle = '#e5e7eb';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, listTop + 10);
+        ctx.lineTo(W / 2, listBottom - 10);
+        ctx.stroke();
+      }
+
+      const qFontSize = isTwoCol
+        ? Math.min(27, Math.max(20, Math.floor(rowH * 0.115)))
+        : Math.min(34, Math.max(24, Math.floor(rowH * 0.14)));
+      const numFontSize = Math.max(20, Math.round(qFontSize * 0.92));
+      const ansFontSize = Math.max(20, Math.round(qFontSize * 0.96));
+      const expFontSize = Math.max(16, Math.round(qFontSize * 0.68));
+
+      pageMeta.problems.forEach((p, localIdx) => {
+        const colIdx = isTwoCol ? Math.floor(localIdx / rowsPerCol) : 0;
+        const rowIdx = isTwoCol ? (localIdx % rowsPerCol) : localIdx;
+        const colX = marginX + colIdx * (colW + colGap);
+        const rowTop = listTop + rowH * rowIdx;
+        const rowBottom = rowTop + rowH;
+        const globalNum = pageMeta.startNumber + localIdx;
+
+        // 薄い区切り線
+        if (rowIdx < rowsPerCol - 1) {
+          ctx.strokeStyle = '#e5e7eb';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(colX, rowBottom - 4);
+          ctx.lineTo(colX + colW, rowBottom - 4);
+          ctx.stroke();
+        }
+
+        const numAreaW = Math.max(numFontSize * 2.1, 68);
+        const bodyX = colX + numAreaW;
+        const maxBodyW = colW - numAreaW - 6;
+
+        const formattedQ = formatHayasaTextForUnitStyle(p.q, pdfState.unitStyle);
+        const qTokens = parseHayasaMathTokens(formattedQ, '#111827', true);
+        const qLines = wrapHayasaTokens(ctx, qTokens, qFontSize, fontFamily, maxBodyW, isTwoCol ? 3 : 2);
+
+        const firstLineCenterY = rowTop + qFontSize * 0.95;
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.font = `800 ${numFontSize}px ${fontFamily}`;
+        ctx.fillText(`(${globalNum})`, colX, firstLineCenterY);
+
+        let curY = firstLineCenterY;
+        qLines.forEach((lineTokens, li) => {
+          const hasFrac = lineTokens.some(tk => tk.type === 'frac');
+          if (li > 0) {
+            curY += qFontSize * (hasFrac ? 1.65 : 1.42);
+          }
+          drawHayasaTokenLine(ctx, bodyX, curY, lineTokens, qFontSize, fontFamily);
+        });
+
+        // 解答エリア（下側）
+        if (!isAns) {
+          const lineY = rowBottom - Math.max(28, qFontSize * 1.15);
+          const ansLabel = '答え：';
+          ctx.font = `700 ${ansFontSize}px ${fontFamily}`;
+          const labelW = ctx.measureText(ansLabel).width;
+          const blankW = isTwoCol ? 220 : 320;
+          const startAnsX = colX + colW - blankW - labelW - 10;
+
+          ctx.fillStyle = '#374151';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ansLabel, startAnsX, lineY);
+
+          ctx.strokeStyle = '#374151';
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(startAnsX + labelW + 4, lineY + ansFontSize * 0.55);
+          ctx.lineTo(startAnsX + labelW + 4 + blankW, lineY + ansFontSize * 0.55);
+          ctx.stroke();
+        } else {
+          const rawAns = formatHayasaTextForUnitStyle(p.ansType === 'fraction' ? p.ansLatex : p.ans, pdfState.unitStyle);
+          const ansTokens = parseHayasaMathTokens(rawAns, '#dc2626', true);
+          const ansHasFrac = ansTokens.some(tk => tk.type === 'frac');
+          const boxH = ansFontSize * (ansHasFrac ? 1.95 : 1.50);
+          const ansInnerW = measureHayasaTokensWidth(ctx, ansTokens, ansFontSize, fontFamily);
+          const boxW = Math.max(ansFontSize * 3.0, ansInnerW + ansFontSize * 0.70);
+
+          let expLines = [];
+          if (pdfState.showExplanation && p.explanation) {
+            const formattedExp = formatHayasaTextForUnitStyle(p.explanation, pdfState.unitStyle);
+            const expTokens = parseHayasaMathTokens(`解説：${formattedExp}`, '#4b5563', false);
+            expLines = wrapHayasaTokens(ctx, expTokens, expFontSize, fontFamily, maxBodyW, isTwoCol ? 1 : 2);
+          }
+
+          const expBlockH = expLines.length > 0 ? (expLines.length * expFontSize * 1.45 + 10) : 0;
+          const ansCenterY = rowBottom - expBlockH - boxH * 0.56 - 10;
+
+          const ansLabel = '答え：';
+          ctx.font = `800 ${ansFontSize}px ${fontFamily}`;
+          const labelW = ctx.measureText(ansLabel).width;
+          const totalAnsW = labelW + boxW;
+          const startAnsX = Math.max(bodyX, colX + colW - totalAnsW - 8);
+
+          ctx.fillStyle = '#dc2626';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ansLabel, startAnsX, ansCenterY);
+
+          const boxX = startAnsX + labelW;
+          drawHayasaRoundRect(ctx, boxX, ansCenterY - boxH / 2, boxW, boxH, ansFontSize * 0.22);
+          ctx.fillStyle = '#fef2f2';
+          ctx.fill();
+          ctx.strokeStyle = '#dc2626';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          const contentStart = boxX + (boxW - ansInnerW) / 2;
+          drawHayasaTokenLine(ctx, contentStart, ansCenterY, ansTokens, ansFontSize, fontFamily);
+
+          if (expLines.length > 0) {
+            let expY = ansCenterY + boxH / 2 + expFontSize * 0.85;
+            expLines.forEach((eLine, ei) => {
+              if (ei > 0) expY += expFontSize * 1.45;
+              drawHayasaTokenLine(ctx, bodyX, expY, eLine, expFontSize, fontFamily);
+            });
+          }
+        }
+      });
+
+      // フッター
+      const footerText = isAns
+        ? '【答え】'
+        : (pdfState.showFormulaFooter
+            ? '速さの公式： 速さ＝道のり÷時間 ／ 道のり＝速さ×時間 ／ 時間＝道のり÷速さ'
+            : '式と答えをていねいに書こう！');
+
+      ctx.fillStyle = '#6b7280';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.font = `700 21px ${fontFamily}`;
+      ctx.fillText(`${footerText}　　(${pageMeta.problemPageIndex + 1} / ${pageMeta.totalProblemPages})`, W / 2, H - 44);
+    }
+
+    function renderPdfPreview() {
+      const canvas = document.getElementById('pdfPreviewCanvas');
+      const indicator = document.getElementById('pdfPageIndicator');
+      const prevBtn = document.getElementById('btnPdfPrevPage');
+      const nextBtn = document.getElementById('btnPdfNextPage');
+      const jumpBtn = document.getElementById('btnPdfJumpAnswer');
+      const badge = document.getElementById('pdfPageTypeBadge');
+      const pages = pdfState.pagesMeta;
+      const total = pages.length;
+
+      if (total === 0 || !hasValidHayasaPdfSelection()) {
+        if (indicator) indicator.textContent = '0 / 0';
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        if (jumpBtn) jumpBtn.classList.add('hidden');
+        if (badge) {
+          badge.textContent = '未選択';
+          badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700';
+        }
+        if (canvas) drawHayasaWorksheetCanvas(canvas, null);
+        return;
+      }
+
+      const idx = Math.max(0, Math.min(total - 1, pdfState.previewPageIndex));
+      pdfState.previewPageIndex = idx;
+      const currentMeta = pages[idx];
+
+      if (indicator) indicator.textContent = `${idx + 1} / ${total}`;
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= total - 1;
+
+      if (badge) {
+        if (currentMeta.isAnswerPage) {
+          badge.textContent = `答え書き込み (${currentMeta.problemPageIndex + 1}/${currentMeta.totalProblemPages})`;
+          badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30';
+        } else {
+          badge.textContent = `問題用紙 (${currentMeta.problemPageIndex + 1}/${currentMeta.totalProblemPages})`;
+          badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
+        }
+      }
+
+      if (jumpBtn) {
+        if (pdfState.answerMode === 'both') {
+          jumpBtn.classList.remove('hidden');
+          jumpBtn.textContent = currentMeta.isAnswerPage ? '問題ページへ戻る' : '答えページを見る';
+        } else {
+          jumpBtn.classList.add('hidden');
+        }
+      }
+
+      if (canvas) drawHayasaWorksheetCanvas(canvas, currentMeta);
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    function buildPdfFromCanvases(canvases) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let offset = 0;
+      const offsets = [0];
+
+      function pushBytes(u8) {
+        chunks.push(u8);
+        offset += u8.length;
+      }
+      function pushStr(str) {
+        pushBytes(encoder.encode(str));
+      }
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+      const pageCount = canvases.length;
+      const kidsRefs = [];
+      for (let i = 0; i < pageCount; i++) {
+        kidsRefs.push(`${3 + i * 3} 0 R`);
+      }
+
+      offsets[1] = offset;
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets[2] = offset;
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsRefs.join(' ')}] /Count ${pageCount} >>\nendobj\n`);
+
+      for (let i = 0; i < pageCount; i++) {
+        const canvas = canvases[i];
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+        const jpgBytes = base64ToUint8Array(dataUrl.split(',')[1]);
+
+        const pageObjId = 3 + i * 3;
+        const imgObjId = pageObjId + 1;
+        const contObjId = pageObjId + 2;
+
+        offsets[pageObjId] = offset;
+        pushStr(
+          `${pageObjId} 0 obj\n` +
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ` +
+          `/Resources << /XObject << /Im1 ${imgObjId} 0 R >> >> /Contents ${contObjId} 0 R >>\n` +
+          `endobj\n`
+        );
+
+        offsets[imgObjId] = offset;
+        pushStr(
+          `${imgObjId} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgBytes.length} >>\nstream\n`
+        );
+        pushBytes(jpgBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const streamContent = `q\n595.28 0 0 841.89 0 0 cm\n/Im1 Do\nQ\n`;
+        offsets[contObjId] = offset;
+        pushStr(
+          `${contObjId} 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}endstream\nendobj\n`
+        );
+      }
+
+      const totalObjs = 2 + pageCount * 3;
+      const xrefStart = offset;
+      pushStr(`xref\n0 ${totalObjs + 1}\n`);
+      pushStr('0000000000 65535 f \n');
+      for (let id = 1; id <= totalObjs; id++) {
+        pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function showPdfToast(msg) {
+      const toast = document.getElementById('pdfDownloadToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showPdfToast._timer);
+      showPdfToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    function downloadHayasaPdf() {
+      if (!hasValidHayasaPdfSelection() || pdfState.pagesMeta.length === 0) {
+        alert('出題する問題・条件を1つ以上選択してください。');
+        return;
+      }
+
+      const canvases = pdfState.pagesMeta.map(meta => {
+        const c = document.createElement('canvas');
+        drawHayasaWorksheetCanvas(c, meta);
+        return c;
+      });
+
+      const blob = buildPdfFromCanvases(canvases);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const ansTag = pdfState.answerMode === 'both'
+        ? 'mondai_kotae'
+        : (pdfState.answerMode === 'only' ? 'kotae' : 'mondai');
+      a.download = `sansu_hayasa_${pdfState.problems.length}mon_${ansTag}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showPdfToast(`📄 PDF（全${canvases.length}ページ）をダウンロードしました！`);
+    }
+
+    function renderHayasaMathHtml(rawStr) {
+      const tokens = parseHayasaMathTokens(rawStr, '', false);
+      return tokens.map(tk => {
+        if (tk.type === 'text') return escapeHtml(tk.value);
+        if (tk.type === 'frac') {
+          return `<span class="print-frac"><span class="print-frac-n">${escapeHtml(tk.num)}</span><span class="print-frac-d">${escapeHtml(tk.den)}</span></span>`;
+        }
+        return '';
+      }).join('');
+    }
+
+    function buildHayasaPrintDom() {
+      const printContainer = document.getElementById('printContainer');
+      if (!printContainer) return;
+
+      const perPage = Math.max(1, Math.min(20, pdfState.perPage));
+      const isTwoCol = perPage > 10;
+      const rowsPerCol = isTwoCol ? Math.ceil(perPage / 2) : perPage;
+      const fontPt = isTwoCol
+        ? (rowsPerCol >= 8 ? 9.5 : 10.5)
+        : (perPage <= 6 ? 12.5 : (perPage <= 8 ? 11.5 : 10.5));
+
+      const pagesHtml = pdfState.pagesMeta.map(meta => {
+        const isAns = meta.isAnswerPage;
+        const pageLabel = meta.totalProblemPages > 1
+          ? `（${meta.problemPageIndex + 1} / ${meta.totalProblemPages} ページ）`
+          : '';
+        const condText = `全${pdfState.problems.length}問${pageLabel} ／ ${escapeHtml(getHayasaPdfHeaderSummary())}`;
+
+        const rowsHtml = meta.problems.map((p, localIdx) => {
+          const globalNum = meta.startNumber + localIdx;
+          const formattedQ = formatHayasaTextForUnitStyle(p.q, pdfState.unitStyle);
+          const rawAns = formatHayasaTextForUnitStyle(p.ansType === 'fraction' ? p.ansLatex : p.ans, pdfState.unitStyle);
+          const ansLineHtml = isAns
+            ? `<div class="print-ans-line" style="font-size:${fontPt}pt;"><span style="color:#dc2626;">答え：</span><span class="print-ans-val">${renderHayasaMathHtml(rawAns)}</span></div>`
+            : `<div class="print-ans-line" style="font-size:${fontPt}pt;"><span>答え：</span><span class="print-ans-blank"></span></div>`;
+
+          let expHtml = '';
+          if (isAns && pdfState.showExplanation && p.explanation) {
+            const formattedExp = formatHayasaTextForUnitStyle(p.explanation, pdfState.unitStyle);
+            expHtml = `<div class="print-exp-line">解説：${renderHayasaMathHtml(formattedExp)}</div>`;
+          }
+
+          return `
+            <div class="print-card-row">
+              <div class="print-q-line" style="font-size: ${fontPt}pt;">
+                <span class="print-num">(${globalNum})</span>
+                <span class="print-q-body">${renderHayasaMathHtml(formattedQ)}</span>
+              </div>
+              <div>
+                ${ansLineHtml}
+                ${expHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const gridStyle = isTwoCol
+          ? `grid-template-rows: repeat(${rowsPerCol}, 1fr);`
+          : `grid-template-rows: repeat(${perPage}, 1fr);`;
+
+        const footerText = isAns
+          ? '【答え】'
+          : (pdfState.showFormulaFooter
+              ? '速さの公式： 速さ＝道のり÷時間 ／ 道のり＝速さ×時間 ／ 時間＝道のり÷速さ'
+              : '式と答えをていねいに書こう！');
+
+        return `
+          <div class="print-page">
+            <div class="print-head">
+              <div>
+                <div class="print-head-title ${isAns ? 'is-ans' : ''}">${isAns ? '速さ・道のり・時間 練習プリント【答え】' : '速さ・道のり・時間 練習プリント'}</div>
+                <div class="print-head-meta">${condText}</div>
+              </div>
+              <div class="print-head-right ${isAns ? 'is-ans' : ''}">
+                ${isAns ? '【解答用紙（答え書き込み）】' : `名前：＿＿＿＿＿＿＿＿＿＿＿　点：　　／ ${meta.problems.length}`}
+              </div>
+            </div>
+            <div class="print-grid ${isTwoCol ? 'print-grid-2col' : 'print-grid-1col'}" style="${gridStyle}">
+              ${rowsHtml}
+            </div>
+            <div class="print-foot">
+              ${footerText}　(${meta.problemPageIndex + 1} / ${meta.totalProblemPages})
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      printContainer.innerHTML = pagesHtml;
+    }
+
+    function bindPdfModalEvents() {
+      document.getElementById('pdfModeAutoBtn')?.addEventListener('click', () => {
+        pdfState.selectionMode = 'auto';
+        regeneratePdfProblems(false);
+      });
+
+      document.getElementById('pdfModeManualBtn')?.addEventListener('click', () => {
+        pdfState.selectionMode = 'manual';
+        if (pdfState.manualSelectedIds.size === 0 && pdfState.problems.length > 0) {
+          pdfState.problems.forEach(p => {
+            if (Number.isInteger(p._dbIndex)) pdfState.manualSelectedIds.add(p._dbIndex);
+          });
+        }
+        renderManualProblemList();
+        regeneratePdfProblems(true);
+      });
+
+      document.getElementById('btnPdfSyncCurrent')?.addEventListener('click', () => {
+        syncPdfStateFromApp();
+        syncPdfInputsFromState();
+        renderManualProblemList();
+        regeneratePdfProblems(false);
+      });
+
+      document.getElementById('btnPdfSelectAll')?.addEventListener('click', () => {
+        pdfState.levels = new Set(PDF_LEVEL_ORDER);
+        pdfState.cats = new Set(PDF_CAT_ORDER);
+        pdfState.ansTypes = new Set(PDF_ANSTYPE_ORDER);
+        syncPdfInputsFromState();
+        regeneratePdfProblems(false);
+      });
+
+      const bindSetCheckboxes = (selector, targetSet) => {
+        document.querySelectorAll(selector).forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) targetSet.add(cb.value);
+            else targetSet.delete(cb.value);
+            regeneratePdfProblems(true);
+          });
+        });
+      };
+      bindSetCheckboxes('.pdf-level-cb', pdfState.levels);
+      bindSetCheckboxes('.pdf-cat-cb', pdfState.cats);
+      bindSetCheckboxes('.pdf-anstype-cb', pdfState.ansTypes);
+
+      document.getElementById('pdfManualLevelFilter')?.addEventListener('change', (e) => {
+        pdfState.manualLevelFilter = e.target.value || 'all';
+        renderManualProblemList();
+      });
+
+      document.getElementById('pdfManualCatFilter')?.addEventListener('change', (e) => {
+        pdfState.manualCatFilter = e.target.value || 'all';
+        renderManualProblemList();
+      });
+
+      document.getElementById('pdfManualAnsTypeFilter')?.addEventListener('change', (e) => {
+        pdfState.manualAnsTypeFilter = e.target.value || 'all';
+        renderManualProblemList();
+      });
+
+      document.getElementById('pdfManualList')?.addEventListener('change', (e) => {
+        const cb = e.target.closest('.pdf-manual-item-cb');
+        if (!cb) return;
+        const idx = parseInt(cb.dataset.problemIdx, 10);
+        if (Number.isNaN(idx)) return;
+        if (cb.checked) pdfState.manualSelectedIds.add(idx);
+        else pdfState.manualSelectedIds.delete(idx);
+        regeneratePdfProblems(true);
+      });
+
+      document.getElementById('btnPdfManualAll')?.addEventListener('click', () => {
+        getFilteredManualHayasaEntries().forEach(({ idx }) => pdfState.manualSelectedIds.add(idx));
+        renderManualProblemList();
+        regeneratePdfProblems(true);
+      });
+
+      document.getElementById('btnPdfManualClear')?.addEventListener('click', () => {
+        pdfState.manualSelectedIds.clear();
+        renderManualProblemList();
+        regeneratePdfProblems(true);
+      });
+
+      document.getElementById('btnPdfManualPick10')?.addEventListener('click', () => {
+        const pool = getFilteredManualHayasaEntries().map(e => e.idx);
+        pdfState.manualSelectedIds = new Set(shuffleHayasaArray(pool).slice(0, 10));
+        renderManualProblemList();
+        regeneratePdfProblems(false);
+      });
+
+      document.querySelectorAll('.pdf-total-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pdfState.totalCount = parseInt(btn.dataset.pdfTotal, 10) || 8;
+          const inp = document.getElementById('pdfTotalCountInput');
+          if (inp) inp.value = pdfState.totalCount;
+          regeneratePdfProblems(true);
+        });
+      });
+
+      const totalInput = document.getElementById('pdfTotalCountInput');
+      if (totalInput) {
+        const handleTotal = (clamp) => {
+          const parsed = parseInt(totalInput.value, 10);
+          if (Number.isNaN(parsed)) {
+            if (clamp) totalInput.value = pdfState.totalCount;
+            return;
+          }
+          const clamped = Math.max(1, Math.min(100, parsed));
+          if (clamp) totalInput.value = clamped;
+          pdfState.totalCount = clamped;
+          regeneratePdfProblems(true);
+        };
+        totalInput.addEventListener('input', () => handleTotal(false));
+        totalInput.addEventListener('change', () => handleTotal(true));
+      }
+
+      document.querySelectorAll('.pdf-perpage-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pdfState.perPage = parseInt(btn.dataset.pdfPerpage, 10) || 8;
+          const inp = document.getElementById('pdfPerPageInput');
+          if (inp) inp.value = pdfState.perPage;
+          computePdfPagesMeta();
+          renderPdfPreview();
+        });
+      });
+
+      const perPageInput = document.getElementById('pdfPerPageInput');
+      if (perPageInput) {
+        const handlePerPage = (clamp) => {
+          const parsed = parseInt(perPageInput.value, 10);
+          if (Number.isNaN(parsed)) {
+            if (clamp) perPageInput.value = pdfState.perPage;
+            return;
+          }
+          const clamped = Math.max(1, Math.min(20, parsed));
+          if (clamp) perPageInput.value = clamped;
+          pdfState.perPage = clamped;
+          computePdfPagesMeta();
+          renderPdfPreview();
+        };
+        perPageInput.addEventListener('input', () => handlePerPage(false));
+        perPageInput.addEventListener('change', () => handlePerPage(true));
+      }
+
+      document.querySelectorAll('.pdf-ansmode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pdfState.answerMode = btn.dataset.pdfAnswerMode;
+          computePdfPagesMeta();
+          if (pdfState.answerMode === 'only') pdfState.previewPageIndex = 0;
+          renderPdfPreview();
+        });
+      });
+
+      document.querySelectorAll('.pdf-unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pdfState.unitStyle = btn.dataset.pdfUnit === 'slash' ? 'slash' : 'kanji';
+          updatePdfSettingsUI();
+          renderManualProblemList();
+          renderPdfPreview();
+        });
+      });
+
+      document.getElementById('pdfShowExpCheck')?.addEventListener('change', (e) => {
+        pdfState.showExplanation = e.target.checked;
+        renderPdfPreview();
+      });
+
+      document.getElementById('pdfShowFormulaFooterCheck')?.addEventListener('change', (e) => {
+        pdfState.showFormulaFooter = e.target.checked;
+        renderPdfPreview();
+      });
+
+      document.getElementById('btnPdfPrevPage')?.addEventListener('click', () => {
+        if (pdfState.previewPageIndex > 0) {
+          pdfState.previewPageIndex--;
+          renderPdfPreview();
+        }
+      });
+
+      document.getElementById('btnPdfNextPage')?.addEventListener('click', () => {
+        if (pdfState.previewPageIndex < pdfState.pagesMeta.length - 1) {
+          pdfState.previewPageIndex++;
+          renderPdfPreview();
+        }
+      });
+
+      document.getElementById('btnPdfJumpAnswer')?.addEventListener('click', () => {
+        const currentMeta = pdfState.pagesMeta[pdfState.previewPageIndex];
+        if (!currentMeta) return;
+        const targetIsAns = !currentMeta.isAnswerPage;
+        const targetIdx = pdfState.pagesMeta.findIndex(
+          m => m.isAnswerPage === targetIsAns && m.problemPageIndex === currentMeta.problemPageIndex
+        );
+        if (targetIdx >= 0) {
+          pdfState.previewPageIndex = targetIdx;
+          renderPdfPreview();
+        }
+      });
+
+      document.getElementById('btnPdfRegenerate')?.addEventListener('click', () => {
+        regeneratePdfProblems(false);
+      });
+
+      document.getElementById('btnPdfDownload')?.addEventListener('click', downloadHayasaPdf);
+
+      document.getElementById('btnPdfPrint')?.addEventListener('click', () => {
+        if (!hasValidHayasaPdfSelection() || pdfState.pagesMeta.length === 0) {
+          alert('出題する問題・条件を1つ以上選択してください。');
+          return;
+        }
+        buildHayasaPrintDom();
+        window.print();
+      });
+    }
+
+    function openPdfModal() {
+      if (isTestMode) return;
+      if (!pdfState.initialized) {
+        syncPdfStateFromApp();
+        bindPdfModalEvents();
+        renderManualProblemList();
+        pdfState.initialized = true;
+      }
+      syncPdfInputsFromState();
+      if (pdfState.problems.length === 0) {
+        regeneratePdfProblems(false);
+      } else {
+        computePdfPagesMeta();
+        renderPdfPreview();
+      }
+      toggleFlexModal('pdfModal', true);
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const modal = document.getElementById('pdfModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            renderPdfPreview();
+          }
+        });
+      }
+    }
+
+    function closePdfModal() {
+      toggleFlexModal('pdfModal', false);
+    }
 
     // ----------------------------------------------------
     // INITIALIZATION
