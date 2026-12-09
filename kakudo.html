@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小4 算数「角度のせかい」</title>
+<style>
+  :root {
+    --bg: #f8f7f2;
+    --surface: #ffffff;
+    --surface-soft: #f2f0e8;
+    --ink: #1f242d;
+    --muted: #5a6270;
+    --accent: #1d5fa7;
+    --accent-soft: #e6effa;
+    --orange: #d96b1b;
+    --orange-soft: #fdf0e4;
+    --green: #1e7d4f;
+    --green-soft: #e6f5ed;
+    --red: #c23333;
+    --border: #d8d4c8;
+    --font-jp: "BIZ UDPMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    --font-math: "Century", "Times New Roman", "BIZ UDPMincho", "Yu Mincho", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-jp);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .math, .num, .deg {
+    font-family: var(--font-math);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .var-italic {
+    font-family: "Century", "Times New Roman", serif;
+    font-style: italic;
+  }
+
+  /* ルビ（ふりがな）トグル対応 */
+  body.hide-ruby rt {
+    display: none;
+  }
+
+  ruby {
+    ruby-align: center;
+  }
+
+  rt {
+    font-size: 0.56em;
+    color: var(--muted);
+    font-weight: normal;
+  }
+
+  .tab-btn.active rt,
+  button.ctrl-btn.primary rt {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 12px 20px;
+  }
+
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .app-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  .app-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .portal-link {
+    font-family: var(--font-jp);
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 7px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .portal-link:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .toggle-btn {
+    font-family: var(--font-jp);
+    font-size: 0.92rem;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* ナビゲーションタブ */
+  nav.tabs {
+    max-width: 1080px;
+    margin: 14px auto 0;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 720px) {
+    nav.tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .tab-btn {
+    font-family: var(--font-jp);
+    font-size: 1.02rem;
+    font-weight: bold;
+    padding: 12px 10px;
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .tab-btn:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 14px auto 36px;
+    padding: 0 16px;
+  }
+
+  .panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  .panel-lead {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.9fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .canvas-wrap {
+    background: #fcfcf9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    touch-action: none;
+  }
+
+  svg.stage {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .control-group {
+    background: var(--surface-soft);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .control-title {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: var(--ink);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  button.ctrl-btn {
+    font-family: var(--font-jp);
+    font-size: 0.92rem;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  button.ctrl-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  button.ctrl-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: bold;
+  }
+
+  button.ctrl-btn.primary:hover {
+    filter: brightness(1.08);
+  }
+
+  button.ctrl-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .slider-val {
+    min-width: 56px;
+    text-align: right;
+    font-family: var(--font-math);
+    font-size: 0.98rem;
+    font-weight: bold;
+  }
+
+  /* 答えの表示：ルールに従い枠線・背景付きボックスで囲わない */
+  .answer-plain {
+    padding: 4px 2px;
+    font-size: 1.05rem;
+  }
+
+  .answer-big {
+    font-family: var(--font-math);
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent);
+    line-height: 1.25;
+  }
+
+  .answer-sub {
+    margin-top: 4px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .explain-note {
+    font-size: 0.96rem;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .step-item.done {
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  .step-badge {
+    display: inline-block;
+    min-width: 22px;
+    text-align: center;
+    font-family: var(--font-math);
+    font-weight: bold;
+  }
+
+  /* 三角定規カード */
+  .ruler-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 680px) {
+    .ruler-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ruler-card {
+    background: var(--surface-soft);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ruler-card svg {
+    width: 96px;
+    height: 70px;
+    flex-shrink: 0;
+  }
+
+  .ruler-card-text h3 {
+    margin: 0 0 2px;
+    font-size: 1rem;
+  }
+
+  .ruler-card-text p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* クイズ画面 */
+  .quiz-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-score {
+    font-family: var(--font-math);
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--ink);
+  }
+
+  .quiz-choices {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .choice-btn {
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .choice-btn.selected-ok {
+    color: var(--green);
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+
+  .choice-btn.selected-ng {
+    color: var(--red);
+    border-color: var(--red);
+    background: #fdecec;
+  }
+
+  .choice-btn:disabled {
+    cursor: default;
+  }
+
+  .quiz-feedback {
+    margin-top: 12px;
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+
+  .ok-text { color: var(--green); font-weight: bold; }
+  .ng-text { color: var(--red); font-weight: bold; }
+
+  .handle-grab { cursor: grab; }
+  .handle-grab:active { cursor: grabbing; }
+
+  .hint-inline {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 class="app-title">小学4年生 算数「<ruby>角度<rt>かくど</rt></ruby>のせかい」</h1>
+      <p class="app-subtitle"><ruby>見<rt>み</rt></ruby>て・<ruby>動<rt>うご</rt></ruby>かして・<ruby>分度器<rt>ぶんどき</rt></ruby>や<ruby>三角定規<rt>さんかくじょうぎ</rt></ruby>で<ruby>体験<rt>たいけん</rt></ruby>しよう</p>
+    </div>
+    <div class="header-controls">
+      <a href="index.html" class="portal-link">← ポータルへ</a>
+      <button id="rubyToggle" class="toggle-btn active" type="button">ふりがな：ON</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab-btn active" data-tab="basics" type="button">1. <ruby>角度<rt>かくど</rt></ruby>ってなあに？</button>
+  <button class="tab-btn" data-tab="protractor" type="button">2. <ruby>分度器<rt>ぶんどき</rt></ruby>のつかいかた</button>
+  <button class="tab-btn" data-tab="setsquare" type="button">3. <ruby>三角定規<rt>さんかくじょうぎ</rt></ruby>のひみつ</button>
+  <button class="tab-btn" data-tab="quiz" type="button">4. かくどクイズ</button>
+</nav>
+
+<main>
+  <!-- ==================== TAB 1: 基本 ==================== -->
+  <section id="panel-basics" class="panel active">
+    <p class="panel-lead">
+      <ruby>青<rt>あお</rt></ruby>いまるをドラッグして、2<ruby>本<rt>ほん</rt></ruby>の<ruby>辺<rt>へん</rt></ruby>の「<ruby>開<rt>ひら</rt></ruby>きぐあい」をかえてみましょう。
+    </p>
+
+    <div class="workspace">
+      <div class="canvas-wrap">
+        <svg id="svgBasics" class="stage" viewBox="0 0 600 420" aria-label="角度の基本インタラクティブ図"></svg>
+      </div>
+
+      <div class="side-col">
+        <div class="answer-plain">
+          <div>いまの<ruby>角度<rt>かくど</rt></ruby></div>
+          <div id="basicsAngleDisplay" class="answer-big">60°</div>
+          <div id="basicsTypeText" class="answer-sub"><ruby>直角<rt>ちょっかく</rt></ruby>より<ruby>小<rt>ちい</rt></ruby>さい<ruby>角<rt>かく</rt></ruby></div>
+          <div id="basicsFormulaText" class="explain-note" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title">たいせつなポイント：<ruby>辺<rt>へん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さをかえてみよう</div>
+          <div class="slider-row">
+            <span>みじかい</span>
+            <input id="basicsLenSlider" type="range" min="70" max="185" value="150">
+            <span>ながい</span>
+          </div>
+          <p class="explain-note" style="margin:8px 0 0;">
+            <ruby>辺<rt>へん</rt></ruby>が<ruby>長<rt>なが</rt></ruby>くなっても、<ruby>短<rt>みじか</rt></ruby>くなっても、<strong><ruby>開<rt>ひら</rt></ruby>きぐあい（<ruby>角度<rt>かくど</rt></ruby>）はおなじ</strong>です！
+          </p>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title">きまりの<ruby>角<rt>かく</rt></ruby>をためす</div>
+          <div class="btn-row" id="basicsPresets">
+            <button class="ctrl-btn" data-deg="45" type="button"><span class="num">45°</span></button>
+            <button class="ctrl-btn" data-deg="90" type="button"><ruby>直角<rt>ちょっかく</rt></ruby> (<span class="num">90°</span>)</button>
+            <button class="ctrl-btn" data-deg="135" type="button"><span class="num">135°</span></button>
+            <button class="ctrl-btn" data-deg="180" type="button"><span class="num">2</span><ruby>直角<rt>ちょっかく</rt></ruby> (<span class="num">180°</span>)</button>
+            <button class="ctrl-btn" data-deg="240" type="button"><span class="num">240°</span></button>
+            <button class="ctrl-btn" data-deg="270" type="button"><span class="num">3</span><ruby>直角<rt>ちょっかく</rt></ruby> (<span class="num">270°</span>)</button>
+            <button class="ctrl-btn" data-deg="360" type="button"><span class="num">1</span><ruby>回転<rt>かいてん</rt></ruby> (<span class="num">360°</span>)</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button id="basicsSnapBtn" class="ctrl-btn active" type="button"><span class="num">5°</span>きざみ：ON</button>
+            <button id="basicsReflexModeBtn" class="ctrl-btn" type="button"><span class="num">180°</span>より<ruby>大<rt>おお</rt></ruby>きい<ruby>角<rt>かく</rt></ruby>：<span class="num">180°＋○°</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 分度器 ==================== -->
+  <section id="panel-protractor" class="panel">
+    <p class="panel-lead">
+      <ruby>分度器<rt>ぶんどき</rt></ruby>をドラッグして<ruby>動<rt>うご</rt></ruby>かし、<ruby>角度<rt>かくど</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ってみましょう。<strong><span class="num">0°</span>の<ruby>線<rt>せん</rt></ruby></strong>から<ruby>数<rt>かぞ</rt></ruby>えるのがコツです！
+    </p>
+
+    <div class="workspace">
+      <div class="canvas-wrap">
+        <svg id="svgProtractor" class="stage" viewBox="0 0 680 460" aria-label="動かせる分度器"></svg>
+      </div>
+
+      <div class="side-col">
+        <div class="control-group">
+          <div class="control-title"><ruby>測<rt>はか</rt></ruby>る<ruby>問題<rt>もんだい</rt></ruby>をえらぶ</div>
+          <div class="btn-row" id="protProblems">
+            <button class="ctrl-btn active" data-prob="0" type="button">れい<span class="num">1</span> (<ruby>右<rt>みぎ</rt></ruby>ひらき)</button>
+            <button class="ctrl-btn" data-prob="1" type="button">れい<span class="num">2</span> (<ruby>左<rt>ひだり</rt></ruby>ひらき)</button>
+            <button class="ctrl-btn" data-prob="2" type="button">れい<span class="num">3</span> (ななめ)</button>
+            <button class="ctrl-btn" data-prob="3" type="button">れい<span class="num">4</span> (<ruby>辺<rt>へん</rt></ruby>がみじかい)</button>
+            <button class="ctrl-btn" data-prob="4" type="button">れい<span class="num">5</span> (<span class="num">180°</span>より<ruby>大<rt>おお</rt></ruby>きい)</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button id="protRandomBtn" class="ctrl-btn" type="button">ランダムな<ruby>角<rt>かく</rt></ruby></button>
+            <button id="protExtendBtn" class="ctrl-btn" type="button"><ruby>辺<rt>へん</rt></ruby>をのばす（<ruby>補助線<rt>ほじょせん</rt></ruby>）</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><ruby>分度器<rt>ぶんどき</rt></ruby>の<ruby>向<rt>む</rt></ruby>き・<ruby>位置<rt>いち</rt></ruby></div>
+          <div class="slider-row">
+            <span>まわす</span>
+            <input id="protRotSlider" type="range" min="-180" max="180" value="0">
+            <span id="protRotVal" class="slider-val">0°</span>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button id="protRotMinus5" class="ctrl-btn" type="button"><span class="num">-5°</span></button>
+            <button id="protRotMinus1" class="ctrl-btn" type="button"><span class="num">-1°</span></button>
+            <button id="protRotPlus1" class="ctrl-btn" type="button"><span class="num">+1°</span></button>
+            <button id="protRotPlus5" class="ctrl-btn" type="button"><span class="num">+5°</span></button>
+            <button id="protSnapBtn" class="ctrl-btn primary" type="button">ピタッとあわせる</button>
+            <button id="protResetBtn" class="ctrl-btn" type="button">もとに<ruby>戻<rt>もど</rt></ruby>す</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><ruby>測<rt>はか</rt></ruby>りかたチェック</div>
+          <ul class="step-list" id="protChecklist">
+            <li id="chkCenter" class="step-item"><span class="step-badge">○</span><span><ruby>分度器<rt>ぶんどき</rt></ruby>の<strong><ruby>中心<rt>ちゅうしん</rt></ruby></strong>を<ruby>角<rt>かく</rt></ruby>の<strong><ruby>頂点<rt>ちょうてん</rt></ruby></strong>にあわせる</span></li>
+            <li id="chkZero" class="step-item"><span class="step-badge">○</span><span><strong><span class="num">0°</span>の<ruby>線<rt>せん</rt></ruby></strong>をかたほうの<ruby>辺<rt>へん</rt></ruby>にあわせる</span></li>
+            <li id="chkRead" class="step-item"><span class="step-badge">○</span><span>あわせた<strong><span class="num">0°</span>から</strong><ruby>目盛<rt>めも</rt></ruby>りをよむ</span></li>
+          </ul>
+          <p id="protHintMsg" class="explain-note" style="margin:8px 0 0;"></p>
+        </div>
+
+        <div class="answer-plain">
+          <button id="protRevealBtn" class="ctrl-btn" type="button"><ruby>答<rt>こた</rt></ruby>えを<ruby>見<rt>み</rt></ruby>る / かくす</button>
+          <div id="protAnswerBox" style="display:none; margin-top:8px;">
+            <div id="protAnswerDeg" class="answer-big"></div>
+            <div id="protAnswerNote" class="explain-note"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: 三角定規 ==================== -->
+  <section id="panel-setsquare" class="panel">
+    <p class="panel-lead">
+      <ruby>学校<rt>がっこう</rt></ruby>でつかう<span class="num">2</span>まいの<ruby>三角定規<rt>さんかくじょうぎ</rt></ruby>は、<ruby>決<rt>き</rt></ruby>まった<ruby>角度<rt>かくど</rt></ruby>をもっています。<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせていろいろな<ruby>角度<rt>かくど</rt></ruby>をつくってみよう！
+    </p>
+
+    <div class="ruler-cards">
+      <div class="ruler-card">
+        <svg viewBox="0 0 110 80">
+          <polygon points="15,68 85,68 15,12" fill="rgba(29,95,167,0.22)" stroke="#1d5fa7" stroke-width="2"/>
+          <polyline points="15,58 25,58 25,68" fill="none" stroke="#c23333" stroke-width="1.8"/>
+          <text x="24" y="63" font-size="10" font-family="Century, serif" fill="#c23333">90°</text>
+          <text x="58" y="64" font-size="10" font-family="Century, serif" fill="#1d5fa7">45°</text>
+          <text x="18" y="32" font-size="10" font-family="Century, serif" fill="#1d5fa7">45°</text>
+        </svg>
+        <div class="ruler-card-text">
+          <h3><ruby>青<rt>あお</rt></ruby>の<ruby>三角定規<rt>さんかくじょうぎ</rt></ruby></h3>
+          <p class="math">45° ・ 45° ・ 90°</p>
+        </div>
+      </div>
+      <div class="ruler-card">
+        <svg viewBox="0 0 110 80">
+          <polygon points="12,68 98,68 12,18" fill="rgba(217,107,27,0.22)" stroke="#d96b1b" stroke-width="2"/>
+          <polyline points="12,58 22,58 22,68" fill="none" stroke="#c23333" stroke-width="1.8"/>
+          <text x="22" y="63" font-size="10" font-family="Century, serif" fill="#c23333">90°</text>
+          <text x="64" y="64" font-size="10" font-family="Century, serif" fill="#b3510a">30°</text>
+          <text x="16" y="38" font-size="10" font-family="Century, serif" fill="#b3510a">60°</text>
+        </svg>
+        <div class="ruler-card-text">
+          <h3>オレンジの<ruby>三角定規<rt>さんかくじょうぎ</rt></ruby></h3>
+          <p class="math">30° ・ 60° ・ 90°</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="canvas-wrap">
+        <svg id="svgSetSquare" class="stage" viewBox="0 0 680 430" aria-label="動かせる三角定規"></svg>
+      </div>
+
+      <div class="side-col">
+        <div class="control-group">
+          <div class="control-title">よく<ruby>出<rt>で</rt></ruby>る<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせ（クリックで<ruby>並<rt>なら</rt></ruby>ぶよ）</div>
+          <div class="btn-row" id="ssPresets">
+            <button class="ctrl-btn" data-ss="75" type="button"><span class="num">45°＋30°＝75°</span></button>
+            <button class="ctrl-btn" data-ss="105" type="button"><span class="num">45°＋60°＝105°</span></button>
+            <button class="ctrl-btn" data-ss="120" type="button"><span class="num">90°＋30°＝120°</span></button>
+            <button class="ctrl-btn" data-ss="135" type="button"><span class="num">90°＋45°＝135°</span></button>
+            <button class="ctrl-btn" data-ss="150" type="button"><span class="num">90°＋60°＝150°</span></button>
+            <button class="ctrl-btn" data-ss="15" type="button"><span class="num">60°−45°＝15°</span></button>
+          </div>
+          <div id="ssExplain" class="answer-plain" style="margin-top:10px;">
+            <div id="ssFormula" class="answer-big" style="font-size:1.75rem;"></div>
+            <div id="ssNote" class="explain-note"></div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title"><ruby>自分<rt>じぶん</rt></ruby>で<ruby>動<rt>うご</rt></ruby>かす（<ruby>定規<rt>じょうぎ</rt></ruby>をドラッグ／クリックで<ruby>選択<rt>せんたく</rt></ruby>）</div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button id="ssSelectA" class="ctrl-btn active" type="button"><ruby>青<rt>あお</rt></ruby>(<span class="num">45°・45°・90°</span>)</button>
+            <button id="ssSelectB" class="ctrl-btn" type="button">オレンジ(<span class="num">30°・60°・90°</span>)</button>
+          </div>
+          <div class="btn-row">
+            <button id="ssRotM15" class="ctrl-btn" type="button">左へ <span class="num">15°</span></button>
+            <button id="ssRotP15" class="ctrl-btn" type="button">右へ <span class="num">15°</span></button>
+            <button id="ssRotM5" class="ctrl-btn" type="button">左へ <span class="num">5°</span></button>
+            <button id="ssRotP5" class="ctrl-btn" type="button">右へ <span class="num">5°</span></button>
+            <button id="ssFlipBtn" class="ctrl-btn" type="button"><ruby>裏返<rt>うらがえ</rt></ruby>す</button>
+            <button id="ssResetBtn" class="ctrl-btn" type="button">リセット</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: クイズ ==================== -->
+  <section id="panel-quiz" class="panel">
+    <div class="quiz-topbar">
+      <div class="btn-row" id="quizModeBtns">
+        <button class="ctrl-btn active" data-qmode="all" type="button">ぜんぶから出題</button>
+        <button class="ctrl-btn" data-qmode="protractor" type="button"><ruby>分度器<rt>ぶんどき</rt></ruby>をよむ</button>
+        <button class="ctrl-btn" data-qmode="calc" type="button"><ruby>計算<rt>けいさん</rt></ruby>・<ruby>三角定規<rt>さんかくじょうぎ</rt></ruby></button>
+        <button class="ctrl-btn" data-qmode="estimate" type="button"><ruby>大<rt>おお</rt></ruby>きさあて</button>
+      </div>
+      <div class="quiz-score">
+        せいかい：<span id="quizCorrectCount">0</span> ／ <span id="quizTotalCount">0</span> <ruby>問<rt>もん</rt></ruby>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="canvas-wrap">
+        <svg id="svgQuiz" class="stage" viewBox="0 0 640 410" aria-label="角度クイズの図"></svg>
+      </div>
+
+      <div class="side-col">
+        <div class="control-group">
+          <div class="control-title" id="quizCategory">もんだい</div>
+          <p id="quizQuestion" class="explain-note" style="margin:0; font-size:1.08rem; font-weight:bold;"></p>
+
+          <div id="quizChoices" class="quiz-choices"></div>
+        </div>
+
+        <div id="quizFeedbackArea" class="answer-plain" style="display:none;">
+          <div id="quizResultLabel" style="font-size:1.25rem;"></div>
+          <div id="quizAnswerText" class="answer-big" style="font-size:1.9rem; margin-top:4px;"></div>
+          <div id="quizExplainText" class="explain-note" style="margin-top:6px;"></div>
+          <div style="margin-top:12px;">
+            <button id="quizNextBtn" class="ctrl-btn primary" type="button">つぎの<ruby>問題<rt>もんだい</rt></ruby>へ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function rad(deg) { return (deg * Math.PI) / 180; }
+  function degNorm(d) {
+    let x = d % 360;
+    if (x < 0) x += 360;
+    return x;
+  }
+
+  // SVG上で、角度0°=右(+X)、反時計回り（数学標準）で上(-Y)が+90°になる座標変換
+  function pt(cx, cy, r, degCCW) {
+    const a = rad(degCCW);
+    return {
+      x: cx + r * Math.cos(a),
+      y: cy - r * Math.sin(a)
+    };
+  }
+
+  // SVG弧パス（反時計回りに startDeg -> startDeg + sweepDeg）
+  function sectorPath(cx, cy, r, startDeg, sweepDeg) {
+    if (sweepDeg <= 0.1) return "";
+    if (sweepDeg >= 359.9) {
+      return `M ${cx} ${cy} m -${r}, 0 a ${r},${r} 0 1,0 ${r*2},0 a ${r},${r} 0 1,0 -${r*2},0`;
+    }
+    const p1 = pt(cx, cy, r, startDeg);
+    const p2 = pt(cx, cy, r, startDeg + sweepDeg);
+    const largeArc = sweepDeg > 180 ? 1 : 0;
+    // SVGではY軸が下向きなので反時計回りは sweepFlag=0
+    return `M ${cx} ${cy} L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} Z`;
+  }
+
+  function arcPath(cx, cy, r, startDeg, sweepDeg) {
+    if (sweepDeg <= 0.1) return "";
+    if (sweepDeg >= 359.9) {
+      return `M ${cx + r} ${cy} A ${r} ${r} 0 1 0 ${cx - r} ${cy} A ${r} ${r} 0 1 0 ${cx + r} ${cy}`;
+    }
+    const p1 = pt(cx, cy, r, startDeg);
+    const p2 = pt(cx, cy, r, startDeg + sweepDeg);
+    const largeArc = sweepDeg > 180 ? 1 : 0;
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+
+  function rightAngleSymbol(cx, cy, size, startDeg, parent, color = "#c23333") {
+    const p1 = pt(cx, cy, size, startDeg);
+    const p2 = pt(cx, cy, size * Math.SQRT2, startDeg + 45);
+    const p3 = pt(cx, cy, size, startDeg + 90);
+    return el("polyline", {
+      points: `${p1.x.toFixed(2)},${p1.y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)} ${p3.x.toFixed(2)},${p3.y.toFixed(2)}`,
+      fill: "none",
+      stroke: color,
+      "stroke-width": 2.4
+    }, parent);
+  }
+
+  function clientToSvg(svg, clientX, clientY) {
+    const rect = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    return {
+      x: ((clientX - rect.left) / rect.width) * vb.width,
+      y: ((clientY - rect.top) / rect.height) * vb.height
+    };
+  }
+
+  // ==================== 共通: ふりがな・タブ切替 ====================
+  const rubyBtn = document.getElementById("rubyToggle");
+  rubyBtn.addEventListener("click", () => {
+    const off = document.body.classList.toggle("hide-ruby");
+    rubyBtn.textContent = off ? "ふりがな：OFF" : "ふりがな：ON";
+    rubyBtn.classList.toggle("active", !off);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // ==================== TAB 1: 角度の基本 ====================
+  const svgBasics = document.getElementById("svgBasics");
+  const basicsState = {
+    angle: 60,
+    armLen: 150,
+    snap5: true,
+    reflexMode: "add180" // "add180" or "sub360"
+  };
+
+  const basicsAngleDisplay = document.getElementById("basicsAngleDisplay");
+  const basicsTypeText = document.getElementById("basicsTypeText");
+  const basicsFormulaText = document.getElementById("basicsFormulaText");
+  const basicsLenSlider = document.getElementById("basicsLenSlider");
+  const basicsSnapBtn = document.getElementById("basicsSnapBtn");
+  const basicsReflexModeBtn = document.getElementById("basicsReflexModeBtn");
+
+  function drawBasics() {
+    svgBasics.innerHTML = "";
+    const cx = 290, cy = 225;
+    const { angle, armLen, reflexMode } = basicsState;
+
+    // 薄い方眼ガイド
+    const gridG = el("g", { opacity: "0.35" }, svgBasics);
+    for (let x = 30; x <= 570; x += 30) {
+      el("line", { x1: x, y1: 15, x2: x, y2: 405, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+    for (let y = 15; y <= 405; y += 30) {
+      el("line", { x1: 30, y1: y, x2: 570, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+
+    // 180°超えの補助線（点線）
+    if (angle > 180 && angle < 360) {
+      const opp = pt(cx, cy, armLen + 22, 180);
+      el("line", {
+        x1: cx, y1: cy, x2: opp.x, y2: opp.y,
+        stroke: "#888", "stroke-width": 2, "stroke-dasharray": "6,5"
+      }, svgBasics);
+      el("text", {
+        x: opp.x - 10, y: opp.y - 10,
+        "font-family": "Century, serif", "font-size": 14, fill: "#5a6270", "text-anchor": "end"
+      }, svgBasics).textContent = "180°の線";
+    }
+
+    // 扇形（角度の大きさは辺の長さに依存せず一定半径 r=62 で見せる）
+    const arcR = 62;
+    if (angle > 180 && angle < 360) {
+      if (reflexMode === "add180") {
+        el("path", { d: sectorPath(cx, cy, arcR, 0, 180), fill: "rgba(29,95,167,0.22)" }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, 180, angle - 180), fill: "rgba(217,107,27,0.28)" }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 0, 180), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.4 }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 180, angle - 180), fill: "none", stroke: "#d96b1b", "stroke-width": 2.8 }, svgBasics);
+      } else {
+        el("path", { d: sectorPath(cx, cy, arcR, 0, angle), fill: "rgba(29,95,167,0.22)" }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, angle, 360 - angle), fill: "rgba(194,51,51,0.16)" }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.6 }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, angle, 360 - angle), fill: "none", stroke: "#c23333", "stroke-width": 2.2, "stroke-dasharray": "4,3" }, svgBasics);
+      }
+    } else if (angle === 90) {
+      el("path", { d: sectorPath(cx, cy, arcR, 0, 90), fill: "rgba(194,51,51,0.15)" }, svgBasics);
+      rightAngleSymbol(cx, cy, 24, 0, svgBasics, "#c23333");
+    } else if (angle > 0) {
+      el("path", { d: sectorPath(cx, cy, arcR, 0, angle), fill: "rgba(29,95,167,0.24)" }, svgBasics);
+      el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.6 }, svgBasics);
+    }
+
+    // 2本の辺
+    const end0 = pt(cx, cy, armLen, 0);
+    const end1 = pt(cx, cy, armLen, angle);
+    el("line", { x1: cx, y1: cy, x2: end0.x, y2: end0.y, stroke: "#1f242d", "stroke-width": 4, "stroke-linecap": "round" }, svgBasics);
+    el("line", { x1: cx, y1: cy, x2: end1.x, y2: end1.y, stroke: "#1d5fa7", "stroke-width": 4, "stroke-linecap": "round" }, svgBasics);
+
+    // 頂点
+    el("circle", { cx, cy, r: 6, fill: "#1f242d" }, svgBasics);
+    const vtxDir = (angle > 160 && angle < 280) ? 45 : 210;
+    const vtxPt = pt(cx, cy, 24, vtxDir);
+    el("text", {
+      x: vtxPt.x, y: vtxPt.y + 4,
+      "font-family": '"BIZ UDPMincho", serif', "font-size": 14, fill: "#5a6270",
+      "text-anchor": "middle",
+      "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
+    }, svgBasics).textContent = "頂点";
+
+    // ラベル（角度の数字）
+    const midDeg = angle === 360 ? 45 : angle / 2;
+    const lblPt = pt(cx, cy, arcR + 28, midDeg);
+    const lbl = el("text", {
+      x: lblPt.x, y: lblPt.y + 6,
+      "font-family": "Century, serif", "font-size": 21, "font-weight": "bold",
+      fill: "#1d5fa7", "text-anchor": "middle",
+      "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
+    }, svgBasics);
+    lbl.textContent = angle + "°";
+
+    // ドラッグハンドル
+    const hPt = pt(cx, cy, armLen, angle);
+    const handle = el("circle", {
+      cx: hPt.x, cy: hPt.y, r: 14,
+      fill: "#1d5fa7", stroke: "#ffffff", "stroke-width": 3,
+      class: "handle-grab", id: "basicsHandle"
+    }, svgBasics);
+
+    // ドラッグ案内ラベル
+    el("text", {
+      x: hPt.x, y: hPt.y - 22,
+      "font-family": '"BIZ UDPMincho", serif', "font-size": 12.5,
+      fill: "#1d5fa7", "text-anchor": "middle", "pointer-events": "none",
+      "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
+    }, svgBasics).textContent = "まわす";
+
+    // プリセットボタンのアクティブ同期
+    document.querySelectorAll("#basicsPresets button").forEach(btn => {
+      btn.classList.toggle("active", Number(btn.dataset.deg) === angle);
+    });
+
+    // テキスト情報の更新
+    basicsAngleDisplay.textContent = angle + "°";
+    let typeHtml = "";
+    let formulaHtml = "";
+
+    if (angle === 0) {
+      typeHtml = "まだ<ruby>開<rt>ひら</rt></ruby>いていません（<span class='num'>0°</span>）";
+    } else if (angle < 90) {
+      typeHtml = "<ruby>直角<rt>ちょっかく</rt></ruby>（<span class='num'>90°</span>）より<ruby>小<rt>ちい</rt></ruby>さい<ruby>角<rt>かく</rt></ruby>";
+    } else if (angle === 90) {
+      typeHtml = "<strong>1<ruby>直角<rt>ちょっかく</rt></ruby></strong>（<span class='num'>90°</span>）！ ノートのかどと同じ大きさです。";
+    } else if (angle < 180) {
+      typeHtml = "<ruby>直角<rt>ちょっかく</rt></ruby>（<span class='num'>90°</span>）より<ruby>大<rt>おお</rt></ruby>きく、<span class='num'>180°</span>より<ruby>小<rt>ちい</rt></ruby>さい<ruby>角<rt>かく</rt></ruby>";
+    } else if (angle === 180) {
+      typeHtml = "<strong>2<ruby>直角<rt>ちょっかく</rt></ruby></strong>（<span class='num'>180°</span>）！ まっすぐな<ruby>直線<rt>ちょくせん</rt></ruby>になります。";
+      formulaHtml = "<span class='math'>90° × 2 ＝ 180°</span>";
+    } else if (angle < 360) {
+      if (angle === 270) {
+        typeHtml = "<strong>3<ruby>直角<rt>ちょっかく</rt></ruby></strong>（<span class='num'>270°</span>）";
+      } else {
+        typeHtml = "<span class='num'>180°</span>より<ruby>大<rt>おお</rt></ruby>きい<ruby>角<rt>かく</rt></ruby>";
+      }
+      if (reflexMode === "add180") {
+        const rest = angle - 180;
+        formulaHtml = `考え方：<span class="math">180° ＋ ${rest}° ＝ ${angle}°</span>`;
+      } else {
+        const opp = 360 - angle;
+        formulaHtml = `考え方：<span class="math">360° − ${opp}° ＝ ${angle}°</span>`;
+      }
+    } else {
+      typeHtml = "<strong>4<ruby>直角<rt>ちょっかく</rt></ruby></strong>（<span class='num'>360°</span>）！ ぐるっと<strong>1<ruby>回転<rt>かいてん</rt></ruby></strong>です。";
+      formulaHtml = "<span class='math'>90° × 4 ＝ 360°</span>";
+    }
+
+    basicsTypeText.innerHTML = typeHtml;
+    basicsFormulaText.innerHTML = formulaHtml;
+  }
+
+  let basicsDragging = false;
+  svgBasics.addEventListener("pointerdown", e => {
+    const p = clientToSvg(svgBasics, e.clientX, e.clientY);
+    const hPt = pt(290, 225, basicsState.armLen, basicsState.angle);
+    const dist = Math.hypot(p.x - hPt.x, p.y - hPt.y);
+    if (dist < 32 || e.target.id === "basicsHandle") {
+      basicsDragging = true;
+      svgBasics.setPointerCapture(e.pointerId);
+    }
+  });
+  svgBasics.addEventListener("pointermove", e => {
+    if (!basicsDragging) return;
+    const p = clientToSvg(svgBasics, e.clientX, e.clientY);
+    const dx = p.x - 290;
+    const dy = 225 - p.y;
+    let deg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
+    if (deg < 0) deg += 360;
+    if (basicsState.snap5) {
+      deg = Math.round(deg / 5) * 5;
+    }
+    if (deg === 0 && basicsState.angle > 300) deg = 360;
+    basicsState.angle = deg;
+    drawBasics();
+  });
+  svgBasics.addEventListener("pointerup", () => { basicsDragging = false; });
+  svgBasics.addEventListener("pointercancel", () => { basicsDragging = false; });
+
+  basicsLenSlider.addEventListener("input", e => {
+    basicsState.armLen = Number(e.target.value);
+    drawBasics();
+  });
+
+  document.querySelectorAll("#basicsPresets button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      basicsState.angle = Number(btn.dataset.deg);
+      drawBasics();
+    });
+  });
+
+  basicsSnapBtn.addEventListener("click", () => {
+    basicsState.snap5 = !basicsState.snap5;
+    basicsSnapBtn.innerHTML = basicsState.snap5 ? '<span class="num">5°</span>きざみ：ON' : '<span class="num">1°</span>きざみ：ON';
+    basicsSnapBtn.classList.toggle("active", basicsState.snap5);
+  });
+
+  basicsReflexModeBtn.addEventListener("click", () => {
+    basicsState.reflexMode = basicsState.reflexMode === "add180" ? "sub360" : "add180";
+    basicsReflexModeBtn.innerHTML = basicsState.reflexMode === "add180"
+      ? '<span class="num">180°</span>より<ruby>大<rt>おお</rt></ruby>きい<ruby>角<rt>かく</rt></ruby>：<span class="num">180°＋○°</span>'
+      : '<span class="num">180°</span>より<ruby>大<rt>おお</rt></ruby>きい<ruby>角<rt>かく</rt></ruby>：<span class="num">360°−○°</span>';
+    drawBasics();
+  });
+
+  drawBasics();
+
+  // ==================== TAB 2: 分度器 ====================
+  const svgProt = document.getElementById("svgProtractor");
+  const protPresets = [
+    { name: "右ひらき", vx: 290, vy: 270, baseDeg: 0, span: 55, armLen: 210 },
+    { name: "左ひらき", vx: 390, vy: 270, baseDeg: 55, span: 125, armLen: 205 },
+    { name: "ななめ", vx: 290, vy: 280, baseDeg: 25, span: 75, armLen: 205 },
+    { name: "辺がみじかい", vx: 290, vy: 270, baseDeg: 0, span: 40, armLen: 88 },
+    { name: "180°より大きい", vx: 330, vy: 225, baseDeg: 0, span: 225, armLen: 185 }
+  ];
+
+  const protState = {
+    problem: { ...protPresets[0] },
+    px: 450,
+    py: 375,
+    pRot: 0, // CCW degrees
+    extendLines: false,
+    showAnswer: false
+  };
+
+  // 分度器SVG描画ヘルパー（中心 (0,0), 半径 R=155, 0°が右、180°が左）
+  function renderProtractorBody(parent, R = 155, opts = {}) {
+    const g = el("g", {}, parent);
+    // 半透明のプラスチック本体（少し下に台座の余裕）
+    el("path", {
+      d: `M ${-R - 14} 20 L ${R + 14} 20 L ${R + 14} 0 A ${R + 14} ${R + 14} 0 0 0 ${-R - 14} 0 Z`,
+      fill: "rgba(255, 255, 255, 0.78)",
+      stroke: "#486581",
+      "stroke-width": 1.8
+    }, g);
+
+    // 内側のくり抜き窓
+    const innerR = 66;
+    el("path", {
+      d: `M ${-innerR} 0 A ${innerR} ${innerR} 0 0 1 ${innerR} 0 Z`,
+      fill: "rgba(235, 243, 252, 0.38)",
+      stroke: "#829ab1",
+      "stroke-width": 1.1
+    }, g);
+
+    // 0°-180°の基準線
+    el("line", { x1: -R - 8, y1: 0, x2: R + 8, y2: 0, stroke: "#1d5fa7", "stroke-width": 1.4 }, g);
+    // 中心十字
+    el("line", { x1: 0, y1: -10, x2: 0, y2: 10, stroke: "#c23333", "stroke-width": 1.8 }, g);
+    el("circle", { cx: 0, cy: 0, r: 4.5, fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+
+    // 目盛り: 0° (右) 〜 180° (左)
+    // 外側数字: 左が0, 右が180 (時計回りの角を読む用) -> a = 180 - outerDeg
+    // 内側数字: 右が0, 左が180 (反時計回りの角を読む用) -> a = innerDeg
+    for (let d = 0; d <= 180; d++) {
+      const is10 = d % 10 === 0;
+      const is5 = d % 5 === 0;
+      const tickLen = is10 ? 18 : (is5 ? 12 : 7);
+      const pOut = pt(0, 0, R + 12, d);
+      const pIn = pt(0, 0, R + 12 - tickLen, d);
+      el("line", {
+        x1: pOut.x.toFixed(2), y1: pOut.y.toFixed(2),
+        x2: pIn.x.toFixed(2), y2: pIn.y.toFixed(2),
+        stroke: is10 ? "#1f242d" : "#5a6270",
+        "stroke-width": is10 ? 1.5 : (is5 ? 1.1 : 0.7)
+      }, g);
+
+      if (is10) {
+        // 外側ラベル（左が0 -> 右が180）
+        const outerVal = 180 - d;
+        const pOuterLbl = pt(0, 0, R - 17, d);
+        const tOut = el("text", {
+          x: pOuterLbl.x.toFixed(2), y: pOuterLbl.y.toFixed(2),
+          "font-family": "Century, serif", "font-size": outerVal === 90 ? 11.5 : 10.5,
+          "font-weight": "bold",
+          fill: outerVal === 0 ? "#c23333" : "#1f242d",
+          "text-anchor": "middle", "dominant-baseline": "central",
+          transform: `rotate(${90 - d}, ${pOuterLbl.x.toFixed(2)}, ${pOuterLbl.y.toFixed(2)})`
+        }, g);
+        tOut.textContent = outerVal;
+
+        // 内側ラベル（右が0 -> 左が180、90°は1つで共有）
+        if (d !== 90) {
+          const innerVal = d;
+          const pInnerLbl = pt(0, 0, R - 34, d);
+          const tIn = el("text", {
+            x: pInnerLbl.x.toFixed(2), y: pInnerLbl.y.toFixed(2),
+            "font-family": "Century, serif", "font-size": 10,
+            fill: innerVal === 0 ? "#c23333" : "#1d5fa7",
+            "text-anchor": "middle", "dominant-baseline": "central",
+            transform: `rotate(${90 - d}, ${pInnerLbl.x.toFixed(2)}, ${pInnerLbl.y.toFixed(2)})`
+          }, g);
+          tIn.textContent = innerVal;
+        }
+      }
+    }
+
+    if (!opts.noHandles) {
+      // 回転用つまみ（上端90°の位置）
+      el("circle", {
+        cx: 0, cy: -R - 22, r: 10,
+        fill: "#d96b1b", stroke: "#ffffff", "stroke-width": 2,
+        class: "handle-grab", "data-role": "prot-rotate"
+      }, g);
+      el("line", { x1: 0, y1: -R - 12, x2: 0, y2: -R - 4, stroke: "#d96b1b", "stroke-width": 2 }, g);
+    }
+
+    return g;
+  }
+
+  function updateProtractorUI() {
+    document.getElementById("protRotSlider").value = protState.pRot;
+    document.getElementById("protRotVal").textContent = protState.pRot + "°";
+
+    const prob = protState.problem;
+    const distCenter = Math.hypot(protState.px - prob.vx, protState.py - prob.vy);
+    const centerOk = distCenter <= 12;
+
+    // 分度器の0°-180°の線の向きが、問題の2辺のどちらかに合っているか（180°反転も許容）
+    const pRotNorm = degNorm(protState.pRot);
+    const side1 = degNorm(prob.baseDeg);
+    const side2 = degNorm(prob.baseDeg + prob.span);
+
+    function angleDiffLine(a, b) {
+      const d = Math.abs(degNorm(a - b));
+      const d180 = Math.abs(degNorm(a - (b + 180)));
+      return Math.min(d, 360 - d, d180, 360 - d180);
+    }
+
+    const zeroOk = centerOk && (angleDiffLine(pRotNorm, side1) <= 3 || angleDiffLine(pRotNorm, side2) <= 3);
+
+    const chkCenter = document.getElementById("chkCenter");
+    const chkZero = document.getElementById("chkZero");
+    const chkRead = document.getElementById("chkRead");
+
+    chkCenter.classList.toggle("done", centerOk);
+    chkCenter.querySelector(".step-badge").textContent = centerOk ? "✓" : "○";
+
+    chkZero.classList.toggle("done", zeroOk);
+    chkZero.querySelector(".step-badge").textContent = zeroOk ? "✓" : "○";
+
+    chkRead.classList.toggle("done", zeroOk);
+    chkRead.querySelector(".step-badge").textContent = zeroOk ? "✓" : "○";
+
+    const hintEl = document.getElementById("protHintMsg");
+    if (!centerOk) {
+      hintEl.innerHTML = "まず、分度器の<strong>赤い＋（中心）</strong>を、角の<strong>頂点</strong>にドラッグしてあわせよう。";
+    } else if (!zeroOk) {
+      hintEl.innerHTML = "中心があいました！つぎに、<strong>オレンジのまる</strong>やスライダーで分度器をまわして、<strong>0°の線</strong>をどちらかの辺にあわせよう。";
+    } else {
+      if (prob.span > 180) {
+        hintEl.innerHTML = "180°より大きい角は、180°の線から<strong>はみ出たぶん</strong>を分度器で測って「<span class='math'>180° ＋ ○°</span>」で求めよう！";
+      } else {
+        hintEl.innerHTML = "ばっちり！ あわせた<strong>赤い0°</strong>から順番に目盛りをよんでみよう。";
+      }
+    }
+  }
+
+  function drawProtractorScene() {
+    svgProt.innerHTML = "";
+    const prob = protState.problem;
+    const { vx, vy, baseDeg, span, armLen } = prob;
+
+    // 補助延長線（辺が短いときやトグルON時）
+    if (protState.extendLines) {
+      const ext1 = pt(vx, vy, 230, baseDeg);
+      const ext2 = pt(vx, vy, 230, baseDeg + span);
+      el("line", { x1: vx, y1: vy, x2: ext1.x, y2: ext1.y, stroke: "#d96b1b", "stroke-width": 1.8, "stroke-dasharray": "5,4" }, svgProt);
+      el("line", { x1: vx, y1: vy, x2: ext2.x, y2: ext2.y, stroke: "#d96b1b", "stroke-width": 1.8, "stroke-dasharray": "5,4" }, svgProt);
+    }
+
+    // 問題の角の扇形
+    el("path", { d: sectorPath(vx, vy, 46, baseDeg, span), fill: "rgba(29,95,167,0.18)" }, svgProt);
+    el("path", { d: arcPath(vx, vy, 46, baseDeg, span), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.2 }, svgProt);
+
+    if (span > 180) {
+      const opp = pt(vx, vy, 210, baseDeg + 180);
+      el("line", { x1: vx, y1: vy, x2: opp.x, y2: opp.y, stroke: "#888", "stroke-width": 1.6, "stroke-dasharray": "6,4" }, svgProt);
+    }
+
+    // 2本の辺
+    const e1 = pt(vx, vy, armLen, baseDeg);
+    const e2 = pt(vx, vy, armLen, baseDeg + span);
+    el("line", { x1: vx, y1: vy, x2: e1.x, y2: e1.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svgProt);
+    el("line", { x1: vx, y1: vy, x2: e2.x, y2: e2.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svgProt);
+    el("circle", { cx: vx, cy: vy, r: 5, fill: "#1f242d" }, svgProt);
+
+    // 動かせる分度器グループ
+    // CSS/SVGのrotateは時計回り正なので、CCWのpRotに対して -pRot を使う
+    const pGroup = el("g", {
+      transform: `translate(${protState.px}, ${protState.py}) rotate(${-protState.pRot})`,
+      class: "handle-grab",
+      id: "protDraggable"
+    }, svgProt);
+    renderProtractorBody(pGroup, 155);
+
+    // 答え表示
+    const ansBox = document.getElementById("protAnswerBox");
+    if (protState.showAnswer) {
+      ansBox.style.display = "block";
+      document.getElementById("protAnswerDeg").textContent = span + "°";
+      if (span > 180) {
+        document.getElementById("protAnswerNote").innerHTML =
+          `まっすぐの線（<span class="math">180°</span>）＋ はみ出た角（<span class="math">${span - 180}°</span>）＝ <span class="math">${span}°</span>`;
+      } else if (baseDeg === 0 && span <= 90) {
+        document.getElementById("protAnswerNote").innerHTML =
+          "右の0°（内側の青い目盛り）から数えます。";
+      } else if (baseDeg + span === 180) {
+        document.getElementById("protAnswerNote").innerHTML =
+          "左の0°（外側の黒い目盛り）から数えます。";
+      } else {
+        document.getElementById("protAnswerNote").innerHTML =
+          "0°の線をあわせた側の「0」から数えて読みます。";
+      }
+    } else {
+      ansBox.style.display = "none";
+    }
+
+    updateProtractorUI();
+  }
+
+  let protDragMode = null; // "move" | "rotate"
+  let protDragOffset = { x: 0, y: 0 };
+
+  svgProt.addEventListener("pointerdown", e => {
+    const p = clientToSvg(svgProt, e.clientX, e.clientY);
+    if (e.target.dataset && e.target.dataset.role === "prot-rotate") {
+      protDragMode = "rotate";
+      svgProt.setPointerCapture(e.pointerId);
+      return;
+    }
+    const dist = Math.hypot(p.x - protState.px, p.y - protState.py);
+    if (dist <= 175 || e.target.closest("#protDraggable")) {
+      protDragMode = "move";
+      protDragOffset.x = p.x - protState.px;
+      protDragOffset.y = p.y - protState.py;
+      svgProt.setPointerCapture(e.pointerId);
+    }
+  });
+
+  svgProt.addEventListener("pointermove", e => {
+    if (!protDragMode) return;
+    const p = clientToSvg(svgProt, e.clientX, e.clientY);
+    if (protDragMode === "move") {
+      let nx = p.x - protDragOffset.x;
+      let ny = p.y - protDragOffset.y;
+      // 頂点付近で軽くスナップ
+      const prob = protState.problem;
+      if (Math.hypot(nx - prob.vx, ny - prob.vy) < 10) {
+        nx = prob.vx;
+        ny = prob.vy;
+      }
+      protState.px = Math.max(40, Math.min(640, nx));
+      protState.py = Math.max(40, Math.min(430, ny));
+      drawProtractorScene();
+    } else if (protDragMode === "rotate") {
+      const dx = p.x - protState.px;
+      const dy = protState.py - p.y;
+      // 上向き(90°)に回転つまみがあるので -90 オフセット
+      let a = Math.round((Math.atan2(dy, dx) * 180) / Math.PI) - 90;
+      while (a > 180) a -= 360;
+      while (a < -180) a += 360;
+      protState.pRot = a;
+      drawProtractorScene();
+    }
+  });
+  svgProt.addEventListener("pointerup", () => { protDragMode = null; });
+  svgProt.addEventListener("pointercancel", () => { protDragMode = null; });
+
+  document.querySelectorAll("#protProblems button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#protProblems button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      protState.problem = { ...protPresets[Number(btn.dataset.prob)] };
+      protState.showAnswer = false;
+      protState.extendLines = false;
+      document.getElementById("protExtendBtn").classList.remove("active");
+      drawProtractorScene();
+    });
+  });
+
+  document.getElementById("protRandomBtn").addEventListener("click", () => {
+    document.querySelectorAll("#protProblems button").forEach(b => b.classList.remove("active"));
+    const base = Math.floor(Math.random() * 12) * 15 - 30;
+    const span = (Math.floor(Math.random() * 29) + 4) * 5; // 20°〜160°
+    protState.problem = { name: "ランダム", vx: 320, vy: 270, baseDeg: base, span, armLen: 200 };
+    protState.showAnswer = false;
+    drawProtractorScene();
+  });
+
+  document.getElementById("protExtendBtn").addEventListener("click", function() {
+    protState.extendLines = !protState.extendLines;
+    this.classList.toggle("active", protState.extendLines);
+    drawProtractorScene();
+  });
+
+  document.getElementById("protRotSlider").addEventListener("input", e => {
+    protState.pRot = Number(e.target.value);
+    drawProtractorScene();
+  });
+
+  function adjustProtRot(delta) {
+    let v = protState.pRot + delta;
+    while (v > 180) v -= 360;
+    while (v < -180) v += 360;
+    protState.pRot = v;
+    drawProtractorScene();
+  }
+  document.getElementById("protRotMinus5").addEventListener("click", () => adjustProtRot(-5));
+  document.getElementById("protRotMinus1").addEventListener("click", () => adjustProtRot(-1));
+  document.getElementById("protRotPlus1").addEventListener("click", () => adjustProtRot(1));
+  document.getElementById("protRotPlus5").addEventListener("click", () => adjustProtRot(5));
+
+  document.getElementById("protSnapBtn").addEventListener("click", () => {
+    const prob = protState.problem;
+    protState.px = prob.vx;
+    protState.py = prob.vy;
+    if (prob.span > 180) {
+      // 180°超えは下向きにひっくり返してはみ出た角を測る例を見せる
+      protState.pRot = prob.baseDeg - 180;
+    } else if (prob.baseDeg + prob.span === 180) {
+      protState.pRot = 0;
+    } else {
+      protState.pRot = prob.baseDeg;
+    }
+    while (protState.pRot > 180) protState.pRot -= 360;
+    while (protState.pRot < -180) protState.pRot += 360;
+    drawProtractorScene();
+  });
+
+  document.getElementById("protResetBtn").addEventListener("click", () => {
+    protState.px = 450;
+    protState.py = 375;
+    protState.pRot = 0;
+    drawProtractorScene();
+  });
+
+  document.getElementById("protRevealBtn").addEventListener("click", () => {
+    protState.showAnswer = !protState.showAnswer;
+    drawProtractorScene();
+  });
+
+  drawProtractorScene();
+
+  // ==================== TAB 3: 三角定規 ====================
+  const svgSS = document.getElementById("svgSetSquare");
+  // ローカル座標系：直角頂点を (0, 0) とし、右へ X軸、上へ -Y軸
+  // 定規A (45-45-90): 右へ L=160、上へ L=160
+  // 定規B (30-60-90): 右へ 180*sqrt(3)/2 ≈ 180 (60°が上、30°が右、直角が原点)
+  // 扱いやすいサイズに統一：
+  // A: (0,0), (150,0), (0,-150)
+  // B: (0,0), (208,0), (0,-120) -> tan(30°)=120/208≈0.577
+  const ssState = {
+    selected: "A",
+    A: { x: 160, y: 310, rot: 0, flip: 1 },
+    B: { x: 370, y: 310, rot: 0, flip: 1 },
+    highlight: null // { vx, vy, startDeg, sweepDeg, formula, note }
+  };
+
+  function getSSVertices(which) {
+    const st = ssState[which];
+    const pts = which === "A"
+      ? [{ x: 0, y: 0 }, { x: 150, y: 0 }, { x: 0, y: -150 }]
+      : [{ x: 0, y: 0 }, { x: 208, y: 0 }, { x: 0, y: -120 }];
+    // flip = 1 or -1 (X反転)、その後 SVG時計回り rot 度
+    const r = (st.rot * Math.PI) / 180;
+    return pts.map(p => {
+      const fx = p.x * st.flip;
+      const fy = p.y;
+      return {
+        x: st.x + fx * Math.cos(r) - fy * Math.sin(r),
+        y: st.y + fx * Math.sin(r) + fy * Math.cos(r)
+      };
+    });
+  }
+
+  function drawSetSquare() {
+    svgSS.innerHTML = "";
+
+    // 方眼
+    const gridG = el("g", { opacity: "0.3" }, svgSS);
+    for (let x = 20; x <= 660; x += 30) {
+      el("line", { x1: x, y1: 10, x2: x, y2: 420, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+    for (let y = 10; y <= 420; y += 30) {
+      el("line", { x1: 20, y1: y, x2: 660, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+
+    const order = ssState.selected === "A" ? ["B", "A"] : ["A", "B"];
+    for (const which of order) {
+      const st = ssState[which];
+      const isSel = ssState.selected === which;
+      const fill = which === "A" ? "rgba(29,95,167,0.22)" : "rgba(217,107,27,0.22)";
+      const stroke = which === "A" ? "#1d5fa7" : "#d96b1b";
+
+      const g = el("g", {
+        transform: `translate(${st.x}, ${st.y}) rotate(${st.rot}) scale(${st.flip}, 1)`,
+        class: "handle-grab",
+        "data-ss": which
+      }, svgSS);
+
+      if (which === "A") {
+        el("polygon", {
+          points: "0,0 150,0 0,-150",
+          fill, stroke, "stroke-width": isSel ? 3 : 2
+        }, g);
+        // 内側のくり抜き
+        el("polygon", {
+          points: "24,-24 90,-24 24,-90",
+          fill: "#fcfcf9", stroke, "stroke-width": 1.2, opacity: "0.85"
+        }, g);
+        el("polyline", { points: "0,-16 16,-16 16,0", fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+
+        const labels = [
+          { x: 22, y: -6, t: "90°", c: "#c23333" },
+          { x: 112, y: -8, t: "45°", c: stroke },
+          { x: 16, y: -112, t: "45°", c: stroke }
+        ];
+        labels.forEach(lb => {
+          const tx = el("text", {
+            x: lb.x, y: lb.y,
+            "font-family": "Century, serif", "font-size": 12.5, "font-weight": "bold",
+            fill: lb.c, "text-anchor": "middle",
+            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3.5,
+            transform: `scale(${st.flip}, 1)`
+          }, g);
+          if (st.flip === -1) tx.setAttribute("x", -lb.x);
+          tx.textContent = lb.t;
+        });
+      } else {
+        el("polygon", {
+          points: "0,0 208,0 0,-120",
+          fill, stroke, "stroke-width": isSel ? 3 : 2
+        }, g);
+        el("polygon", {
+          points: "24,-22 128,-22 24,-82",
+          fill: "#fcfcf9", stroke, "stroke-width": 1.2, opacity: "0.85"
+        }, g);
+        el("polyline", { points: "0,-16 16,-16 16,0", fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+
+        const labels = [
+          { x: 22, y: -6, t: "90°", c: "#c23333" },
+          { x: 158, y: -8, t: "30°", c: "#b3510a" },
+          { x: 16, y: -90, t: "60°", c: "#b3510a" }
+        ];
+        labels.forEach(lb => {
+          const tx = el("text", {
+            x: lb.x, y: lb.y,
+            "font-family": "Century, serif", "font-size": 12.5, "font-weight": "bold",
+            fill: lb.c, "text-anchor": "middle",
+            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3.5,
+            transform: `scale(${st.flip}, 1)`
+          }, g);
+          if (st.flip === -1) tx.setAttribute("x", -lb.x);
+          tx.textContent = lb.t;
+        });
+      }
+    }
+
+    // プリセットのハイライト弧
+    if (ssState.highlight) {
+      const h = ssState.highlight;
+      el("path", {
+        d: sectorPath(h.vx, h.vy, 44, h.startDeg, h.sweepDeg),
+        fill: "rgba(194,51,51,0.22)"
+      }, svgSS);
+      el("path", {
+        d: arcPath(h.vx, h.vy, 44, h.startDeg, h.sweepDeg),
+        fill: "none", stroke: "#c23333", "stroke-width": 3
+      }, svgSS);
+      const lp = pt(h.vx, h.vy, 64, h.startDeg + h.sweepDeg / 2);
+      el("text", {
+        x: lp.x, y: lp.y + 5,
+        "font-family": "Century, serif", "font-size": 19, "font-weight": "bold",
+        fill: "#c23333", "text-anchor": "middle"
+      }, svgSS).textContent = h.sweepDeg + "°";
+    }
+
+    document.getElementById("ssSelectA").classList.toggle("active", ssState.selected === "A");
+    document.getElementById("ssSelectB").classList.toggle("active", ssState.selected === "B");
+  }
+
+  let ssDragging = null;
+  let ssOffset = { x: 0, y: 0 };
+
+  svgSS.addEventListener("pointerdown", e => {
+    const g = e.target.closest("[data-ss]");
+    if (!g) return;
+    const which = g.dataset.ss;
+    ssState.selected = which;
+    ssState.highlight = null;
+    ssDragging = which;
+    const p = clientToSvg(svgSS, e.clientX, e.clientY);
+    ssOffset.x = p.x - ssState[which].x;
+    ssOffset.y = p.y - ssState[which].y;
+    svgSS.setPointerCapture(e.pointerId);
+    drawSetSquare();
+  });
+
+  svgSS.addEventListener("pointermove", e => {
+    if (!ssDragging) return;
+    const p = clientToSvg(svgSS, e.clientX, e.clientY);
+    ssState[ssDragging].x = Math.max(40, Math.min(640, p.x - ssOffset.x));
+    ssState[ssDragging].y = Math.max(40, Math.min(400, p.y - ssOffset.y));
+    drawSetSquare();
+  });
+  svgSS.addEventListener("pointerup", () => { ssDragging = null; });
+  svgSS.addEventListener("pointercancel", () => { ssDragging = null; });
+
+  document.getElementById("ssSelectA").addEventListener("click", () => { ssState.selected = "A"; drawSetSquare(); });
+  document.getElementById("ssSelectB").addEventListener("click", () => { ssState.selected = "B"; drawSetSquare(); });
+  document.getElementById("ssRotM15").addEventListener("click", () => {
+    ssState[ssState.selected].rot -= 15; ssState.highlight = null; drawSetSquare();
+  });
+  document.getElementById("ssRotP15").addEventListener("click", () => {
+    ssState[ssState.selected].rot += 15; ssState.highlight = null; drawSetSquare();
+  });
+  document.getElementById("ssRotM5").addEventListener("click", () => {
+    ssState[ssState.selected].rot -= 5; ssState.highlight = null; drawSetSquare();
+  });
+  document.getElementById("ssRotP5").addEventListener("click", () => {
+    ssState[ssState.selected].rot += 5; ssState.highlight = null; drawSetSquare();
+  });
+  document.getElementById("ssFlipBtn").addEventListener("click", () => {
+    ssState[ssState.selected].flip *= -1; ssState.highlight = null; drawSetSquare();
+  });
+  document.getElementById("ssResetBtn").addEventListener("click", () => {
+    ssState.A = { x: 160, y: 310, rot: 0, flip: 1 };
+    ssState.B = { x: 370, y: 310, rot: 0, flip: 1 };
+    ssState.highlight = null;
+    document.getElementById("ssFormula").textContent = "";
+    document.getElementById("ssNote").textContent = "";
+    drawSetSquare();
+  });
+
+  // よく出る組み合わせの正確な配置計算
+  // 定規Aの45°角頂点の一つを原点にするなど、共通の頂点 (340, 290) に合わせる
+  document.querySelectorAll("#ssPresets button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.dataset.ss);
+      const vx = 340, vy = 290;
+      if (target === 75) {
+        // 45° + 30°: 頂点(vx, vy)で左に青の45°、右にオレンジの30°をくっつける（上が75°になるように）
+        // Aの右頂点(150,0)を(vx,vy)へ、水平辺を上向きにする -> rot=135? 簡単な置き方：
+        // 下の辺を水平に並べて上の頂点ではなく、水平線上に2つの角を並べる:
+        // A: 左下向きに45°（flip=-1, rot=0 で直角が(vx+150, vy) -> x=vx+150, y=vy に置くと左頂点が(vx,vy)で右上へ45°）
+        // 実際は A を flip=-1, x=vx+150, y=vy, rot=0 だと (vx, vy) に 45° の角が来て、水平左向きでなく右から左へ来て、辺は (vx, vy)→(vx+150, vy) と (vx, vy)→(vx+150, vy-150) で左開きなら右上がり45°。
+        // 左右に開くのが分かりやすい！
+        // 右側（0°〜30°）に B の 30°角を置く: B を flip=-1, x=vx+208, y=vy, rot=0 => (vx,vy)に30°角が来て、辺は0°(右)と30°(右上)！
+        // 左側（30°〜75°）に A の 45°角をくっつける: A を x=vx - 150*cos(30°)... wait: Aの(0,0)->(150,0)を30°方向にするには rot=-30 でAを(vx,vy)に置くと90°角が(vx,vy)に来る。
+        // もっと簡単：Aの斜辺ではなく直交辺を使うならAの「(150,0)」が45°頂点。
+        // flip=-1, rot=-30 のとき、(150,0)の点は (-150*cos(-30), -150*sin(-30)) = (-130, +75) だけずれるので、直角頂点を (vx+130, vy-75) に置けば45°頂点が (vx, vy) にピッタリ一致し、水平辺が30°→210°方向、斜辺が75°方向になる！確認：
+        // B: flip=-1, x=vx+208, y=vy, rot=0 -> 30°頂点=(-208,0)相対 -> ワールド(vx,vy)。辺は 0°(右) と 30°(右上)。
+        // A: flip=-1, rot=-30 -> Aの直角から45°点(150,0)へのベクトルは flip=-1で(-150,0)。rot=-30°(CCW+30°)回転すると (-150*cos30, +150*sin30) = (-129.9, +75)。よって直角位置=(vx+129.9, vy-75)！このとき(vx,vy)から直角への向きは30°、斜辺は30°+45°=75°！完璧！
+        ssState.B = { x: vx + 208, y: vy, rot: 0, flip: -1 };
+        ssState.A = { x: vx + 150 * Math.cos(rad(30)), y: vy - 150 * Math.sin(rad(30)), rot: -30, flip: -1 };
+        ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 75 };
+        document.getElementById("ssFormula").textContent = "45° ＋ 30° ＝ 75°";
+        document.getElementById("ssNote").innerHTML = "青の<span class='num'>45°</span>とオレンジの<span class='num'>30°</span>をぴったりくっつけました。";
+      } else if (target === 105) {
+        // 45° + 60°: 右側に B の 60°角（0°〜60°）、左に A の 45°角（60°〜105°）
+        // Bの60°頂点は (0, -120)。rot=90（時計回り90°）で、辺(0,-120)->(0,0)が右向き(0°)になる！
+        // 確認：rot=90 で (0,-120) は (+120, 0) に移る。よって直角頂点を (vx-120, vy) に置くと、60°頂点が (vx, vy) に来て、
+        // Bの3頂点: (vx-120,vy), (vx-120, vy+208), (vx, vy)。辺は180°(左)と…あ、+208で下に行ってしまう！
+        // flip=-1, rot=-90 なら：(0,-120) -> (-120, 0)相対。直角を(vx+120, vy)に置けば、60°頂点が(vx,vy)、(208,0)はflip=-1で(-208,0)→rot=-90(CCW+90)で(0,+208)下。ダメ。
+        // 2つの辺が上(0°と60°)に来るように：Bは直角を右に、60°頂点を(vx,vy)にして、右へ水平(0°)に伸ばしたい。
+        // Bの60°角をはさむ2辺は、(0,-120)から(0,0)[長さ120] と (0,-120)から(208,0)[斜辺]。
+        // flip=1, rot=90(時計回り) のとき、ベクトル(0,120)は(-120,0)に、(208,120)は(-120,208)に行く…下向き。
+        // flip=-1, rot=90(時計回り): (0,120)は(-120,0)左へ。
+        // 60°頂点が(vx,vy)で、辺1が右(0°)、辺2が右上(60°)に行くには：
+        // Bの元図形で、60°頂点から直角方向が(0,+120)、斜辺方向が(+208,+120)。右回りに回すと…
+        // 原点(直角)を(vx+120, vy)に、flip=-1, rot=-90？ いや、CCW+90はSVGでは rot=-90。
+        // flip=1, rot=-90: (x,y)->(y,-x)。(0,-120)->(-120,0)。だから60°頂点から直角(0,0)へは(+120,0)[右]、斜辺(+208,0)へは(0,-208)[上]で90°角が上に来る…あ、違う(208,0)はrot=-90で(0,-208)だから (vx+120, vy-208) で斜辺は左上向き(60°)。それなら右向き(0°)と左上向き(60°)？ いや(0,0)->(208,0)が上向きだから、(vx,vy)から直角(vx+120,vy)が右0°、(vx,vy)から(vx+120,vy-208)がatan2(208,120)=60°！
+        // 確認: B={x: vx+120, y: vy, rot:-90, flip:1} の3頂点：
+        // (0,0) -> (vx+120, vy)
+        // (208,0) -> (vx+120, vy-208)
+        // (0,-120) -> (vx+120 + (-120), vy) = (vx, vy)!
+        // 完璧！！ (vx,vy)が60°頂点で、右0°と右上60°に辺がある！
+        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
+        // Aの45°角を60°〜105°にくっつける: A={x: vx+150*cos60, y: vy-150*sin60, rot:-60, flip:-1}
+        ssState.A = { x: vx + 150 * Math.cos(rad(60)), y: vy - 150 * Math.sin(rad(60)), rot: -60, flip: -1 };
+        ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 105 };
+        document.getElementById("ssFormula").textContent = "45° ＋ 60° ＝ 105°";
+        document.getElementById("ssNote").innerHTML = "青の<span class='num'>45°</span>とオレンジの<span class='num'>60°</span>をぴったりくっつけました。";
+      } else if (target === 120) {
+        // 90° + 30°: 左に青の90°(0°〜90°? いや右に30°, 左に90° -> 0°〜120°)
+        // Bの30°角を0°〜30°に置き、Aの直角(0,0)を(vx,vy)に置いてrot=-30, flip=1 (辺は30°と120°)
+        ssState.B = { x: vx + 208, y: vy, rot: 0, flip: -1 };
+        ssState.A = { x: vx, y: vy, rot: -30, flip: 1 };
+        ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 120 };
+        document.getElementById("ssFormula").textContent = "90° ＋ 30° ＝ 120°";
+        document.getElementById("ssNote").innerHTML = "青の<span class='num'>90°</span>とオレンジの<span class='num'>30°</span>を合わせました。";
+      } else if (target === 135) {
+        // 90° + 45°: 右に青の45°(0°〜45°)、左にオレンジの90°(45°〜135°)
+        ssState.A = { x: vx + 150, y: vy, rot: 0, flip: -1 };
+        ssState.B = { x: vx, y: vy, rot: -45, flip: 1 };
+        ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 135 };
+        document.getElementById("ssFormula").textContent = "90° ＋ 45° ＝ 135°";
+        document.getElementById("ssNote").innerHTML = "オレンジの<span class='num'>90°</span>と青の<span class='num'>45°</span>を合わせました（<span class='math'>180° − 45°</span>とも考えられます）。";
+      } else if (target === 150) {
+        // 90° + 60°: 右にオレンジの60°(0°〜60°)、左に青の90°(60°〜150°)
+        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
+        ssState.A = { x: vx, y: vy, rot: -60, flip: 1 };
+        ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 150 };
+        document.getElementById("ssFormula").textContent = "90° ＋ 60° ＝ 150°";
+        document.getElementById("ssNote").innerHTML = "青の<span class='num'>90°</span>とオレンジの<span class='num'>60°</span>を合わせました（<span class='math'>180° − 30°</span>とも考えられます）。";
+      } else if (target === 15) {
+        // 60° - 45° = 15°: Bの60°(0°〜60°)の上にAの45°(0°〜45°)を重ねると、上のすき間が 45°〜60° の 15°！
+        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
+        ssState.A = { x: vx + 150, y: vy, rot: 0, flip: -1 };
+        ssState.highlight = { vx, vy, startDeg: 45, sweepDeg: 15 };
+        document.getElementById("ssFormula").textContent = "60° − 45° ＝ 15°";
+        document.getElementById("ssNote").innerHTML = "オレンジの<span class='num'>60°</span>に青の<span class='num'>45°</span>を重ねると、のこりのすき間が<span class='num'>15°</span>になります！";
+      }
+      drawSetSquare();
+    });
+  });
+
+  drawSetSquare();
+
+  // ==================== TAB 4: クイズ ====================
+  const svgQuiz = document.getElementById("svgQuiz");
+  const quizState = {
+    mode: "all",
+    correct: 0,
+    total: 0,
+    current: null,
+    answered: false
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function uniqueChoices(ans, candidates) {
+    const set = new Set([ans]);
+    for (const c of candidates) {
+      if (c > 0 && c < 360) set.add(c);
+      if (set.size >= 4) break;
+    }
+    let step = 10;
+    while (set.size < 4) {
+      const cand = ans + step;
+      if (cand > 0 && cand < 360) set.add(cand);
+      step = step > 0 ? -step : -step + 10;
+    }
+    return Array.from(set).sort((a, b) => a - b);
+  }
+
+  function makeProtractorQuestion() {
+    const isLeftOpen = Math.random() < 0.5;
+    const ans = (Math.floor(Math.random() * 14) + 2) * 10 + (Math.random() < 0.4 ? 5 : 0); // 20..155
+    const wrong = 180 - ans;
+    const choices = uniqueChoices(ans, [wrong, ans + 10, ans - 10, wrong + 10]);
+    return {
+      category: "分度器のめもりよみとり",
+      question: "分度器で測った、青い色のついた角度は何度ですか？",
+      ans,
+      choices,
+      explain: isLeftOpen
+        ? `左側の「0°」（外側の黒い目盛り）から数えると、<strong>${ans}°</strong> です。（${wrong}°は反対側の目盛りなので注意！）`
+        : `右側の「0°」（内側の青い目盛り）から数えると、<strong>${ans}°</strong> です。（${wrong}°は反対側の目盛りなので注意！）`,
+      draw(svg) {
+        const cx = 320, cy = 285;
+        const startDeg = isLeftOpen ? 180 - ans : 0;
+        el("path", { d: sectorPath(cx, cy, 175, startDeg, ans), fill: "rgba(29,95,167,0.18)" }, svg);
+        const g = el("g", { transform: `translate(${cx}, ${cy})` }, svg);
+        renderProtractorBody(g, 165, { noHandles: true });
+        // 辺を分度器の上にくっきり描く
+        const p1 = pt(cx, cy, 200, isLeftOpen ? 180 : 0);
+        const p2 = pt(cx, cy, 200, isLeftOpen ? 180 - ans : ans);
+        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#c23333", "stroke-width": 3 }, svg);
+        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1d5fa7", "stroke-width": 3.5 }, svg);
+        el("circle", { cx, cy, r: 5, fill: "#1f242d" }, svg);
+      }
+    };
+  }
+
+  function makeCalcQuestion() {
+    const subType = Math.floor(Math.random() * 3);
+    if (subType === 0) {
+      // 直線 180° - a
+      const a = (Math.floor(Math.random() * 11) + 3) * 10 + (Math.random() < 0.5 ? 5 : 0); // 30..135
+      const ans = 180 - a;
+      const choices = uniqueChoices(ans, [a, ans + 10, ans - 10, 90 - (a % 90)]);
+      return {
+        category: "直線の角度をつかった計算",
+        question: "あ の角度は何度ですか？",
+        ans,
+        choices,
+        explain: `まっすぐな直線は <span class="math">180°</span> なので、<span class="math">180° − ${a}° ＝ <strong>${ans}°</strong></span> です。`,
+        draw(svg) {
+          const cx = 320, cy = 260;
+          el("line", { x1: 110, y1: cy, x2: 530, y2: cy, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
+          const p = pt(cx, cy, 175, a);
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
+          el("path", { d: sectorPath(cx, cy, 52, 0, a), fill: "rgba(217,107,27,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 52, 0, a), fill: "none", stroke: "#d96b1b", "stroke-width": 2.4 }, svg);
+          el("path", { d: sectorPath(cx, cy, 52, a, ans), fill: "rgba(29,95,167,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 52, a, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.4 }, svg);
+
+          const lp1 = pt(cx, cy, 80, a / 2);
+          el("text", { x: lp1.x, y: lp1.y + 5, "font-family": "Century, serif", "font-size": 20, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = a + "°";
+
+          const lp2 = pt(cx, cy, 80, a + ans / 2);
+          el("text", { x: lp2.x, y: lp2.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
+        }
+      };
+    } else if (subType === 1) {
+      // 180° + b
+      const b = (Math.floor(Math.random() * 10) + 2) * 10 + 5; // 25..115
+      const ans = 180 + b;
+      const choices = uniqueChoices(ans, [360 - b, 180 - b, ans + 10, ans - 10]);
+      return {
+        category: "180°より大きい角",
+        question: "あ の角度は何度ですか？",
+        ans,
+        choices,
+        explain: `まっすぐな線（<span class="math">180°</span>）に <span class="math">${b}°</span> をたして、<span class="math">180° ＋ ${b}° ＝ <strong>${ans}°</strong></span> です。`,
+        draw(svg) {
+          const cx = 320, cy = 205;
+          el("line", { x1: 120, y1: cy, x2: 520, y2: cy, stroke: "#888", "stroke-width": 2, "stroke-dasharray": "6,4" }, svg);
+          el("line", { x1: cx, y1: cy, x2: 510, y2: cy, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
+          const p = pt(cx, cy, 170, 180 + b);
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
+
+          el("path", { d: sectorPath(cx, cy, 55, 0, 180 + b), fill: "rgba(29,95,167,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 55, 0, 180 + b), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.5 }, svg);
+
+          el("path", { d: sectorPath(cx, cy, 40, 180, b), fill: "rgba(217,107,27,0.25)" }, svg);
+          const lb = pt(cx, cy, 76, 180 + b / 2);
+          el("text", { x: lb.x, y: lb.y + 6, "font-family": "Century, serif", "font-size": 19, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = b + "°";
+
+          const la = pt(cx, cy, 78, 70);
+          el("text", { x: la.x, y: la.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
+        }
+      };
+    } else {
+      // 三角定規の組み合わせ問題
+      const combos = [
+        { a: 45, b: 30, ans: 75, text: "青の45°とオレンジの30°" },
+        { a: 45, b: 60, ans: 105, text: "青の45°とオレンジの60°" },
+        { a: 90, b: 30, ans: 120, text: "青の90°とオレンジの30°" },
+        { a: 90, b: 45, ans: 135, text: "オレンジの90°と青の45°" },
+        { a: 90, b: 60, ans: 150, text: "青の90°とオレンジの60°" }
+      ];
+      const c = combos[Math.floor(Math.random() * combos.length)];
+      const choices = uniqueChoices(c.ans, [c.ans - 15, c.ans + 15, 180 - c.ans]);
+      return {
+        category: "三角定規の組み合わせ",
+        question: "2まいの三角定規を並べました。あ の角度は何度ですか？",
+        ans: c.ans,
+        choices,
+        explain: `${c.text} を合わせているので、<span class="math">${c.a}° ＋ ${c.b}° ＝ <strong>${c.ans}°</strong></span> です。`,
+        draw(svg) {
+          const cx = 320, cy = 285;
+          // 左に角度a、右に角度bを並べた図（簡略化した正確な2つの三角形）
+          const pRight = pt(cx, cy, 180, 0);
+          const pMid = pt(cx, cy, 175, c.b);
+          const pLeft = pt(cx, cy, 175, c.b + c.a);
+          el("polygon", {
+            points: `${cx},${cy} ${pRight.x.toFixed(1)},${pRight.y.toFixed(1)} ${pMid.x.toFixed(1)},${pMid.y.toFixed(1)}`,
+            fill: "rgba(217,107,27,0.22)", stroke: "#d96b1b", "stroke-width": 2.4
+          }, svg);
+          el("polygon", {
+            points: `${cx},${cy} ${pMid.x.toFixed(1)},${pMid.y.toFixed(1)} ${pLeft.x.toFixed(1)},${pLeft.y.toFixed(1)}`,
+            fill: "rgba(29,95,167,0.22)", stroke: "#1d5fa7", "stroke-width": 2.4
+          }, svg);
+          el("path", { d: arcPath(cx, cy, 52, 0, c.ans), fill: "none", stroke: "#c23333", "stroke-width": 3 }, svg);
+          const lp = pt(cx, cy, 74, c.ans / 2);
+          el("text", { x: lp.x, y: lp.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#c23333", "text-anchor": "middle" }, svg).textContent = "あ";
+          // それぞれが何の定規かヒントラベル
+          const l1 = pt(cx, cy, 125, c.b / 2);
+          el("text", { x: l1.x, y: l1.y + 4, "font-family": "Century, serif", "font-size": 14, fill: "#b3510a", "text-anchor": "middle" }, svg).textContent = c.b + "°";
+          const l2 = pt(cx, cy, 125, c.b + c.a / 2);
+          el("text", { x: l2.x, y: l2.y + 4, "font-family": "Century, serif", "font-size": 14, fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = c.a + "°";
+        }
+      };
+    }
+  }
+
+  function makeEstimateQuestion() {
+    const bank = [30, 45, 60, 90, 120, 135, 150];
+    const ans = bank[Math.floor(Math.random() * bank.length)];
+    const rot = Math.floor(Math.random() * 6) * 10;
+    const choices = uniqueChoices(ans, [ans - 30, ans + 30, ans === 90 ? 60 : 90]);
+    return {
+      category: "角度の大きさあて",
+      question: "分度器をつかわずに見当をつけてみよう！ この角はおよそ何度ですか？",
+      ans,
+      choices,
+      explain: `直角（<span class="math">90°</span>）やその半分の <span class="math">45°</span> とくらべると、この角は <strong>${ans}°</strong> にいちばん近いです。`,
+      draw(svg) {
+        const cx = 310, cy = 265;
+        // 基準となる90°のうすい補助線を参考に描かない（純粋に見た目当て、ただし正解後用ではなく素直な角）
+        el("path", { d: sectorPath(cx, cy, 52, rot, ans), fill: "rgba(29,95,167,0.22)" }, svg);
+        el("path", { d: arcPath(cx, cy, 52, rot, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.5 }, svg);
+        const p1 = pt(cx, cy, 185, rot);
+        const p2 = pt(cx, cy, 185, rot + ans);
+        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svg);
+        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svg);
+        el("circle", { cx, cy, r: 5, fill: "#1f242d" }, svg);
+      }
+    };
+  }
+
+  function loadNextQuestion() {
+    quizState.answered = false;
+    document.getElementById("quizFeedbackArea").style.display = "none";
+
+    let q;
+    const m = quizState.mode;
+    if (m === "protractor") q = makeProtractorQuestion();
+    else if (m === "calc") q = makeCalcQuestion();
+    else if (m === "estimate") q = makeEstimateQuestion();
+    else {
+      const r = Math.random();
+      if (r < 0.38) q = makeProtractorQuestion();
+      else if (r < 0.78) q = makeCalcQuestion();
+      else q = makeEstimateQuestion();
+    }
+
+    quizState.current = q;
+    svgQuiz.innerHTML = "";
+    q.draw(svgQuiz);
+
+    document.getElementById("quizCategory").textContent = q.category;
+    document.getElementById("quizQuestion").textContent = q.question;
+
+    const choicesEl = document.getElementById("quizChoices");
+    choicesEl.innerHTML = "";
+    q.choices.forEach(c => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = c + "°";
+      btn.addEventListener("click", () => handleQuizChoice(c, btn));
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  function handleQuizChoice(val, clickedBtn) {
+    if (quizState.answered) return;
+    quizState.answered = true;
+    quizState.total += 1;
+    const q = quizState.current;
+    const ok = val === q.ans;
+    if (ok) quizState.correct += 1;
+
+    document.getElementById("quizCorrectCount").textContent = quizState.correct;
+    document.getElementById("quizTotalCount").textContent = quizState.total;
+
+    document.querySelectorAll("#quizChoices button").forEach(btn => {
+      btn.disabled = true;
+      const bVal = parseInt(btn.textContent, 10);
+      if (bVal === q.ans) btn.classList.add("selected-ok");
+      else if (btn === clickedBtn && !ok) btn.classList.add("selected-ng");
+    });
+
+    const fb = document.getElementById("quizFeedbackArea");
+    fb.style.display = "block";
+    const lbl = document.getElementById("quizResultLabel");
+    lbl.innerHTML = ok
+      ? '<span class="ok-text">せいかい！ よくできました！</span>'
+      : '<span class="ng-text">おしい！ もういちど確認しよう。</span>';
+
+    // 答えは枠線で囲わずにスッキリ表示
+    document.getElementById("quizAnswerText").textContent = "こたえ： " + q.ans + "°";
+    document.getElementById("quizExplainText").innerHTML = q.explain;
+  }
+
+  document.querySelectorAll("#quizModeBtns button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#quizModeBtns button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      quizState.mode = btn.dataset.qmode;
+      loadNextQuestion();
+    });
+  });
+
+  document.getElementById("quizNextBtn").addEventListener("click", loadNextQuestion);
+  loadNextQuestion();
+})();
+</script>
+</body>
+</html>
