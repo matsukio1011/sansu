@@ -71,7 +71,7 @@
   }
 
   .header-inner {
-    max-width: 1080px;
+    max-width: 1480px;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
@@ -140,7 +140,7 @@
 
   /* ナビゲーションタブ */
   nav.tabs {
-    max-width: 1080px;
+    max-width: 1480px;
     margin: 14px auto 0;
     padding: 0 16px;
     display: grid;
@@ -181,7 +181,7 @@
   }
 
   main {
-    max-width: 1080px;
+    max-width: 1480px;
     margin: 14px auto 36px;
     padding: 0 16px;
   }
@@ -191,7 +191,7 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 20px;
+    padding: 16px 20px;
   }
 
   .panel.active {
@@ -199,19 +199,19 @@
   }
 
   .panel-lead {
-    margin: 0 0 16px;
+    margin: 0 0 12px;
     font-size: 1.05rem;
     color: var(--ink);
   }
 
   .workspace {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.9fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 18px;
     align-items: start;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1020px) {
     .workspace {
       grid-template-columns: 1fr;
     }
@@ -229,8 +229,78 @@
 
   svg.stage {
     width: 100%;
-    height: auto;
+    height: clamp(460px, 68vh, 760px);
     display: block;
+  }
+
+  @media (max-width: 720px) {
+    svg.stage {
+      height: clamp(340px, 56vh, 520px);
+    }
+  }
+
+  .canvas-wrap.can-pan svg.stage { cursor: grab; }
+  .canvas-wrap.panning svg.stage { cursor: grabbing; }
+
+  .zoom-toolbar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .zoom-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-math);
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .zoom-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .zoom-pct {
+    min-width: 52px;
+    font-size: 0.85rem;
+  }
+
+  .zoom-reset-label {
+    font-family: var(--font-jp);
+    font-size: 0.82rem;
+    font-weight: normal;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    z-index: 4;
+    pointer-events: none;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: rgba(252, 252, 249, 0.86);
+    padding: 2px 8px;
+    border-radius: 5px;
   }
 
   .side-col {
@@ -332,6 +402,75 @@
     margin-top: 4px;
     font-size: 1rem;
     color: var(--ink);
+  }
+
+  .opp-angle-sub {
+    margin-top: 10px;
+    font-size: 0.98rem;
+    color: var(--green);
+  }
+
+  .opp-angle-val {
+    font-family: var(--font-math);
+    font-size: 1.65rem;
+    font-weight: bold;
+    color: var(--green);
+  }
+
+  .opp-hit-area {
+    cursor: pointer;
+    fill: rgba(30, 125, 79, 0);
+    transition: fill 0.15s;
+  }
+
+  .opp-hit-area:hover {
+    fill: rgba(30, 125, 79, 0.08);
+  }
+
+  .opp-click-label {
+    cursor: pointer;
+  }
+
+  .opp-click-label:hover text {
+    fill: #145a38;
+  }
+
+  .extra-hit-area {
+    cursor: pointer;
+    fill: rgba(29, 95, 167, 0);
+    transition: fill 0.15s;
+  }
+
+  .extra-hit-area:hover {
+    fill: rgba(29, 95, 167, 0.08);
+  }
+
+  .extra-click-label {
+    cursor: pointer;
+  }
+
+  .extra-click-label:hover text {
+    fill: #12437a;
+  }
+
+  .prot-reflex-hit-extra {
+    cursor: pointer;
+    fill: rgba(29, 95, 167, 0);
+    transition: fill 0.15s;
+  }
+
+  .prot-reflex-hit-extra:hover {
+    fill: rgba(29, 95, 167, 0.10);
+  }
+
+  .prot-reflex-hit-opp {
+    cursor: pointer;
+    fill: rgba(30, 125, 79, 0);
+    transition: fill 0.15s;
+  }
+
+  .prot-reflex-hit-opp:hover {
+    fill: rgba(30, 125, 79, 0.10);
   }
 
   .explain-note {
@@ -513,12 +652,12 @@
   <!-- ==================== TAB 1: 基本 ==================== -->
   <section id="panel-basics" class="panel active">
     <p class="panel-lead">
-      <ruby>青<rt>あお</rt></ruby>いまるをドラッグして、2<ruby>本<rt>ほん</rt></ruby>の<ruby>辺<rt>へん</rt></ruby>の「<ruby>開<rt>ひら</rt></ruby>きぐあい」をかえてみましょう。
+      <ruby>青<rt>あお</rt></ruby>いまるをドラッグして、2<ruby>本<rt>ほん</rt></ruby>の<ruby>辺<rt>へん</rt></ruby>の「<ruby>開<rt>ひら</rt></ruby>きぐあい」をかえてみましょう。<ruby>反対側<rt>はんたいがわ</rt></ruby>をクリックすると「？」が<ruby>出<rt>で</rt></ruby>て、「？」をクリックすると<ruby>反対側<rt>はんたいがわ</rt></ruby>の<ruby>角度<rt>かくど</rt></ruby>が<ruby>見<rt>み</rt></ruby>られます。<span class="num">180°</span>をこえた<ruby>部分<rt>ぶぶん</rt></ruby>もクリックすると<ruby>角度<rt>かくど</rt></ruby>が<ruby>出<rt>で</rt></ruby>ます。
     </p>
 
     <div class="workspace">
       <div class="canvas-wrap">
-        <svg id="svgBasics" class="stage" viewBox="0 0 600 420" aria-label="角度の基本インタラクティブ図"></svg>
+        <svg id="svgBasics" class="stage" viewBox="0 0 600 460" aria-label="角度の基本インタラクティブ図"></svg>
       </div>
 
       <div class="side-col">
@@ -527,13 +666,14 @@
           <div id="basicsAngleDisplay" class="answer-big">60°</div>
           <div id="basicsTypeText" class="answer-sub"><ruby>直角<rt>ちょっかく</rt></ruby>より<ruby>小<rt>ちい</rt></ruby>さい<ruby>角<rt>かく</rt></ruby></div>
           <div id="basicsFormulaText" class="explain-note" style="margin-top:6px;"></div>
+          <div id="basicsOppDisplay" class="opp-angle-sub" style="display:none;"></div>
         </div>
 
         <div class="control-group">
           <div class="control-title">たいせつなポイント：<ruby>辺<rt>へん</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さをかえてみよう</div>
           <div class="slider-row">
             <span>みじかい</span>
-            <input id="basicsLenSlider" type="range" min="70" max="185" value="150">
+            <input id="basicsLenSlider" type="range" min="80" max="200" value="175">
             <span>ながい</span>
           </div>
           <p class="explain-note" style="margin:8px 0 0;">
@@ -569,7 +709,7 @@
 
     <div class="workspace">
       <div class="canvas-wrap">
-        <svg id="svgProtractor" class="stage" viewBox="0 0 680 460" aria-label="動かせる分度器"></svg>
+        <svg id="svgProtractor" class="stage" viewBox="0 0 720 500" aria-label="動かせる分度器"></svg>
       </div>
 
       <div class="side-col">
@@ -585,6 +725,15 @@
           <div class="btn-row" style="margin-top:8px;">
             <button id="protRandomBtn" class="ctrl-btn" type="button">ランダムな<ruby>角<rt>かく</rt></ruby></button>
             <button id="protExtendBtn" class="ctrl-btn" type="button"><ruby>辺<rt>へん</rt></ruby>をのばす（<ruby>補助線<rt>ほじょせん</rt></ruby>）</button>
+          </div>
+          <div id="protReflexChoiceWrap" style="display:none; margin-top:10px;">
+            <div style="font-size:0.86rem; color:var(--muted); margin-bottom:5px;">
+              「？」の<ruby>位置<rt>いち</rt></ruby>（<ruby>図<rt>ず</rt></ruby>をクリックしてもえらべます）
+            </div>
+            <div class="btn-row" id="protReflexBtns">
+              <button class="ctrl-btn active" data-reflex="extra" type="button"><span class="num">180°</span>をこえた<ruby>角<rt>かく</rt></ruby></button>
+              <button class="ctrl-btn" data-reflex="opposite" type="button"><ruby>反対側<rt>はんたいがわ</rt></ruby>の<ruby>角<rt>かく</rt></ruby></button>
+            </div>
           </div>
         </div>
 
@@ -663,10 +812,30 @@
 
     <div class="workspace">
       <div class="canvas-wrap">
-        <svg id="svgSetSquare" class="stage" viewBox="0 0 680 430" aria-label="動かせる三角定規"></svg>
+        <svg id="svgSetSquare" class="stage" viewBox="0 0 720 480" aria-label="動かせる三角定規"></svg>
       </div>
 
       <div class="side-col">
+        <div class="control-group">
+          <div class="control-title"><ruby>自分<rt>じぶん</rt></ruby>で<ruby>動<rt>うご</rt></ruby>かす（<ruby>定規<rt>じょうぎ</rt></ruby>をドラッグ／クリックで<ruby>選択<rt>せんたく</rt></ruby>）</div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button id="ssSelectA" class="ctrl-btn active" type="button"><ruby>青<rt>あお</rt></ruby>(<span class="num">45°・45°・90°</span>)</button>
+            <button id="ssSelectB" class="ctrl-btn" type="button">オレンジ(<span class="num">30°・60°・90°</span>)</button>
+          </div>
+          <div class="btn-row">
+            <button id="ssRotM15" class="ctrl-btn" type="button">左へ <span class="num">15°</span></button>
+            <button id="ssRotP15" class="ctrl-btn" type="button">右へ <span class="num">15°</span></button>
+            <button id="ssRotM5" class="ctrl-btn" type="button">左へ <span class="num">5°</span></button>
+            <button id="ssRotP5" class="ctrl-btn" type="button">右へ <span class="num">5°</span></button>
+            <button id="ssFlipBtn" class="ctrl-btn" type="button"><ruby>裏返<rt>うらがえ</rt></ruby>す</button>
+            <button id="ssSnapToggleBtn" class="ctrl-btn active" type="button">ピタッとくっつく：ON</button>
+            <button id="ssResetBtn" class="ctrl-btn" type="button">リセット</button>
+          </div>
+          <p class="hint-inline" style="margin-bottom:0;">
+            <ruby>辺<rt>へん</rt></ruby>や<ruby>頂点<rt>ちょうてん</rt></ruby>を近づけるとピタッとくっつきます。くっついた<ruby>頂点<rt>ちょうてん</rt></ruby>のまま<ruby>回<rt>まわ</rt></ruby>せます。
+          </p>
+        </div>
+
         <div class="control-group">
           <div class="control-title">よく<ruby>出<rt>で</rt></ruby>る<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせ（クリックで<ruby>並<rt>なら</rt></ruby>ぶよ）</div>
           <div class="btn-row" id="ssPresets">
@@ -680,22 +849,6 @@
           <div id="ssExplain" class="answer-plain" style="margin-top:10px;">
             <div id="ssFormula" class="answer-big" style="font-size:1.75rem;"></div>
             <div id="ssNote" class="explain-note"></div>
-          </div>
-        </div>
-
-        <div class="control-group">
-          <div class="control-title"><ruby>自分<rt>じぶん</rt></ruby>で<ruby>動<rt>うご</rt></ruby>かす（<ruby>定規<rt>じょうぎ</rt></ruby>をドラッグ／クリックで<ruby>選択<rt>せんたく</rt></ruby>）</div>
-          <div class="btn-row" style="margin-bottom:8px;">
-            <button id="ssSelectA" class="ctrl-btn active" type="button"><ruby>青<rt>あお</rt></ruby>(<span class="num">45°・45°・90°</span>)</button>
-            <button id="ssSelectB" class="ctrl-btn" type="button">オレンジ(<span class="num">30°・60°・90°</span>)</button>
-          </div>
-          <div class="btn-row">
-            <button id="ssRotM15" class="ctrl-btn" type="button">左へ <span class="num">15°</span></button>
-            <button id="ssRotP15" class="ctrl-btn" type="button">右へ <span class="num">15°</span></button>
-            <button id="ssRotM5" class="ctrl-btn" type="button">左へ <span class="num">5°</span></button>
-            <button id="ssRotP5" class="ctrl-btn" type="button">右へ <span class="num">5°</span></button>
-            <button id="ssFlipBtn" class="ctrl-btn" type="button"><ruby>裏返<rt>うらがえ</rt></ruby>す</button>
-            <button id="ssResetBtn" class="ctrl-btn" type="button">リセット</button>
           </div>
         </div>
       </div>
@@ -718,7 +871,7 @@
 
     <div class="workspace">
       <div class="canvas-wrap">
-        <svg id="svgQuiz" class="stage" viewBox="0 0 640 410" aria-label="角度クイズの図"></svg>
+        <svg id="svgQuiz" class="stage" viewBox="0 0 700 460" aria-label="角度クイズの図"></svg>
       </div>
 
       <div class="side-col">
@@ -808,12 +961,177 @@
   }
 
   function clientToSvg(svg, clientX, clientY) {
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const p = svg.createSVGPoint();
+      p.x = clientX;
+      p.y = clientY;
+      const res = p.matrixTransform(ctm.inverse());
+      return { x: res.x, y: res.y };
+    }
     const rect = svg.getBoundingClientRect();
     const vb = svg.viewBox.baseVal;
     return {
-      x: ((clientX - rect.left) / rect.width) * vb.width,
-      y: ((clientY - rect.top) / rect.height) * vb.height
+      x: vb.x + ((clientX - rect.left) / rect.width) * vb.width,
+      y: vb.y + ((clientY - rect.top) / rect.height) * vb.height
     };
+  }
+
+  function attachSvgZoomPan(svg, { baseW, baseH, minScale = 0.6, maxScale = 4.0, canStartPan = () => true }) {
+    let scale = 1;
+    let cx = baseW / 2;
+    let cy = baseH / 2;
+
+    const wrap = svg.parentElement;
+
+    // ズーム操作ツールバーと案内を動的追加
+    const toolbar = document.createElement("div");
+    toolbar.className = "zoom-toolbar";
+
+    const btnOut = document.createElement("button");
+    btnOut.type = "button";
+    btnOut.className = "zoom-btn";
+    btnOut.title = "縮小";
+    btnOut.textContent = "−";
+
+    const btnPct = document.createElement("button");
+    btnPct.type = "button";
+    btnPct.className = "zoom-btn zoom-pct";
+    btnPct.title = "クリックで100%にもどす";
+    btnPct.textContent = "100%";
+
+    const btnIn = document.createElement("button");
+    btnIn.type = "button";
+    btnIn.className = "zoom-btn";
+    btnIn.title = "拡大";
+    btnIn.textContent = "＋";
+
+    const btnReset = document.createElement("button");
+    btnReset.type = "button";
+    btnReset.className = "zoom-btn zoom-reset-label";
+    btnReset.textContent = "もどす";
+
+    toolbar.append(btnOut, btnPct, btnIn, btnReset);
+    wrap.appendChild(toolbar);
+
+    const hint = document.createElement("div");
+    hint.className = "zoom-hint";
+    hint.textContent = "ホイールで拡大・縮小／拡大時はドラッグで移動";
+    wrap.appendChild(hint);
+
+    function isPannable() {
+      return scale > 1.01 || Math.abs(cx - baseW / 2) > 1 || Math.abs(cy - baseH / 2) > 1;
+    }
+
+    function applyViewBox() {
+      const w = baseW / scale;
+      const h = baseH / scale;
+      const minCx = scale > 1 ? 0 : baseW * 0.25;
+      const maxCx = scale > 1 ? baseW : baseW * 0.75;
+      const minCy = scale > 1 ? 0 : baseH * 0.25;
+      const maxCy = scale > 1 ? baseH : baseH * 0.75;
+      cx = Math.max(minCx, Math.min(maxCx, cx));
+      cy = Math.max(minCy, Math.min(maxCy, cy));
+      const x = cx - w / 2;
+      const y = cy - h / 2;
+      svg.setAttribute("viewBox", `${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+      btnPct.textContent = Math.round(scale * 100) + "%";
+      wrap.classList.toggle("can-pan", isPannable());
+    }
+
+    function zoomAt(newScale, anchorSvgX, anchorSvgY) {
+      const clamped = Math.max(minScale, Math.min(maxScale, newScale));
+      const oldW = baseW / scale;
+      const oldH = baseH / scale;
+      const oldX = cx - oldW / 2;
+      const oldY = cy - oldH / 2;
+      const rx = (anchorSvgX - oldX) / oldW;
+      const ry = (anchorSvgY - oldY) / oldH;
+
+      const newW = baseW / clamped;
+      const newH = baseH / clamped;
+      const newX = anchorSvgX - rx * newW;
+      const newY = anchorSvgY - ry * newH;
+      cx = newX + newW / 2;
+      cy = newY + newH / 2;
+      scale = clamped;
+      applyViewBox();
+    }
+
+    function reset() {
+      scale = 1;
+      cx = baseW / 2;
+      cy = baseH / 2;
+      applyViewBox();
+    }
+
+    function zoomIn() {
+      zoomAt(scale * 1.25, cx, cy);
+    }
+
+    function zoomOut() {
+      zoomAt(scale / 1.25, cx, cy);
+    }
+
+    svg.addEventListener("wheel", e => {
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      if (dy === 0) return;
+      const raw = Math.exp(-dy * 0.0018);
+      const factor = Math.max(0.75, Math.min(1.33, raw));
+      const p = clientToSvg(svg, e.clientX, e.clientY);
+      zoomAt(scale * factor, p.x, p.y);
+    }, { passive: false });
+
+    let panning = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let startCx = 0;
+    let startCy = 0;
+    let unitsPerPxX = 1;
+    let unitsPerPxY = 1;
+
+    svg.addEventListener("pointerdown", e => {
+      if (!(e.button === 1 || (e.button === 0 && canStartPan(e) && isPannable()))) return;
+      const ctm = svg.getScreenCTM();
+      if (!ctm || ctm.a === 0 || ctm.d === 0) return;
+      panning = true;
+      startClientX = e.clientX;
+      startClientY = e.clientY;
+      startCx = cx;
+      startCy = cy;
+      unitsPerPxX = 1 / ctm.a;
+      unitsPerPxY = 1 / ctm.d;
+      svg.setPointerCapture(e.pointerId);
+      wrap.classList.add("panning");
+    });
+
+    svg.addEventListener("pointermove", e => {
+      if (!panning) return;
+      cx = startCx - (e.clientX - startClientX) * unitsPerPxX;
+      cy = startCy - (e.clientY - startClientY) * unitsPerPxY;
+      applyViewBox();
+    });
+
+    function endPan() {
+      if (!panning) return;
+      panning = false;
+      wrap.classList.remove("panning");
+    }
+    svg.addEventListener("pointerup", endPan);
+    svg.addEventListener("pointercancel", endPan);
+
+    svg.addEventListener("dblclick", e => {
+      if (canStartPan(e)) reset();
+    });
+
+    btnIn.addEventListener("click", zoomIn);
+    btnOut.addEventListener("click", zoomOut);
+    btnPct.addEventListener("click", reset);
+    btnReset.addEventListener("click", reset);
+
+    applyViewBox();
+    return { reset, zoomIn, zoomOut, getScale: () => scale };
   }
 
   // ==================== 共通: ふりがな・タブ切替 ====================
@@ -835,32 +1153,74 @@
 
   // ==================== TAB 1: 角度の基本 ====================
   const svgBasics = document.getElementById("svgBasics");
+  const BASICS_CX = 300;
+  const BASICS_CY = 230;
   const basicsState = {
     angle: 60,
-    armLen: 150,
+    armLen: 175,
     snap5: true,
-    reflexMode: "add180" // "add180" or "sub360"
+    reflexMode: "add180", // "add180" or "sub360"
+    oppositeState: "hidden", // "hidden" | "question" | "revealed"
+    showExtra180: false // 180°を超えた部分の角度を表示するか
   };
 
   const basicsAngleDisplay = document.getElementById("basicsAngleDisplay");
   const basicsTypeText = document.getElementById("basicsTypeText");
   const basicsFormulaText = document.getElementById("basicsFormulaText");
+  const basicsOppDisplay = document.getElementById("basicsOppDisplay");
   const basicsLenSlider = document.getElementById("basicsLenSlider");
   const basicsSnapBtn = document.getElementById("basicsSnapBtn");
   const basicsReflexModeBtn = document.getElementById("basicsReflexModeBtn");
 
   function drawBasics() {
     svgBasics.innerHTML = "";
-    const cx = 290, cy = 225;
+    const cx = BASICS_CX, cy = BASICS_CY;
     const { angle, armLen, reflexMode } = basicsState;
-
-    // 薄い方眼ガイド
-    const gridG = el("g", { opacity: "0.35" }, svgBasics);
-    for (let x = 30; x <= 570; x += 30) {
-      el("line", { x1: x, y1: 15, x2: x, y2: 405, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    if (angle <= 0 || angle >= 360) {
+      basicsState.oppositeState = "hidden";
     }
-    for (let y = 15; y <= 405; y += 30) {
-      el("line", { x1: 30, y1: y, x2: 570, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    if (angle <= 180 || angle >= 360) {
+      basicsState.showExtra180 = false;
+    }
+    const { oppositeState, showExtra180 } = basicsState;
+    const oppAngle = 360 - angle;
+    const extraAngle = angle - 180;
+
+    // 薄い方眼ガイド（ズームアウト・パン対応で広めに描画）
+    const gridG = el("g", { opacity: "0.35" }, svgBasics);
+    for (let x = -300; x <= 900; x += 30) {
+      el("line", { x1: x, y1: -240, x2: x, y2: 720, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+    for (let y = -240; y <= 720; y += 30) {
+      el("line", { x1: -300, y1: y, x2: 900, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    }
+
+    // 反対側の角度クリック領域（0°と360°以外のとき）
+    if (angle > 0 && angle < 360) {
+      const oppHitR = Math.max(armLen + 25, 220);
+      const hitPath = el("path", {
+        d: sectorPath(cx, cy, oppHitR, angle, oppAngle),
+        class: "opp-hit-area",
+        "data-role": "basics-opp-area"
+      }, svgBasics);
+      const titleEl = el("title", {}, hitPath);
+      titleEl.textContent = oppositeState === "hidden"
+        ? "クリックで反対側の角度に「？」を表示"
+        : (oppositeState === "question" ? "「？」をクリックで反対側の角度を表示" : "クリックで反対側の角度をかくす");
+    }
+
+    // 180°を超えた部分のクリック領域（180° < angle < 360° のとき）
+    if (angle > 180 && angle < 360) {
+      const extraHitR = Math.max(armLen + 25, 220);
+      const extraHitPath = el("path", {
+        d: sectorPath(cx, cy, extraHitR, 180, extraAngle),
+        class: "extra-hit-area",
+        "data-role": "basics-extra-area"
+      }, svgBasics);
+      const extraTitle = el("title", {}, extraHitPath);
+      extraTitle.textContent = showExtra180
+        ? "クリックで180°をこえた部分の角度をかくす"
+        : "クリックで180°をこえた部分の角度を表示";
     }
 
     // 180°超えの補助線（点線）
@@ -868,76 +1228,171 @@
       const opp = pt(cx, cy, armLen + 22, 180);
       el("line", {
         x1: cx, y1: cy, x2: opp.x, y2: opp.y,
-        stroke: "#888", "stroke-width": 2, "stroke-dasharray": "6,5"
+        stroke: "#888", "stroke-width": 2.2, "stroke-dasharray": "6,5",
+        "pointer-events": "none"
       }, svgBasics);
       el("text", {
-        x: opp.x - 10, y: opp.y - 10,
-        "font-family": "Century, serif", "font-size": 14, fill: "#5a6270", "text-anchor": "end"
+        x: opp.x + 4, y: opp.y - 10,
+        "font-family": "Century, serif", "font-size": 15, fill: "#5a6270", "text-anchor": "start",
+        "pointer-events": "none"
       }, svgBasics).textContent = "180°の線";
     }
 
-    // 扇形（角度の大きさは辺の長さに依存せず一定半径 r=62 で見せる）
-    const arcR = 62;
+    // 扇形（角度の大きさは辺の長さに依存せず一定半径 r=78 で見せる）
+    const arcR = 78;
+    const oppArcR = 64;
     if (angle > 180 && angle < 360) {
       if (reflexMode === "add180") {
-        el("path", { d: sectorPath(cx, cy, arcR, 0, 180), fill: "rgba(29,95,167,0.22)" }, svgBasics);
-        el("path", { d: sectorPath(cx, cy, arcR, 180, angle - 180), fill: "rgba(217,107,27,0.28)" }, svgBasics);
-        el("path", { d: arcPath(cx, cy, arcR, 0, 180), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.4 }, svgBasics);
-        el("path", { d: arcPath(cx, cy, arcR, 180, angle - 180), fill: "none", stroke: "#d96b1b", "stroke-width": 2.8 }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, 0, 180), fill: "rgba(29,95,167,0.22)", "pointer-events": "none" }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, 180, extraAngle), fill: showExtra180 ? "rgba(29,95,167,0.32)" : "rgba(29,95,167,0.22)", "pointer-events": "none" }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 0, 180), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.6, "pointer-events": "none" }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 180, extraAngle), fill: "none", stroke: "#1d5fa7", "stroke-width": showExtra180 ? 3.2 : 2.8, "pointer-events": "none" }, svgBasics);
       } else {
-        el("path", { d: sectorPath(cx, cy, arcR, 0, angle), fill: "rgba(29,95,167,0.22)" }, svgBasics);
-        el("path", { d: sectorPath(cx, cy, arcR, angle, 360 - angle), fill: "rgba(194,51,51,0.16)" }, svgBasics);
-        el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.6 }, svgBasics);
-        el("path", { d: arcPath(cx, cy, arcR, angle, 360 - angle), fill: "none", stroke: "#c23333", "stroke-width": 2.2, "stroke-dasharray": "4,3" }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, 0, 180), fill: "rgba(29,95,167,0.22)", "pointer-events": "none" }, svgBasics);
+        el("path", { d: sectorPath(cx, cy, arcR, 180, extraAngle), fill: showExtra180 ? "rgba(29,95,167,0.32)" : "rgba(29,95,167,0.22)", "pointer-events": "none" }, svgBasics);
+        el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.8, "pointer-events": "none" }, svgBasics);
+        if (oppositeState === "hidden") {
+          el("path", { d: sectorPath(cx, cy, arcR, angle, oppAngle), fill: "rgba(194,51,51,0.16)", "pointer-events": "none" }, svgBasics);
+          el("path", { d: arcPath(cx, cy, arcR, angle, oppAngle), fill: "none", stroke: "#c23333", "stroke-width": 2.4, "stroke-dasharray": "4,3", "pointer-events": "none" }, svgBasics);
+        }
       }
     } else if (angle === 90) {
-      el("path", { d: sectorPath(cx, cy, arcR, 0, 90), fill: "rgba(194,51,51,0.15)" }, svgBasics);
-      rightAngleSymbol(cx, cy, 24, 0, svgBasics, "#c23333");
+      el("path", { d: sectorPath(cx, cy, arcR, 0, 90), fill: "rgba(194,51,51,0.15)", "pointer-events": "none" }, svgBasics);
+      rightAngleSymbol(cx, cy, 30, 0, svgBasics, "#c23333");
     } else if (angle > 0) {
-      el("path", { d: sectorPath(cx, cy, arcR, 0, angle), fill: "rgba(29,95,167,0.24)" }, svgBasics);
-      el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.6 }, svgBasics);
+      el("path", { d: sectorPath(cx, cy, arcR, 0, angle), fill: "rgba(29,95,167,0.24)", "pointer-events": "none" }, svgBasics);
+      el("path", { d: arcPath(cx, cy, arcR, 0, angle), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.8, "pointer-events": "none" }, svgBasics);
+    }
+
+    // 反対側の扇形と弧（クリックで表示中）
+    if (angle > 0 && angle < 360 && oppositeState !== "hidden") {
+      el("path", {
+        d: sectorPath(cx, cy, oppArcR, angle, oppAngle),
+        fill: "rgba(30,125,79,0.20)",
+        "pointer-events": "none"
+      }, svgBasics);
+      if (oppositeState === "revealed" && oppAngle === 90) {
+        rightAngleSymbol(cx, cy, 26, angle, svgBasics, "#1e7d4f");
+      } else {
+        el("path", {
+          d: arcPath(cx, cy, oppArcR, angle, oppAngle),
+          fill: "none",
+          stroke: "#1e7d4f",
+          "stroke-width": 2.8,
+          "stroke-dasharray": oppositeState === "question" ? "6,4" : "none",
+          "pointer-events": "none"
+        }, svgBasics);
+      }
     }
 
     // 2本の辺
     const end0 = pt(cx, cy, armLen, 0);
     const end1 = pt(cx, cy, armLen, angle);
-    el("line", { x1: cx, y1: cy, x2: end0.x, y2: end0.y, stroke: "#1f242d", "stroke-width": 4, "stroke-linecap": "round" }, svgBasics);
-    el("line", { x1: cx, y1: cy, x2: end1.x, y2: end1.y, stroke: "#1d5fa7", "stroke-width": 4, "stroke-linecap": "round" }, svgBasics);
+    el("line", { x1: cx, y1: cy, x2: end0.x, y2: end0.y, stroke: "#1f242d", "stroke-width": 4.8, "stroke-linecap": "round", "pointer-events": "none" }, svgBasics);
+    el("line", { x1: cx, y1: cy, x2: end1.x, y2: end1.y, stroke: "#1d5fa7", "stroke-width": 4.8, "stroke-linecap": "round", "pointer-events": "none" }, svgBasics);
 
     // 頂点
-    el("circle", { cx, cy, r: 6, fill: "#1f242d" }, svgBasics);
+    el("circle", { cx, cy, r: 7, fill: "#1f242d", "pointer-events": "none" }, svgBasics);
     const vtxDir = (angle > 160 && angle < 280) ? 45 : 210;
-    const vtxPt = pt(cx, cy, 24, vtxDir);
+    const vtxPt = pt(cx, cy, 28, vtxDir);
     el("text", {
-      x: vtxPt.x, y: vtxPt.y + 4,
-      "font-family": '"BIZ UDPMincho", serif', "font-size": 14, fill: "#5a6270",
-      "text-anchor": "middle",
+      x: vtxPt.x, y: vtxPt.y + 5,
+      "font-family": '"BIZ UDPMincho", serif', "font-size": 16, fill: "#5a6270",
+      "text-anchor": "middle", "pointer-events": "none",
       "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
     }, svgBasics).textContent = "頂点";
 
-    // ラベル（角度の数字）
+    // ラベル（メイン角度の数字）
     const midDeg = angle === 360 ? 45 : angle / 2;
-    const lblPt = pt(cx, cy, arcR + 28, midDeg);
+    const lblPt = pt(cx, cy, arcR + 34, midDeg);
     const lbl = el("text", {
-      x: lblPt.x, y: lblPt.y + 6,
-      "font-family": "Century, serif", "font-size": 21, "font-weight": "bold",
-      fill: "#1d5fa7", "text-anchor": "middle",
-      "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
+      x: lblPt.x, y: lblPt.y + 7,
+      "font-family": "Century, serif", "font-size": 26, "font-weight": "bold",
+      fill: "#1d5fa7", "text-anchor": "middle", "pointer-events": "none",
+      "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4.5
     }, svgBasics);
     lbl.textContent = angle + "°";
 
+    // 180°を超えた部分の角度ラベル（クリックで表示／枠なしでスッキリ表示）
+    if (angle > 180 && angle < 360 && showExtra180) {
+      const extraMidDeg = 180 + extraAngle / 2;
+      const extraLabelDist = extraAngle < 35 ? arcR + 48 : arcR + 34;
+      const extraLblPt = pt(cx, cy, extraLabelDist, extraMidDeg);
+
+      const extraG = el("g", {
+        class: "extra-click-label",
+        "data-role": "basics-extra-label"
+      }, svgBasics);
+      el("title", {}, extraG).textContent = "クリックで180°をこえた部分の角度をかくす";
+
+      el("circle", {
+        cx: extraLblPt.x, cy: extraLblPt.y, r: 28,
+        fill: "transparent"
+      }, extraG);
+
+      const extraTxt = el("text", {
+        x: extraLblPt.x, y: extraLblPt.y,
+        "font-family": "Century, serif",
+        "font-size": 24,
+        "font-weight": "bold",
+        fill: "#1d5fa7",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        "paint-order": "stroke",
+        stroke: "#fcfcf9",
+        "stroke-width": 4.5
+      }, extraG);
+      extraTxt.textContent = extraAngle + "°";
+    }
+
+    // 反対側の「？」または角度ラベル（枠なしでスッキリ表示）
+    if (angle > 0 && angle < 360 && oppositeState !== "hidden") {
+      const oppMidDeg = angle + oppAngle / 2;
+      const oppLabelDist = oppAngle < 40 ? oppArcR + 48 : oppArcR + 34;
+      const oppLblPt = pt(cx, cy, oppLabelDist, oppMidDeg);
+
+      const oppG = el("g", {
+        class: "opp-click-label",
+        "data-role": oppositeState === "question" ? "basics-opp-question" : "basics-opp-revealed"
+      }, svgBasics);
+      const tHint = el("title", {}, oppG);
+      tHint.textContent = oppositeState === "question"
+        ? "クリックで反対側の角度を表示"
+        : "クリックで反対側の角度をかくす";
+
+      // クリックしやすい透明な当たり判定円
+      el("circle", {
+        cx: oppLblPt.x, cy: oppLblPt.y, r: 30,
+        fill: "transparent"
+      }, oppG);
+
+      const oppTxt = el("text", {
+        x: oppLblPt.x, y: oppLblPt.y,
+        "font-family": oppositeState === "question" ? '"BIZ UDPMincho", serif' : "Century, serif",
+        "font-size": oppositeState === "question" ? 30 : 26,
+        "font-weight": "bold",
+        fill: "#1e7d4f",
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        "paint-order": "stroke",
+        stroke: "#fcfcf9",
+        "stroke-width": 5
+      }, oppG);
+      oppTxt.textContent = oppositeState === "question" ? "？" : (oppAngle + "°");
+    }
+
     // ドラッグハンドル
     const hPt = pt(cx, cy, armLen, angle);
-    const handle = el("circle", {
-      cx: hPt.x, cy: hPt.y, r: 14,
+    el("circle", {
+      cx: hPt.x, cy: hPt.y, r: 16,
       fill: "#1d5fa7", stroke: "#ffffff", "stroke-width": 3,
       class: "handle-grab", id: "basicsHandle"
     }, svgBasics);
 
     // ドラッグ案内ラベル
     el("text", {
-      x: hPt.x, y: hPt.y - 22,
-      "font-family": '"BIZ UDPMincho", serif', "font-size": 12.5,
+      x: hPt.x, y: hPt.y - 24,
+      "font-family": '"BIZ UDPMincho", serif', "font-size": 14,
       fill: "#1d5fa7", "text-anchor": "middle", "pointer-events": "none",
       "paint-order": "stroke", stroke: "#fcfcf9", "stroke-width": 4
     }, svgBasics).textContent = "まわす";
@@ -970,11 +1425,9 @@
         typeHtml = "<span class='num'>180°</span>より<ruby>大<rt>おお</rt></ruby>きい<ruby>角<rt>かく</rt></ruby>";
       }
       if (reflexMode === "add180") {
-        const rest = angle - 180;
-        formulaHtml = `考え方：<span class="math">180° ＋ ${rest}° ＝ ${angle}°</span>`;
+        formulaHtml = `考え方：<span class="math">180° ＋ ${extraAngle}° ＝ ${angle}°</span>`;
       } else {
-        const opp = 360 - angle;
-        formulaHtml = `考え方：<span class="math">360° − ${opp}° ＝ ${angle}°</span>`;
+        formulaHtml = `考え方：<span class="math">360° − ${oppAngle}° ＝ ${angle}°</span>`;
       }
     } else {
       typeHtml = "<strong>4<ruby>直角<rt>ちょっかく</rt></ruby></strong>（<span class='num'>360°</span>）！ ぐるっと<strong>1<ruby>回転<rt>かいてん</rt></ruby></strong>です。";
@@ -983,34 +1436,116 @@
 
     basicsTypeText.innerHTML = typeHtml;
     basicsFormulaText.innerHTML = formulaHtml;
+
+    // 反対側の角度のサイド表示（枠なしでスッキリ表示）
+    if (angle > 0 && angle < 360 && oppositeState === "question") {
+      basicsOppDisplay.style.display = "block";
+      basicsOppDisplay.innerHTML =
+        `<div><ruby>反対側<rt>はんたいがわ</rt></ruby>の<ruby>角度<rt>かくど</rt></ruby>：<span class="opp-angle-val">？</span></div>` +
+        `<div style="font-size:0.86rem; color:var(--muted);">図の「？」をクリックすると<ruby>角度<rt>かくど</rt></ruby>が出ます</div>`;
+    } else if (angle > 0 && angle < 360 && oppositeState === "revealed") {
+      basicsOppDisplay.style.display = "block";
+      basicsOppDisplay.innerHTML =
+        `<div><ruby>反対側<rt>はんたいがわ</rt></ruby>の<ruby>角度<rt>かくど</rt></ruby>：<span class="opp-angle-val">${oppAngle}°</span></div>` +
+        `<div style="font-size:0.9rem; color:var(--ink);"><span class="math">360° − ${angle}° ＝ ${oppAngle}°</span></div>`;
+    } else {
+      basicsOppDisplay.style.display = "none";
+      basicsOppDisplay.innerHTML = "";
+    }
   }
 
   let basicsDragging = false;
+  let basicsClickTrack = null;
+
   svgBasics.addEventListener("pointerdown", e => {
+    basicsClickTrack = null;
     const p = clientToSvg(svgBasics, e.clientX, e.clientY);
-    const hPt = pt(290, 225, basicsState.armLen, basicsState.angle);
+    const hPt = pt(BASICS_CX, BASICS_CY, basicsState.armLen, basicsState.angle);
     const dist = Math.hypot(p.x - hPt.x, p.y - hPt.y);
     if (dist < 32 || e.target.id === "basicsHandle") {
       basicsDragging = true;
       svgBasics.setPointerCapture(e.pointerId);
+      return;
+    }
+    if (e.button === 0) {
+      const targetNode = e.target.closest(
+        '[data-role="basics-opp-question"], [data-role="basics-opp-revealed"], [data-role="basics-opp-area"], [data-role="basics-extra-area"], [data-role="basics-extra-label"]'
+      );
+      if (targetNode) {
+        basicsClickTrack = {
+          role: targetNode.dataset.role,
+          x: e.clientX,
+          y: e.clientY
+        };
+      }
     }
   });
+
   svgBasics.addEventListener("pointermove", e => {
     if (!basicsDragging) return;
     const p = clientToSvg(svgBasics, e.clientX, e.clientY);
-    const dx = p.x - 290;
-    const dy = 225 - p.y;
+    const dx = p.x - BASICS_CX;
+    const dy = BASICS_CY - p.y;
     let deg = Math.round((Math.atan2(dy, dx) * 180) / Math.PI);
     if (deg < 0) deg += 360;
     if (basicsState.snap5) {
       deg = Math.round(deg / 5) * 5;
     }
     if (deg === 0 && basicsState.angle > 300) deg = 360;
-    basicsState.angle = deg;
-    drawBasics();
+    if (deg !== basicsState.angle) {
+      basicsState.angle = deg;
+      basicsState.oppositeState = "hidden";
+      basicsState.showExtra180 = false;
+      drawBasics();
+    }
   });
-  svgBasics.addEventListener("pointerup", () => { basicsDragging = false; });
-  svgBasics.addEventListener("pointercancel", () => { basicsDragging = false; });
+
+  svgBasics.addEventListener("pointerup", e => {
+    const wasDragging = basicsDragging;
+    basicsDragging = false;
+    if (!wasDragging && basicsClickTrack) {
+      const moveDist = Math.hypot(e.clientX - basicsClickTrack.x, e.clientY - basicsClickTrack.y);
+      const role = basicsClickTrack.role;
+      basicsClickTrack = null;
+      if (moveDist < 8) {
+        if (role === "basics-extra-area" || role === "basics-extra-label") {
+          if (basicsState.angle > 180 && basicsState.angle < 360) {
+            basicsState.showExtra180 = !basicsState.showExtra180;
+            drawBasics();
+          }
+        } else if (basicsState.angle > 0 && basicsState.angle < 360) {
+          if (role === "basics-opp-question") {
+            basicsState.oppositeState = "revealed";
+            drawBasics();
+          } else if (role === "basics-opp-revealed") {
+            basicsState.oppositeState = "hidden";
+            drawBasics();
+          } else if (role === "basics-opp-area") {
+            if (basicsState.oppositeState === "hidden") {
+              basicsState.oppositeState = "question";
+              drawBasics();
+            } else if (basicsState.oppositeState === "revealed") {
+              basicsState.oppositeState = "hidden";
+              drawBasics();
+            }
+          }
+        }
+      }
+    } else {
+      basicsClickTrack = null;
+    }
+  });
+
+  svgBasics.addEventListener("pointercancel", () => {
+    basicsDragging = false;
+    basicsClickTrack = null;
+  });
+
+  const zoomBasics = attachSvgZoomPan(svgBasics, {
+    baseW: 600,
+    baseH: 460,
+    canStartPan: e => !basicsDragging && !(e && e.target && e.target.closest && e.target.closest('[data-role="basics-opp-question"], [data-role="basics-opp-revealed"], [data-role="basics-extra-label"]'))
+  });
 
   basicsLenSlider.addEventListener("input", e => {
     basicsState.armLen = Number(e.target.value);
@@ -1020,6 +1555,8 @@
   document.querySelectorAll("#basicsPresets button").forEach(btn => {
     btn.addEventListener("click", () => {
       basicsState.angle = Number(btn.dataset.deg);
+      basicsState.oppositeState = "hidden";
+      basicsState.showExtra180 = false;
       drawBasics();
     });
   });
@@ -1042,48 +1579,102 @@
 
   // ==================== TAB 2: 分度器 ====================
   const svgProt = document.getElementById("svgProtractor");
+  const PROT_R = 205;
   const protPresets = [
-    { name: "右ひらき", vx: 290, vy: 270, baseDeg: 0, span: 55, armLen: 210 },
-    { name: "左ひらき", vx: 390, vy: 270, baseDeg: 55, span: 125, armLen: 205 },
-    { name: "ななめ", vx: 290, vy: 280, baseDeg: 25, span: 75, armLen: 205 },
-    { name: "辺がみじかい", vx: 290, vy: 270, baseDeg: 0, span: 40, armLen: 88 },
-    { name: "180°より大きい", vx: 330, vy: 225, baseDeg: 0, span: 225, armLen: 185 }
+    { name: "右ひらき", vx: 310, vy: 325, baseDeg: 0, span: 55, armLen: 260 },
+    { name: "左ひらき", vx: 420, vy: 325, baseDeg: 55, span: 125, armLen: 255 },
+    { name: "ななめ", vx: 310, vy: 335, baseDeg: 25, span: 75, armLen: 255 },
+    { name: "辺がみじかい", vx: 310, vy: 325, baseDeg: 0, span: 40, armLen: 115 },
+    { name: "180°より大きい", vx: 350, vy: 250, baseDeg: 0, span: 225, armLen: 235 }
   ];
 
   const protState = {
     problem: { ...protPresets[0] },
-    px: 450,
-    py: 375,
+    px: 470,
+    py: 415,
     pRot: 0, // CCW degrees
     extendLines: false,
-    showAnswer: false
+    showAnswer: false,
+    reflexMode: "extra" // "extra" (180°を超えた角) | "opposite" (反対側の角)
   };
 
-  // 分度器SVG描画ヘルパー（中心 (0,0), 半径 R=155, 0°が右、180°が左）
-  function renderProtractorBody(parent, R = 155, opts = {}) {
-    const g = el("g", {}, parent);
-    // 半透明のプラスチック本体（少し下に台座の余裕）
+  function drawTargetArcBadge(parent, vx, vy, arcR, startDeg, sweepDeg, {
+    color = "#1d5fa7",
+    endColor = color,
+    strokeWidth = 3.8,
+    haloWidth = 7.5,
+    labelText = "？",
+    labelR = 38,
+    labelDeg = startDeg + sweepDeg / 2,
+    labelFont = '"BIZ UDPMincho", serif'
+  } = {}) {
     el("path", {
-      d: `M ${-R - 14} 20 L ${R + 14} 20 L ${R + 14} 0 A ${R + 14} ${R + 14} 0 0 0 ${-R - 14} 0 Z`,
-      fill: "rgba(255, 255, 255, 0.78)",
+      d: arcPath(vx, vy, arcR, startDeg, sweepDeg),
+      fill: "none",
+      stroke: "rgba(255, 255, 255, 0.92)",
+      "stroke-width": haloWidth,
+      "stroke-linecap": "round"
+    }, parent);
+    el("path", {
+      d: arcPath(vx, vy, arcR, startDeg, sweepDeg),
+      fill: "none",
+      stroke: color,
+      "stroke-width": strokeWidth,
+      "stroke-linecap": "round"
+    }, parent);
+
+    const pStart = pt(vx, vy, arcR, startDeg);
+    const pEnd = pt(vx, vy, arcR, startDeg + sweepDeg);
+    el("circle", { cx: pStart.x, cy: pStart.y, r: 4, fill: color, stroke: "#ffffff", "stroke-width": 1.5 }, parent);
+    el("circle", { cx: pEnd.x, cy: pEnd.y, r: 4, fill: endColor, stroke: "#ffffff", "stroke-width": 1.5 }, parent);
+
+    if (labelText) {
+      const lp = pt(vx, vy, labelR, labelDeg);
+      el("text", {
+        x: lp.x, y: lp.y,
+        "font-family": labelFont,
+        "font-size": 18,
+        "font-weight": "bold",
+        fill: color,
+        "text-anchor": "middle",
+        "dominant-baseline": "central",
+        "paint-order": "stroke",
+        stroke: "rgba(255, 255, 255, 0.92)",
+        "stroke-width": 4.5
+      }, parent).textContent = labelText;
+    }
+  }
+
+  // 分度器SVG描画ヘルパー（中心 (0,0), 半径 R に合わせて比例スケール, 0°が右、180°が左）
+  function renderProtractorBody(parent, R = 205, opts = {}) {
+    const s = R / 155;
+    const g = el("g", {}, parent);
+    // 透明感のあるプラスチック本体（下の角や線が透けて見えるように）
+    el("path", {
+      d: `M ${-R - 14 * s} ${20 * s} L ${R + 14 * s} ${20 * s} L ${R + 14 * s} 0 A ${R + 14 * s} ${R + 14 * s} 0 0 0 ${-R - 14 * s} 0 Z`,
+      fill: "rgba(255, 255, 255, 0.26)",
       stroke: "#486581",
       "stroke-width": 1.8
     }, g);
 
-    // 内側のくり抜き窓
-    const innerR = 66;
+    // 内側のくり抜き窓（青みをなくして下の色付き角と混ざらないように）
+    const innerR = 66 * s;
     el("path", {
       d: `M ${-innerR} 0 A ${innerR} ${innerR} 0 0 1 ${innerR} 0 Z`,
-      fill: "rgba(235, 243, 252, 0.38)",
-      stroke: "#829ab1",
+      fill: "rgba(255, 255, 255, 0.02)",
+      stroke: "#7b93ab",
       "stroke-width": 1.1
     }, g);
 
-    // 0°-180°の基準線
-    el("line", { x1: -R - 8, y1: 0, x2: R + 8, y2: 0, stroke: "#1d5fa7", "stroke-width": 1.4 }, g);
+    // 0°-180°の基準線（頂点と辺にピタッと合ったときは緑で強調）
+    el("line", {
+      x1: -R - 8 * s, y1: 0, x2: R + 8 * s, y2: 0,
+      stroke: opts.lineAligned ? "#1e7d4f" : "#1d5fa7",
+      "stroke-width": opts.lineAligned ? 2.6 : 1.6
+    }, g);
     // 中心十字
-    el("line", { x1: 0, y1: -10, x2: 0, y2: 10, stroke: "#c23333", "stroke-width": 1.8 }, g);
-    el("circle", { cx: 0, cy: 0, r: 4.5, fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+    el("line", { x1: 0, y1: -10 * s, x2: 0, y2: 10 * s, stroke: "#c23333", "stroke-width": 2.2 }, g);
+    el("circle", { cx: 0, cy: 0, r: 4.5 * s, fill: "none", stroke: "#c23333", "stroke-width": 2.2 }, g);
 
     // 目盛り: 0° (右) 〜 180° (左)
     // 外側数字: 左が0, 右が180 (時計回りの角を読む用) -> a = 180 - outerDeg
@@ -1091,26 +1682,27 @@
     for (let d = 0; d <= 180; d++) {
       const is10 = d % 10 === 0;
       const is5 = d % 5 === 0;
-      const tickLen = is10 ? 18 : (is5 ? 12 : 7);
-      const pOut = pt(0, 0, R + 12, d);
-      const pIn = pt(0, 0, R + 12 - tickLen, d);
+      const tickLen = (is10 ? 18 : (is5 ? 12 : 7)) * s;
+      const pOut = pt(0, 0, R + 12 * s, d);
+      const pIn = pt(0, 0, R + 12 * s - tickLen, d);
       el("line", {
         x1: pOut.x.toFixed(2), y1: pOut.y.toFixed(2),
         x2: pIn.x.toFixed(2), y2: pIn.y.toFixed(2),
         stroke: is10 ? "#1f242d" : "#5a6270",
-        "stroke-width": is10 ? 1.5 : (is5 ? 1.1 : 0.7)
+        "stroke-width": is10 ? 1.6 : (is5 ? 1.15 : 0.75)
       }, g);
 
       if (is10) {
         // 外側ラベル（左が0 -> 右が180）
         const outerVal = 180 - d;
-        const pOuterLbl = pt(0, 0, R - 17, d);
+        const pOuterLbl = pt(0, 0, R - 17 * s, d);
         const tOut = el("text", {
           x: pOuterLbl.x.toFixed(2), y: pOuterLbl.y.toFixed(2),
-          "font-family": "Century, serif", "font-size": outerVal === 90 ? 11.5 : 10.5,
+          "font-family": "Century, serif", "font-size": ((outerVal === 90 ? 12 : 11) * s).toFixed(2),
           "font-weight": "bold",
           fill: outerVal === 0 ? "#c23333" : "#1f242d",
           "text-anchor": "middle", "dominant-baseline": "central",
+          "paint-order": "stroke", stroke: "rgba(255, 255, 255, 0.9)", "stroke-width": 3,
           transform: `rotate(${90 - d}, ${pOuterLbl.x.toFixed(2)}, ${pOuterLbl.y.toFixed(2)})`
         }, g);
         tOut.textContent = outerVal;
@@ -1118,12 +1710,13 @@
         // 内側ラベル（右が0 -> 左が180、90°は1つで共有）
         if (d !== 90) {
           const innerVal = d;
-          const pInnerLbl = pt(0, 0, R - 34, d);
+          const pInnerLbl = pt(0, 0, R - 35 * s, d);
           const tIn = el("text", {
             x: pInnerLbl.x.toFixed(2), y: pInnerLbl.y.toFixed(2),
-            "font-family": "Century, serif", "font-size": 10,
+            "font-family": "Century, serif", "font-size": (10.5 * s).toFixed(2),
             fill: innerVal === 0 ? "#c23333" : "#1d5fa7",
             "text-anchor": "middle", "dominant-baseline": "central",
+            "paint-order": "stroke", stroke: "rgba(255, 255, 255, 0.9)", "stroke-width": 3,
             transform: `rotate(${90 - d}, ${pInnerLbl.x.toFixed(2)}, ${pInnerLbl.y.toFixed(2)})`
           }, g);
           tIn.textContent = innerVal;
@@ -1134,11 +1727,11 @@
     if (!opts.noHandles) {
       // 回転用つまみ（上端90°の位置）
       el("circle", {
-        cx: 0, cy: -R - 22, r: 10,
-        fill: "#d96b1b", stroke: "#ffffff", "stroke-width": 2,
+        cx: 0, cy: -R - 23 * s, r: Math.max(10, 10 * s),
+        fill: "#d96b1b", stroke: "#ffffff", "stroke-width": 2.4,
         class: "handle-grab", "data-role": "prot-rotate"
       }, g);
-      el("line", { x1: 0, y1: -R - 12, x2: 0, y2: -R - 4, stroke: "#d96b1b", "stroke-width": 2 }, g);
+      el("line", { x1: 0, y1: -R - 13 * s, x2: 0, y2: -R - 4 * s, stroke: "#d96b1b", "stroke-width": 2.2 }, g);
     }
 
     return g;
@@ -1178,6 +1771,14 @@
     chkRead.classList.toggle("done", zeroOk);
     chkRead.querySelector(".step-badge").textContent = zeroOk ? "✓" : "○";
 
+    const reflexWrap = document.getElementById("protReflexChoiceWrap");
+    if (reflexWrap) {
+      reflexWrap.style.display = prob.span > 180 ? "block" : "none";
+      document.querySelectorAll("#protReflexBtns button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.reflex === protState.reflexMode);
+      });
+    }
+
     const hintEl = document.getElementById("protHintMsg");
     if (!centerOk) {
       hintEl.innerHTML = "まず、分度器の<strong>赤い＋（中心）</strong>を、角の<strong>頂点</strong>にドラッグしてあわせよう。";
@@ -1185,7 +1786,11 @@
       hintEl.innerHTML = "中心があいました！つぎに、<strong>オレンジのまる</strong>やスライダーで分度器をまわして、<strong>0°の線</strong>をどちらかの辺にあわせよう。";
     } else {
       if (prob.span > 180) {
-        hintEl.innerHTML = "180°より大きい角は、180°の線から<strong>はみ出たぶん</strong>を分度器で測って「<span class='math'>180° ＋ ○°</span>」で求めよう！";
+        if (protState.reflexMode === "opposite") {
+          hintEl.innerHTML = "180°より大きい角は、<strong>反対側の角</strong>を分度器で測って「<span class='math'>360° − ○°</span>」で求めよう！";
+        } else {
+          hintEl.innerHTML = "180°より大きい角は、180°の線から<strong>はみ出たぶん</strong>を分度器で測って「<span class='math'>180° ＋ ○°</span>」で求めよう！";
+        }
       } else {
         hintEl.innerHTML = "ばっちり！ あわせた<strong>赤い0°</strong>から順番に目盛りをよんでみよう。";
       }
@@ -1196,48 +1801,143 @@
     svgProt.innerHTML = "";
     const prob = protState.problem;
     const { vx, vy, baseDeg, span, armLen } = prob;
+    const isReflex = span > 180;
+    const extraSpan = span - 180;
+    const oppSpan = 360 - span;
 
-    // 補助延長線（辺が短いときやトグルON時）
-    if (protState.extendLines) {
-      const ext1 = pt(vx, vy, 230, baseDeg);
-      const ext2 = pt(vx, vy, 230, baseDeg + span);
-      el("line", { x1: vx, y1: vy, x2: ext1.x, y2: ext1.y, stroke: "#d96b1b", "stroke-width": 1.8, "stroke-dasharray": "5,4" }, svgProt);
-      el("line", { x1: vx, y1: vy, x2: ext2.x, y2: ext2.y, stroke: "#d96b1b", "stroke-width": 1.8, "stroke-dasharray": "5,4" }, svgProt);
+    // 180°超えの時、180°を超えた角・反対側の角をクリックで選べるヒット領域
+    if (isReflex) {
+      const hitR = Math.max(armLen + 25, PROT_R + 15);
+      const extraHit = el("path", {
+        d: sectorPath(vx, vy, hitR, baseDeg + 180, extraSpan),
+        class: "prot-reflex-hit-extra",
+        "data-role": "prot-pick-extra"
+      }, svgProt);
+      el("title", {}, extraHit).textContent = "クリックで180°をこえた角に「？」をおく";
+
+      const oppHit = el("path", {
+        d: sectorPath(vx, vy, hitR, baseDeg + span, oppSpan),
+        class: "prot-reflex-hit-opp",
+        "data-role": "prot-pick-opposite"
+      }, svgProt);
+      el("title", {}, oppHit).textContent = "クリックで反対側の角に「？」をおく";
     }
 
-    // 問題の角の扇形
-    el("path", { d: sectorPath(vx, vy, 46, baseDeg, span), fill: "rgba(29,95,167,0.18)" }, svgProt);
-    el("path", { d: arcPath(vx, vy, 46, baseDeg, span), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.2 }, svgProt);
-
-    if (span > 180) {
-      const opp = pt(vx, vy, 210, baseDeg + 180);
-      el("line", { x1: vx, y1: vy, x2: opp.x, y2: opp.y, stroke: "#888", "stroke-width": 1.6, "stroke-dasharray": "6,4" }, svgProt);
+    // 下層：測る角の色付き扇形を目盛りの方までしっかり見せる（180°超えも青で統一）
+    const sectorR = protState.extendLines ? 195 : Math.min(Math.max(armLen * 0.85, 72), 195);
+    el("path", { d: sectorPath(vx, vy, sectorR, baseDeg, span), fill: "rgba(29, 95, 167, 0.24)", "pointer-events": "none" }, svgProt);
+    if (isReflex && protState.reflexMode === "opposite") {
+      el("path", { d: sectorPath(vx, vy, sectorR, baseDeg + span, oppSpan), fill: "rgba(30, 125, 79, 0.14)", "pointer-events": "none" }, svgProt);
     }
 
-    // 2本の辺
+    // 2本の辺（下層）
     const e1 = pt(vx, vy, armLen, baseDeg);
     const e2 = pt(vx, vy, armLen, baseDeg + span);
-    el("line", { x1: vx, y1: vy, x2: e1.x, y2: e1.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svgProt);
-    el("line", { x1: vx, y1: vy, x2: e2.x, y2: e2.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svgProt);
-    el("circle", { cx: vx, cy: vy, r: 5, fill: "#1f242d" }, svgProt);
+    el("line", { x1: vx, y1: vy, x2: e1.x, y2: e1.y, stroke: "#1f242d", "stroke-width": 4.2, "stroke-linecap": "round", "pointer-events": "none" }, svgProt);
+    el("line", { x1: vx, y1: vy, x2: e2.x, y2: e2.y, stroke: "#1f242d", "stroke-width": 4.2, "stroke-linecap": "round", "pointer-events": "none" }, svgProt);
+    el("circle", { cx: vx, cy: vy, r: 6, fill: "#1f242d", "pointer-events": "none" }, svgProt);
 
-    // 動かせる分度器グループ
+    // 頂点と0°の線がピタッと合っているか判定
+    const distToVertex = Math.hypot(protState.px - vx, protState.py - vy);
+    const protTargets = [baseDeg, baseDeg + 180, baseDeg + span, baseDeg + span + 180];
+    const lineAligned = distToVertex <= 12 && protTargets.some(t => {
+      const diff = degNorm(protState.pRot - t);
+      return Math.min(diff, 360 - diff) <= 0.5;
+    });
+
+    // 中層：動かせる分度器グループ
     // CSS/SVGのrotateは時計回り正なので、CCWのpRotに対して -pRot を使う
     const pGroup = el("g", {
       transform: `translate(${protState.px}, ${protState.py}) rotate(${-protState.pRot})`,
       class: "handle-grab",
       id: "protDraggable"
     }, svgProt);
-    renderProtractorBody(pGroup, 155);
+    renderProtractorBody(pGroup, PROT_R, { lineAligned });
+
+    // 上層：分度器を重ねてもどの角を測るか一目で分かるガイド（操作を邪魔しないよう pointer-events: none）
+    const overlay = el("g", { id: "protAngleOverlay", "pointer-events": "none" }, svgProt);
+
+    // 補助延長線（辺が短いときやトグルON時）を分度器の上にも表示（中心十字を隠さないよう半径14から）
+    if (protState.extendLines) {
+      const ext1s = pt(vx, vy, 14, baseDeg);
+      const ext1e = pt(vx, vy, 295, baseDeg);
+      const ext2s = pt(vx, vy, 14, baseDeg + span);
+      const ext2e = pt(vx, vy, 295, baseDeg + span);
+      el("line", { x1: ext1s.x, y1: ext1s.y, x2: ext1e.x, y2: ext1e.y, stroke: "#d96b1b", "stroke-width": 2.4, "stroke-dasharray": "6,4" }, overlay);
+      el("line", { x1: ext2s.x, y1: ext2s.y, x2: ext2e.x, y2: ext2e.y, stroke: "#d96b1b", "stroke-width": 2.4, "stroke-dasharray": "6,4" }, overlay);
+    }
+
+    if (isReflex && protState.reflexMode === "extra") {
+      const oppS = pt(vx, vy, 14, baseDeg + 180);
+      const oppE = pt(vx, vy, 260, baseDeg + 180);
+      el("line", { x1: oppS.x, y1: oppS.y, x2: oppE.x, y2: oppE.y, stroke: "#666", "stroke-width": 2, "stroke-dasharray": "6,4" }, overlay);
+    }
+
+    // 2本の辺のくっきりガイド線（中心十字を避けて半径14から描画）
+    const g1s = pt(vx, vy, 14, baseDeg);
+    const g2s = pt(vx, vy, 14, baseDeg + span);
+    el("line", { x1: g1s.x, y1: g1s.y, x2: e1.x, y2: e1.y, stroke: "#111827", "stroke-width": 2.6, opacity: "0.9", "stroke-linecap": "round" }, overlay);
+    el("line", { x1: g2s.x, y1: g2s.y, x2: e2.x, y2: e2.y, stroke: "#111827", "stroke-width": 2.6, opacity: "0.9", "stroke-linecap": "round" }, overlay);
+
+    // 測る角の弧（白い縁取り＋太い色弧＋端点ドット＋ラベル）
+    const arcR = 60;
+    if (isReflex) {
+      if (protState.reflexMode === "extra") {
+        drawTargetArcBadge(overlay, vx, vy, arcR, baseDeg, 180, {
+          color: "#1d5fa7",
+          strokeWidth: 3.6,
+          labelText: "180°",
+          labelR: 38,
+          labelDeg: baseDeg + 90,
+          labelFont: "Century, serif"
+        });
+        drawTargetArcBadge(overlay, vx, vy, arcR, baseDeg + 180, extraSpan, {
+          color: "#1d5fa7",
+          strokeWidth: 4,
+          labelText: protState.showAnswer ? extraSpan + "°" : "？",
+          labelR: extraSpan < 40 ? 78 : 42,
+          labelDeg: baseDeg + 180 + extraSpan / 2,
+          labelFont: protState.showAnswer ? "Century, serif" : '"BIZ UDPMincho", serif'
+        });
+      } else {
+        drawTargetArcBadge(overlay, vx, vy, arcR, baseDeg, span, {
+          color: "#1d5fa7",
+          strokeWidth: 3.6,
+          labelText: ""
+        });
+        drawTargetArcBadge(overlay, vx, vy, 48, baseDeg + span, oppSpan, {
+          color: "#1e7d4f",
+          strokeWidth: 4,
+          labelText: protState.showAnswer ? oppSpan + "°" : "？",
+          labelR: oppSpan < 40 ? 72 : 32,
+          labelDeg: baseDeg + span + oppSpan / 2,
+          labelFont: protState.showAnswer ? "Century, serif" : '"BIZ UDPMincho", serif'
+        });
+      }
+    } else {
+      drawTargetArcBadge(overlay, vx, vy, arcR, baseDeg, span, {
+        color: "#1d5fa7",
+        strokeWidth: 3.8,
+        labelText: protState.showAnswer ? span + "°" : "？",
+        labelR: 38,
+        labelDeg: baseDeg + span / 2,
+        labelFont: protState.showAnswer ? "Century, serif" : '"BIZ UDPMincho", serif'
+      });
+    }
 
     // 答え表示
     const ansBox = document.getElementById("protAnswerBox");
     if (protState.showAnswer) {
       ansBox.style.display = "block";
       document.getElementById("protAnswerDeg").textContent = span + "°";
-      if (span > 180) {
-        document.getElementById("protAnswerNote").innerHTML =
-          `まっすぐの線（<span class="math">180°</span>）＋ はみ出た角（<span class="math">${span - 180}°</span>）＝ <span class="math">${span}°</span>`;
+      if (isReflex) {
+        if (protState.reflexMode === "opposite") {
+          document.getElementById("protAnswerNote").innerHTML =
+            `1回転（<span class="math">360°</span>）− 反対側の角（<span class="math">${oppSpan}°</span>）＝ <span class="math">${span}°</span>`;
+        } else {
+          document.getElementById("protAnswerNote").innerHTML =
+            `まっすぐの線（<span class="math">180°</span>）＋ はみ出た角（<span class="math">${extraSpan}°</span>）＝ <span class="math">${span}°</span>`;
+        }
       } else if (baseDeg === 0 && span <= 90) {
         document.getElementById("protAnswerNote").innerHTML =
           "右の0°（内側の青い目盛り）から数えます。";
@@ -1257,16 +1957,19 @@
 
   let protDragMode = null; // "move" | "rotate"
   let protDragOffset = { x: 0, y: 0 };
+  let protDownPos = null;
+  let protDidDrag = false;
 
   svgProt.addEventListener("pointerdown", e => {
+    protDownPos = e.button === 0 ? { x: e.clientX, y: e.clientY } : null;
+    protDidDrag = false;
     const p = clientToSvg(svgProt, e.clientX, e.clientY);
     if (e.target.dataset && e.target.dataset.role === "prot-rotate") {
       protDragMode = "rotate";
       svgProt.setPointerCapture(e.pointerId);
       return;
     }
-    const dist = Math.hypot(p.x - protState.px, p.y - protState.py);
-    if (dist <= 175 || e.target.closest("#protDraggable")) {
+    if (e.target.closest("#protDraggable")) {
       protDragMode = "move";
       protDragOffset.x = p.x - protState.px;
       protDragOffset.y = p.y - protState.py;
@@ -1276,32 +1979,105 @@
 
   svgProt.addEventListener("pointermove", e => {
     if (!protDragMode) return;
+    if (protDragMode === "move" && protDownPos && !protDidDrag) {
+      if (Math.hypot(e.clientX - protDownPos.x, e.clientY - protDownPos.y) < 5) {
+        return;
+      }
+      protDidDrag = true;
+    }
     const p = clientToSvg(svgProt, e.clientX, e.clientY);
     if (protDragMode === "move") {
       let nx = p.x - protDragOffset.x;
       let ny = p.y - protDragOffset.y;
       // 頂点付近で軽くスナップ
       const prob = protState.problem;
-      if (Math.hypot(nx - prob.vx, ny - prob.vy) < 10) {
+      if (Math.hypot(nx - prob.vx, ny - prob.vy) < 12) {
         nx = prob.vx;
         ny = prob.vy;
       }
-      protState.px = Math.max(40, Math.min(640, nx));
-      protState.py = Math.max(40, Math.min(430, ny));
+      protState.px = Math.max(40, Math.min(680, nx));
+      protState.py = Math.max(40, Math.min(470, ny));
       drawProtractorScene();
     } else if (protDragMode === "rotate") {
+      protDidDrag = true;
       const dx = p.x - protState.px;
       const dy = protState.py - p.y;
       // 上向き(90°)に回転つまみがあるので -90 オフセット
       let a = Math.round((Math.atan2(dy, dx) * 180) / Math.PI) - 90;
       while (a > 180) a -= 360;
-      while (a < -180) a += 360;
+      while (a <= -180) a += 360;
+
+      // 問題の2本の辺（および180°の線）の上でピタッと止まるようにスナップ
+      const prob = protState.problem;
+      const snapTargets = [
+        prob.baseDeg,
+        prob.baseDeg + 180,
+        prob.baseDeg + prob.span,
+        prob.baseDeg + prob.span + 180
+      ];
+      const SNAP_THRESHOLD = 7;
+      let bestTarget = null;
+      let bestDiff = Infinity;
+      for (const t of snapTargets) {
+        const diffRaw = degNorm(a - t);
+        const diff = diffRaw > 180 ? 360 - diffRaw : diffRaw;
+        if (diff <= SNAP_THRESHOLD && diff < bestDiff) {
+          bestDiff = diff;
+          bestTarget = t;
+        }
+      }
+      if (bestTarget !== null) {
+        let snapped = Math.round(bestTarget) % 360;
+        if (snapped > 180) snapped -= 360;
+        if (snapped <= -180) snapped += 360;
+        a = snapped === 0 ? 0 : snapped;
+      }
+
       protState.pRot = a;
       drawProtractorScene();
     }
   });
-  svgProt.addEventListener("pointerup", () => { protDragMode = null; });
-  svgProt.addEventListener("pointercancel", () => { protDragMode = null; });
+
+  svgProt.addEventListener("pointerup", e => {
+    const mode = protDragMode;
+    const downPos = protDownPos;
+    const didDrag = protDidDrag;
+    protDragMode = null;
+    protDownPos = null;
+    protDidDrag = false;
+
+    if (!didDrag && mode !== "rotate" && downPos && protState.problem.span > 180) {
+      const moveDist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (moveDist < 6) {
+        const prob = protState.problem;
+        const p = clientToSvg(svgProt, e.clientX, e.clientY);
+        const dist = Math.hypot(p.x - prob.vx, p.y - prob.vy);
+        if (dist >= 14 && dist <= Math.max(prob.armLen + 40, PROT_R + 30)) {
+          const clickDeg = degNorm((Math.atan2(prob.vy - p.y, p.x - prob.vx) * 180) / Math.PI);
+          const rel = degNorm(clickDeg - prob.baseDeg);
+          if (rel > 180 && rel < prob.span && protState.reflexMode !== "extra") {
+            protState.reflexMode = "extra";
+            drawProtractorScene();
+          } else if (rel > prob.span && rel < 360 && protState.reflexMode !== "opposite") {
+            protState.reflexMode = "opposite";
+            drawProtractorScene();
+          }
+        }
+      }
+    }
+  });
+
+  svgProt.addEventListener("pointercancel", () => {
+    protDragMode = null;
+    protDownPos = null;
+    protDidDrag = false;
+  });
+
+  const zoomProt = attachSvgZoomPan(svgProt, {
+    baseW: 720,
+    baseH: 500,
+    canStartPan: () => !protDragMode
+  });
 
   document.querySelectorAll("#protProblems button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1311,16 +2087,25 @@
       protState.showAnswer = false;
       protState.extendLines = false;
       document.getElementById("protExtendBtn").classList.remove("active");
+      zoomProt.reset();
       drawProtractorScene();
     });
   });
 
   document.getElementById("protRandomBtn").addEventListener("click", () => {
     document.querySelectorAll("#protProblems button").forEach(b => b.classList.remove("active"));
-    const base = Math.floor(Math.random() * 12) * 15 - 30;
-    const span = (Math.floor(Math.random() * 29) + 4) * 5; // 20°〜160°
-    protState.problem = { name: "ランダム", vx: 320, vy: 270, baseDeg: base, span, armLen: 200 };
+    // 約35%の確率で180°より大きい角を出題
+    if (Math.random() < 0.35) {
+      const base = Math.floor(Math.random() * 24) * 15; // 0°〜345°
+      const span = (Math.floor(Math.random() * 31) + 38) * 5; // 190°〜340°
+      protState.problem = { name: "ランダム（180°より大きい）", vx: 360, vy: 250, baseDeg: base, span, armLen: 215 };
+    } else {
+      const base = Math.floor(Math.random() * 12) * 15 - 30;
+      const span = (Math.floor(Math.random() * 29) + 4) * 5; // 20°〜160°
+      protState.problem = { name: "ランダム", vx: 350, vy: 320, baseDeg: base, span, armLen: 250 };
+    }
     protState.showAnswer = false;
+    zoomProt.reset();
     drawProtractorScene();
   });
 
@@ -1328,6 +2113,13 @@
     protState.extendLines = !protState.extendLines;
     this.classList.toggle("active", protState.extendLines);
     drawProtractorScene();
+  });
+
+  document.querySelectorAll("#protReflexBtns button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      protState.reflexMode = btn.dataset.reflex;
+      drawProtractorScene();
+    });
   });
 
   document.getElementById("protRotSlider").addEventListener("input", e => {
@@ -1365,8 +2157,8 @@
   });
 
   document.getElementById("protResetBtn").addEventListener("click", () => {
-    protState.px = 450;
-    protState.py = 375;
+    protState.px = 470;
+    protState.py = 415;
     protState.pRot = 0;
     drawProtractorScene();
   });
@@ -1381,45 +2173,378 @@
   // ==================== TAB 3: 三角定規 ====================
   const svgSS = document.getElementById("svgSetSquare");
   // ローカル座標系：直角頂点を (0, 0) とし、右へ X軸、上へ -Y軸
-  // 定規A (45-45-90): 右へ L=160、上へ L=160
-  // 定規B (30-60-90): 右へ 180*sqrt(3)/2 ≈ 180 (60°が上、30°が右、直角が原点)
-  // 扱いやすいサイズに統一：
-  // A: (0,0), (150,0), (0,-150)
-  // B: (0,0), (208,0), (0,-120) -> tan(30°)=120/208≈0.577
+  // 大きめの見やすいサイズに統一：
+  // A (45-45-90): (0,0), (195,0), (0,-195)
+  // B (30-60-90): (0,0), (270,0), (0,-156) -> tan(30°)=156/270≈0.5778
+  const SS_A = 195;
+  const SS_BW = 270;
+  const SS_BH = 156;
   const ssState = {
     selected: "A",
-    A: { x: 160, y: 310, rot: 0, flip: 1 },
-    B: { x: 370, y: 310, rot: 0, flip: 1 },
+    snapEnabled: true,
+    A: { x: 110, y: 365, rot: 0, flip: 1 },
+    B: { x: 360, y: 365, rot: 0, flip: 1 },
     highlight: null // { vx, vy, startDeg, sweepDeg, formula, note }
   };
 
-  function getSSVertices(which) {
-    const st = ssState[which];
+  function normSigned180(deg) {
+    let a = ((deg % 360) + 360) % 360;
+    if (a > 180) a -= 360;
+    return a;
+  }
+
+  function computeSSVertices(which, st) {
     const pts = which === "A"
-      ? [{ x: 0, y: 0 }, { x: 150, y: 0 }, { x: 0, y: -150 }]
-      : [{ x: 0, y: 0 }, { x: 208, y: 0 }, { x: 0, y: -120 }];
+      ? [{ x: 0, y: 0 }, { x: SS_A, y: 0 }, { x: 0, y: -SS_A }]
+      : [{ x: 0, y: 0 }, { x: SS_BW, y: 0 }, { x: 0, y: -SS_BH }];
     // flip = 1 or -1 (X反転)、その後 SVG時計回り rot 度
     const r = (st.rot * Math.PI) / 180;
+    const cosR = Math.cos(r);
+    const sinR = Math.sin(r);
     return pts.map(p => {
       const fx = p.x * st.flip;
       const fy = p.y;
       return {
-        x: st.x + fx * Math.cos(r) - fy * Math.sin(r),
-        y: st.y + fx * Math.sin(r) + fy * Math.cos(r)
+        x: st.x + fx * cosR - fy * sinR,
+        y: st.y + fx * sinR + fy * cosR
       };
     });
+  }
+
+  function getSSVertices(which) {
+    return computeSSVertices(which, ssState[which]);
+  }
+
+  function getSSEdgesFromVerts(verts) {
+    return [
+      { i: 0, j: 1, a: verts[0], b: verts[1] },
+      { i: 1, j: 2, a: verts[1], b: verts[2] },
+      { i: 2, j: 0, a: verts[2], b: verts[0] }
+    ];
+  }
+
+  function rotateSSStateAround(st, px, py, deltaDeg) {
+    const dr = (deltaDeg * Math.PI) / 180;
+    const cosD = Math.cos(dr);
+    const sinD = Math.sin(dr);
+    const vx = st.x - px;
+    const vy = st.y - py;
+    return {
+      x: px + vx * cosD - vy * sinD,
+      y: py + vx * sinD + vy * cosD,
+      rot: st.rot + deltaDeg,
+      flip: st.flip
+    };
+  }
+
+  function edgeParallelDeltaDeg(e1, e2) {
+    const ang1 = (Math.atan2(e1.b.y - e1.a.y, e1.b.x - e1.a.x) * 180) / Math.PI;
+    const ang2 = (Math.atan2(e2.b.y - e2.a.y, e2.b.x - e2.a.x) * 180) / Math.PI;
+    const dSame = normSigned180(ang2 - ang1);
+    const dOpp = normSigned180(ang2 + 180 - ang1);
+    return Math.abs(dSame) <= Math.abs(dOpp) ? dSame : dOpp;
+  }
+
+  function closestPointOnSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    if (len2 < 1e-6) return { x: ax, y: ay, t: 0, dist: Math.hypot(px - ax, py - ay) };
+    let t = ((px - ax) * dx + (py - ay) * dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    const qx = ax + t * dx;
+    const qy = ay + t * dy;
+    return { x: qx, y: qy, t, dist: Math.hypot(px - qx, py - qy) };
+  }
+
+  // ドラッグ時に辺や頂点をもう一方の三角定規へピタッと吸着させる
+  function snapSetSquareDrag(which, rawSt) {
+    if (!ssState.snapEnabled) return rawSt;
+    const other = which === "A" ? "B" : "A";
+    const oVerts = getSSVertices(other);
+    const oEdges = getSSEdgesFromVerts(oVerts);
+    const mVerts = computeSSVertices(which, rawSt);
+    const mEdges = getSSEdgesFromVerts(mVerts);
+
+    const EDGE_ANGLE_SNAP = 6.5;
+    const EDGE_DIST_SNAP = 16;
+    const ALONG_VERTEX_SNAP = 22;
+    const VERTEX_SNAP_DIST = 18;
+    const POINT_TO_EDGE_SNAP = 12;
+
+    // 1. 辺どうしの平行スナップ（＋辺上の頂点揃え）
+    let bestEdgeCand = null;
+    let bestEdgeScore = Infinity;
+
+    for (const me of mEdges) {
+      for (const oe of oEdges) {
+        const deltaRot = edgeParallelDeltaDeg(me, oe);
+        if (Math.abs(deltaRot) > EDGE_ANGLE_SNAP) continue;
+
+        const midX = (me.a.x + me.b.x) / 2;
+        const midY = (me.a.y + me.b.y) / 2;
+        const stRot = Math.abs(deltaRot) > 0.01
+          ? rotateSSStateAround(rawSt, midX, midY, deltaRot)
+          : { ...rawSt };
+
+        const rVerts = computeSSVertices(which, stRot);
+        const a1 = rVerts[me.i];
+        const a2 = rVerts[me.j];
+
+        const odx = oe.b.x - oe.a.x;
+        const ody = oe.b.y - oe.a.y;
+        const oLen = Math.hypot(odx, ody);
+        if (oLen < 1e-6) continue;
+        const ux = odx / oLen;
+        const uy = ody / oLen;
+        const nx = -uy;
+        const ny = ux;
+
+        const perp = (a1.x - oe.a.x) * nx + (a1.y - oe.a.y) * ny;
+        if (Math.abs(perp) > EDGE_DIST_SNAP) continue;
+
+        const t1 = (a1.x - oe.a.x) * ux + (a1.y - oe.a.y) * uy;
+        const t2 = (a2.x - oe.a.x) * ux + (a2.y - oe.a.y) * uy;
+        const mMin = Math.min(t1, t2);
+        const mMax = Math.max(t1, t2);
+        if (mMax < -18 || mMin > oLen + 18) continue;
+
+        let shiftX = -perp * nx;
+        let shiftY = -perp * ny;
+
+        // 辺に沿った方向でも頂点が近ければピタッと揃える
+        let bestAlong = 0;
+        let bestAlongAbs = ALONG_VERTEX_SNAP + 1;
+        for (const mt of [t1, t2]) {
+          for (const ot of [0, oLen]) {
+            const diff = ot - mt;
+            if (Math.abs(diff) < bestAlongAbs) {
+              bestAlongAbs = Math.abs(diff);
+              bestAlong = diff;
+            }
+          }
+        }
+        const snappedVertexToo = bestAlongAbs <= ALONG_VERTEX_SNAP;
+        if (snappedVertexToo) {
+          shiftX += bestAlong * ux;
+          shiftY += bestAlong * uy;
+        }
+
+        const score = Math.abs(perp) + Math.abs(deltaRot) * 1.4 - (snappedVertexToo ? 4 : 0);
+        if (score < bestEdgeScore) {
+          bestEdgeScore = score;
+          bestEdgeCand = {
+            x: stRot.x + shiftX,
+            y: stRot.y + shiftY,
+            rot: stRot.rot,
+            flip: stRot.flip
+          };
+        }
+      }
+    }
+
+    if (bestEdgeCand) return bestEdgeCand;
+
+    // 2. 頂点どうしのスナップ（＋その頂点からの辺が近ければ角度も微調整）
+    let bestV = null;
+    let bestVDist = VERTEX_SNAP_DIST;
+    for (let mi = 0; mi < 3; mi++) {
+      for (let oi = 0; oi < 3; oi++) {
+        const d = Math.hypot(mVerts[mi].x - oVerts[oi].x, mVerts[mi].y - oVerts[oi].y);
+        if (d < bestVDist) {
+          bestVDist = d;
+          bestV = { mi, oi, dx: oVerts[oi].x - mVerts[mi].x, dy: oVerts[oi].y - mVerts[mi].y };
+        }
+      }
+    }
+
+    if (bestV) {
+      let cand = {
+        x: rawSt.x + bestV.dx,
+        y: rawSt.y + bestV.dy,
+        rot: rawSt.rot,
+        flip: rawSt.flip
+      };
+      // くっついた頂点から伸びる辺どうしがほぼ平行なら角度もピタッと揃える
+      const pv = oVerts[bestV.oi];
+      const cVerts = computeSSVertices(which, cand);
+      const cEdges = getSSEdgesFromVerts(cVerts).filter(e => e.i === bestV.mi || e.j === bestV.mi);
+      const targetOEdges = oEdges.filter(e => e.i === bestV.oi || e.j === bestV.oi);
+      let bestAngle = EDGE_ANGLE_SNAP + 1;
+      let bestDelta = 0;
+      for (const ce of cEdges) {
+        for (const oe of targetOEdges) {
+          const dr = edgeParallelDeltaDeg(ce, oe);
+          if (Math.abs(dr) < bestAngle) {
+            bestAngle = Math.abs(dr);
+            bestDelta = dr;
+          }
+        }
+      }
+      if (bestAngle <= EDGE_ANGLE_SNAP && bestAngle > 0.01) {
+        cand = rotateSSStateAround(cand, pv.x, pv.y, bestDelta);
+      }
+      return cand;
+    }
+
+    // 3. 頂点→相手の辺（または相手の頂点→自分の辺）スナップ
+    let bestP2E = null;
+    let bestP2EDist = POINT_TO_EDGE_SNAP;
+    for (let mi = 0; mi < 3; mi++) {
+      for (const oe of oEdges) {
+        const cp = closestPointOnSegment(mVerts[mi].x, mVerts[mi].y, oe.a.x, oe.a.y, oe.b.x, oe.b.y);
+        if (cp.dist < bestP2EDist) {
+          bestP2EDist = cp.dist;
+          bestP2E = { dx: cp.x - mVerts[mi].x, dy: cp.y - mVerts[mi].y };
+        }
+      }
+    }
+    for (let oi = 0; oi < 3; oi++) {
+      for (const me of mEdges) {
+        const cp = closestPointOnSegment(oVerts[oi].x, oVerts[oi].y, me.a.x, me.a.y, me.b.x, me.b.y);
+        if (cp.dist < bestP2EDist) {
+          bestP2EDist = cp.dist;
+          bestP2E = { dx: oVerts[oi].x - cp.x, dy: oVerts[oi].y - cp.y };
+        }
+      }
+    }
+
+    if (bestP2E) {
+      return {
+        x: rawSt.x + bestP2E.dx,
+        y: rawSt.y + bestP2E.dy,
+        rot: rawSt.rot,
+        flip: rawSt.flip
+      };
+    }
+
+    return rawSt;
+  }
+
+  // 2枚の三角定規がくっついている頂点・辺を検出して視覚ハイライト用データを返す
+  function detectSSContacts() {
+    const vA = getSSVertices("A");
+    const vB = getSSVertices("B");
+    const eA = getSSEdgesFromVerts(vA);
+    const eB = getSSEdgesFromVerts(vB);
+
+    const vertices = [];
+    const edges = [];
+    const touches = [];
+
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        if (Math.hypot(vA[i].x - vB[j].x, vA[i].y - vB[j].y) <= 2.2) {
+          vertices.push({ x: (vA[i].x + vB[j].x) / 2, y: (vA[i].y + vB[j].y) / 2, iA: i, iB: j });
+        }
+      }
+    }
+
+    for (const ea of eA) {
+      for (const eb of eB) {
+        const dr = edgeParallelDeltaDeg(ea, eb);
+        if (Math.abs(dr) > 1.5) continue;
+        const odx = eb.b.x - eb.a.x;
+        const ody = eb.b.y - eb.a.y;
+        const oLen = Math.hypot(odx, ody);
+        if (oLen < 1e-6) continue;
+        const ux = odx / oLen;
+        const uy = ody / oLen;
+        const nx = -uy;
+        const ny = ux;
+        const perp1 = Math.abs((ea.a.x - eb.a.x) * nx + (ea.a.y - eb.a.y) * ny);
+        const perp2 = Math.abs((ea.b.x - eb.a.x) * nx + (ea.b.y - eb.a.y) * ny);
+        if (perp1 > 2.2 || perp2 > 2.2) continue;
+
+        const t1 = (ea.a.x - eb.a.x) * ux + (ea.a.y - eb.a.y) * uy;
+        const t2 = (ea.b.x - eb.a.x) * ux + (ea.b.y - eb.a.y) * uy;
+        const oStart = Math.max(0, Math.min(t1, t2));
+        const oEnd = Math.min(oLen, Math.max(t1, t2));
+        if (oEnd - oStart >= 8) {
+          edges.push({
+            x1: eb.a.x + oStart * ux,
+            y1: eb.a.y + oStart * uy,
+            x2: eb.a.x + oEnd * ux,
+            y2: eb.a.y + oEnd * uy
+          });
+        }
+      }
+    }
+
+    if (edges.length === 0 && vertices.length === 0) {
+      for (const p of vA) {
+        for (const eb of eB) {
+          const cp = closestPointOnSegment(p.x, p.y, eb.a.x, eb.a.y, eb.b.x, eb.b.y);
+          if (cp.dist <= 2.2 && cp.t > 0.02 && cp.t < 0.98) touches.push({ x: cp.x, y: cp.y });
+        }
+      }
+      for (const p of vB) {
+        for (const ea of eA) {
+          const cp = closestPointOnSegment(p.x, p.y, ea.a.x, ea.a.y, ea.b.x, ea.b.y);
+          if (cp.dist <= 2.2 && cp.t > 0.02 && cp.t < 0.98) touches.push({ x: cp.x, y: cp.y });
+        }
+      }
+    }
+
+    return { vertices, edges, touches };
+  }
+
+  function rotateSelectedSS(deltaDeg) {
+    const which = ssState.selected;
+    const other = which === "A" ? "B" : "A";
+    ssState.highlight = null;
+
+    // 頂点がくっついていれば、その頂点を軸に回転する
+    const contacts = detectSSContacts();
+    let pivotX = ssState[which].x;
+    let pivotY = ssState[which].y;
+    let attachedIdx = null;
+
+    if (ssState.snapEnabled && contacts.vertices.length > 0) {
+      const c = contacts.vertices[0];
+      pivotX = c.x;
+      pivotY = c.y;
+      attachedIdx = which === "A" ? c.iA : c.iB;
+    }
+
+    let nextSt = rotateSSStateAround(ssState[which], pivotX, pivotY, deltaDeg);
+
+    // 回転後、くっついている頂点の辺が相手の辺とほぼ平行になったらピタッと吸着
+    if (ssState.snapEnabled && attachedIdx !== null) {
+      const mVerts = computeSSVertices(which, nextSt);
+      const oVerts = getSSVertices(other);
+      const mEdges = getSSEdgesFromVerts(mVerts).filter(e => e.i === attachedIdx || e.j === attachedIdx);
+      const oEdges = getSSEdgesFromVerts(oVerts);
+      let bestAbs = 4.5;
+      let bestCorr = 0;
+      for (const me of mEdges) {
+        for (const oe of oEdges) {
+          const dr = edgeParallelDeltaDeg(me, oe);
+          if (Math.abs(dr) < bestAbs) {
+            bestAbs = Math.abs(dr);
+            bestCorr = dr;
+          }
+        }
+      }
+      if (bestAbs < 4.5 && bestAbs > 0.01) {
+        nextSt = rotateSSStateAround(nextSt, pivotX, pivotY, bestCorr);
+      }
+    }
+
+    ssState[which] = nextSt;
+    drawSetSquare();
   }
 
   function drawSetSquare() {
     svgSS.innerHTML = "";
 
-    // 方眼
+    // 方眼（ズームアウト・パン対応で広めに描画）
     const gridG = el("g", { opacity: "0.3" }, svgSS);
-    for (let x = 20; x <= 660; x += 30) {
-      el("line", { x1: x, y1: 10, x2: x, y2: 420, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    for (let x = -300; x <= 1020; x += 30) {
+      el("line", { x1: x, y1: -240, x2: x, y2: 740, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
     }
-    for (let y = 10; y <= 420; y += 30) {
-      el("line", { x1: 20, y1: y, x2: 660, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
+    for (let y = -240; y <= 740; y += 30) {
+      el("line", { x1: -300, y1: y, x2: 1020, y2: y, stroke: "#d8d4c8", "stroke-width": 1 }, gridG);
     }
 
     const order = ssState.selected === "A" ? ["B", "A"] : ["A", "B"];
@@ -1437,27 +2562,27 @@
 
       if (which === "A") {
         el("polygon", {
-          points: "0,0 150,0 0,-150",
-          fill, stroke, "stroke-width": isSel ? 3 : 2
+          points: `0,0 ${SS_A},0 0,${-SS_A}`,
+          fill, stroke, "stroke-width": isSel ? 3.4 : 2.2
         }, g);
         // 内側のくり抜き
         el("polygon", {
-          points: "24,-24 90,-24 24,-90",
-          fill: "#fcfcf9", stroke, "stroke-width": 1.2, opacity: "0.85"
+          points: "31,-31 117,-31 31,-117",
+          fill: "#fcfcf9", stroke, "stroke-width": 1.3, opacity: "0.85"
         }, g);
-        el("polyline", { points: "0,-16 16,-16 16,0", fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+        el("polyline", { points: "0,-20 20,-20 20,0", fill: "none", stroke: "#c23333", "stroke-width": 2 }, g);
 
         const labels = [
-          { x: 22, y: -6, t: "90°", c: "#c23333" },
-          { x: 112, y: -8, t: "45°", c: stroke },
-          { x: 16, y: -112, t: "45°", c: stroke }
+          { x: 29, y: -8, t: "90°", c: "#c23333" },
+          { x: 146, y: -10, t: "45°", c: stroke },
+          { x: 21, y: -146, t: "45°", c: stroke }
         ];
         labels.forEach(lb => {
           const tx = el("text", {
             x: lb.x, y: lb.y,
-            "font-family": "Century, serif", "font-size": 12.5, "font-weight": "bold",
+            "font-family": "Century, serif", "font-size": 16, "font-weight": "bold",
             fill: lb.c, "text-anchor": "middle",
-            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3.5,
+            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 4,
             transform: `scale(${st.flip}, 1)`
           }, g);
           if (st.flip === -1) tx.setAttribute("x", -lb.x);
@@ -1465,26 +2590,26 @@
         });
       } else {
         el("polygon", {
-          points: "0,0 208,0 0,-120",
-          fill, stroke, "stroke-width": isSel ? 3 : 2
+          points: `0,0 ${SS_BW},0 0,${-SS_BH}`,
+          fill, stroke, "stroke-width": isSel ? 3.4 : 2.2
         }, g);
         el("polygon", {
-          points: "24,-22 128,-22 24,-82",
-          fill: "#fcfcf9", stroke, "stroke-width": 1.2, opacity: "0.85"
+          points: "31,-29 166,-29 31,-107",
+          fill: "#fcfcf9", stroke, "stroke-width": 1.3, opacity: "0.85"
         }, g);
-        el("polyline", { points: "0,-16 16,-16 16,0", fill: "none", stroke: "#c23333", "stroke-width": 1.8 }, g);
+        el("polyline", { points: "0,-20 20,-20 20,0", fill: "none", stroke: "#c23333", "stroke-width": 2 }, g);
 
         const labels = [
-          { x: 22, y: -6, t: "90°", c: "#c23333" },
-          { x: 158, y: -8, t: "30°", c: "#b3510a" },
-          { x: 16, y: -90, t: "60°", c: "#b3510a" }
+          { x: 29, y: -8, t: "90°", c: "#c23333" },
+          { x: 205, y: -10, t: "30°", c: "#b3510a" },
+          { x: 21, y: -117, t: "60°", c: "#b3510a" }
         ];
         labels.forEach(lb => {
           const tx = el("text", {
             x: lb.x, y: lb.y,
-            "font-family": "Century, serif", "font-size": 12.5, "font-weight": "bold",
+            "font-family": "Century, serif", "font-size": 16, "font-weight": "bold",
             fill: lb.c, "text-anchor": "middle",
-            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3.5,
+            "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 4,
             transform: `scale(${st.flip}, 1)`
           }, g);
           if (st.flip === -1) tx.setAttribute("x", -lb.x);
@@ -1497,19 +2622,42 @@
     if (ssState.highlight) {
       const h = ssState.highlight;
       el("path", {
-        d: sectorPath(h.vx, h.vy, 44, h.startDeg, h.sweepDeg),
+        d: sectorPath(h.vx, h.vy, 56, h.startDeg, h.sweepDeg),
         fill: "rgba(194,51,51,0.22)"
       }, svgSS);
       el("path", {
-        d: arcPath(h.vx, h.vy, 44, h.startDeg, h.sweepDeg),
-        fill: "none", stroke: "#c23333", "stroke-width": 3
+        d: arcPath(h.vx, h.vy, 56, h.startDeg, h.sweepDeg),
+        fill: "none", stroke: "#c23333", "stroke-width": 3.4
       }, svgSS);
-      const lp = pt(h.vx, h.vy, 64, h.startDeg + h.sweepDeg / 2);
+      const lp = pt(h.vx, h.vy, 82, h.startDeg + h.sweepDeg / 2);
       el("text", {
-        x: lp.x, y: lp.y + 5,
-        "font-family": "Century, serif", "font-size": 19, "font-weight": "bold",
+        x: lp.x, y: lp.y + 6,
+        "font-family": "Century, serif", "font-size": 24, "font-weight": "bold",
         fill: "#c23333", "text-anchor": "middle"
       }, svgSS).textContent = h.sweepDeg + "°";
+    } else if (ssState.snapEnabled) {
+      // ピタッとくっついた辺・頂点の緑ハイライト
+      const contacts = detectSSContacts();
+      const snapG = el("g", { "pointer-events": "none" }, svgSS);
+      for (const edge of contacts.edges) {
+        el("line", {
+          x1: edge.x1.toFixed(2), y1: edge.y1.toFixed(2),
+          x2: edge.x2.toFixed(2), y2: edge.y2.toFixed(2),
+          stroke: "#1e7d4f", "stroke-width": 4.2, "stroke-linecap": "round", opacity: "0.9"
+        }, snapG);
+      }
+      for (const v of contacts.vertices) {
+        el("circle", {
+          cx: v.x.toFixed(2), cy: v.y.toFixed(2), r: 6.5,
+          fill: "#1e7d4f", stroke: "#ffffff", "stroke-width": 2.2
+        }, snapG);
+      }
+      for (const t of contacts.touches) {
+        el("circle", {
+          cx: t.x.toFixed(2), cy: t.y.toFixed(2), r: 5,
+          fill: "#1e7d4f", stroke: "#ffffff", "stroke-width": 1.8
+        }, snapG);
+      }
     }
 
     document.getElementById("ssSelectA").classList.toggle("active", ssState.selected === "A");
@@ -1518,6 +2666,7 @@
 
   let ssDragging = null;
   let ssOffset = { x: 0, y: 0 };
+  let ssDragStartRot = 0;
 
   svgSS.addEventListener("pointerdown", e => {
     const g = e.target.closest("[data-ss]");
@@ -1526,6 +2675,7 @@
     ssState.selected = which;
     ssState.highlight = null;
     ssDragging = which;
+    ssDragStartRot = ssState[which].rot;
     const p = clientToSvg(svgSS, e.clientX, e.clientY);
     ssOffset.x = p.x - ssState[which].x;
     ssOffset.y = p.y - ssState[which].y;
@@ -1536,114 +2686,90 @@
   svgSS.addEventListener("pointermove", e => {
     if (!ssDragging) return;
     const p = clientToSvg(svgSS, e.clientX, e.clientY);
-    ssState[ssDragging].x = Math.max(40, Math.min(640, p.x - ssOffset.x));
-    ssState[ssDragging].y = Math.max(40, Math.min(400, p.y - ssOffset.y));
+    const rawX = Math.max(-120, Math.min(840, p.x - ssOffset.x));
+    const rawY = Math.max(-80, Math.min(560, p.y - ssOffset.y));
+    const rawSt = {
+      x: rawX,
+      y: rawY,
+      rot: ssDragStartRot,
+      flip: ssState[ssDragging].flip
+    };
+    ssState[ssDragging] = snapSetSquareDrag(ssDragging, rawSt);
     drawSetSquare();
   });
   svgSS.addEventListener("pointerup", () => { ssDragging = null; });
   svgSS.addEventListener("pointercancel", () => { ssDragging = null; });
 
+  const zoomSS = attachSvgZoomPan(svgSS, {
+    baseW: 720,
+    baseH: 480,
+    canStartPan: () => !ssDragging
+  });
+
   document.getElementById("ssSelectA").addEventListener("click", () => { ssState.selected = "A"; drawSetSquare(); });
   document.getElementById("ssSelectB").addEventListener("click", () => { ssState.selected = "B"; drawSetSquare(); });
-  document.getElementById("ssRotM15").addEventListener("click", () => {
-    ssState[ssState.selected].rot -= 15; ssState.highlight = null; drawSetSquare();
-  });
-  document.getElementById("ssRotP15").addEventListener("click", () => {
-    ssState[ssState.selected].rot += 15; ssState.highlight = null; drawSetSquare();
-  });
-  document.getElementById("ssRotM5").addEventListener("click", () => {
-    ssState[ssState.selected].rot -= 5; ssState.highlight = null; drawSetSquare();
-  });
-  document.getElementById("ssRotP5").addEventListener("click", () => {
-    ssState[ssState.selected].rot += 5; ssState.highlight = null; drawSetSquare();
-  });
+  document.getElementById("ssRotM15").addEventListener("click", () => rotateSelectedSS(-15));
+  document.getElementById("ssRotP15").addEventListener("click", () => rotateSelectedSS(15));
+  document.getElementById("ssRotM5").addEventListener("click", () => rotateSelectedSS(-5));
+  document.getElementById("ssRotP5").addEventListener("click", () => rotateSelectedSS(5));
   document.getElementById("ssFlipBtn").addEventListener("click", () => {
     ssState[ssState.selected].flip *= -1; ssState.highlight = null; drawSetSquare();
   });
+  document.getElementById("ssSnapToggleBtn").addEventListener("click", function() {
+    ssState.snapEnabled = !ssState.snapEnabled;
+    this.textContent = ssState.snapEnabled ? "ピタッとくっつく：ON" : "ピタッとくっつく：OFF";
+    this.classList.toggle("active", ssState.snapEnabled);
+    drawSetSquare();
+  });
   document.getElementById("ssResetBtn").addEventListener("click", () => {
-    ssState.A = { x: 160, y: 310, rot: 0, flip: 1 };
-    ssState.B = { x: 370, y: 310, rot: 0, flip: 1 };
+    ssState.A = { x: 110, y: 365, rot: 0, flip: 1 };
+    ssState.B = { x: 360, y: 365, rot: 0, flip: 1 };
     ssState.highlight = null;
     document.getElementById("ssFormula").textContent = "";
     document.getElementById("ssNote").textContent = "";
+    zoomSS.reset();
     drawSetSquare();
   });
 
   // よく出る組み合わせの正確な配置計算
-  // 定規Aの45°角頂点の一つを原点にするなど、共通の頂点 (340, 290) に合わせる
+  // 共通の頂点 (360, 345) に合わせる
   document.querySelectorAll("#ssPresets button").forEach(btn => {
     btn.addEventListener("click", () => {
       const target = Number(btn.dataset.ss);
-      const vx = 340, vy = 290;
+      const vx = 360, vy = 345;
       if (target === 75) {
-        // 45° + 30°: 頂点(vx, vy)で左に青の45°、右にオレンジの30°をくっつける（上が75°になるように）
-        // Aの右頂点(150,0)を(vx,vy)へ、水平辺を上向きにする -> rot=135? 簡単な置き方：
-        // 下の辺を水平に並べて上の頂点ではなく、水平線上に2つの角を並べる:
-        // A: 左下向きに45°（flip=-1, rot=0 で直角が(vx+150, vy) -> x=vx+150, y=vy に置くと左頂点が(vx,vy)で右上へ45°）
-        // 実際は A を flip=-1, x=vx+150, y=vy, rot=0 だと (vx, vy) に 45° の角が来て、水平左向きでなく右から左へ来て、辺は (vx, vy)→(vx+150, vy) と (vx, vy)→(vx+150, vy-150) で左開きなら右上がり45°。
-        // 左右に開くのが分かりやすい！
-        // 右側（0°〜30°）に B の 30°角を置く: B を flip=-1, x=vx+208, y=vy, rot=0 => (vx,vy)に30°角が来て、辺は0°(右)と30°(右上)！
-        // 左側（30°〜75°）に A の 45°角をくっつける: A を x=vx - 150*cos(30°)... wait: Aの(0,0)->(150,0)を30°方向にするには rot=-30 でAを(vx,vy)に置くと90°角が(vx,vy)に来る。
-        // もっと簡単：Aの斜辺ではなく直交辺を使うならAの「(150,0)」が45°頂点。
-        // flip=-1, rot=-30 のとき、(150,0)の点は (-150*cos(-30), -150*sin(-30)) = (-130, +75) だけずれるので、直角頂点を (vx+130, vy-75) に置けば45°頂点が (vx, vy) にピッタリ一致し、水平辺が30°→210°方向、斜辺が75°方向になる！確認：
-        // B: flip=-1, x=vx+208, y=vy, rot=0 -> 30°頂点=(-208,0)相対 -> ワールド(vx,vy)。辺は 0°(右) と 30°(右上)。
-        // A: flip=-1, rot=-30 -> Aの直角から45°点(150,0)へのベクトルは flip=-1で(-150,0)。rot=-30°(CCW+30°)回転すると (-150*cos30, +150*sin30) = (-129.9, +75)。よって直角位置=(vx+129.9, vy-75)！このとき(vx,vy)から直角への向きは30°、斜辺は30°+45°=75°！完璧！
-        ssState.B = { x: vx + 208, y: vy, rot: 0, flip: -1 };
-        ssState.A = { x: vx + 150 * Math.cos(rad(30)), y: vy - 150 * Math.sin(rad(30)), rot: -30, flip: -1 };
+        ssState.B = { x: vx + SS_BW, y: vy, rot: 0, flip: -1 };
+        ssState.A = { x: vx + SS_A * Math.cos(rad(30)), y: vy - SS_A * Math.sin(rad(30)), rot: -30, flip: -1 };
         ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 75 };
         document.getElementById("ssFormula").textContent = "45° ＋ 30° ＝ 75°";
         document.getElementById("ssNote").innerHTML = "青の<span class='num'>45°</span>とオレンジの<span class='num'>30°</span>をぴったりくっつけました。";
       } else if (target === 105) {
-        // 45° + 60°: 右側に B の 60°角（0°〜60°）、左に A の 45°角（60°〜105°）
-        // Bの60°頂点は (0, -120)。rot=90（時計回り90°）で、辺(0,-120)->(0,0)が右向き(0°)になる！
-        // 確認：rot=90 で (0,-120) は (+120, 0) に移る。よって直角頂点を (vx-120, vy) に置くと、60°頂点が (vx, vy) に来て、
-        // Bの3頂点: (vx-120,vy), (vx-120, vy+208), (vx, vy)。辺は180°(左)と…あ、+208で下に行ってしまう！
-        // flip=-1, rot=-90 なら：(0,-120) -> (-120, 0)相対。直角を(vx+120, vy)に置けば、60°頂点が(vx,vy)、(208,0)はflip=-1で(-208,0)→rot=-90(CCW+90)で(0,+208)下。ダメ。
-        // 2つの辺が上(0°と60°)に来るように：Bは直角を右に、60°頂点を(vx,vy)にして、右へ水平(0°)に伸ばしたい。
-        // Bの60°角をはさむ2辺は、(0,-120)から(0,0)[長さ120] と (0,-120)から(208,0)[斜辺]。
-        // flip=1, rot=90(時計回り) のとき、ベクトル(0,120)は(-120,0)に、(208,120)は(-120,208)に行く…下向き。
-        // flip=-1, rot=90(時計回り): (0,120)は(-120,0)左へ。
-        // 60°頂点が(vx,vy)で、辺1が右(0°)、辺2が右上(60°)に行くには：
-        // Bの元図形で、60°頂点から直角方向が(0,+120)、斜辺方向が(+208,+120)。右回りに回すと…
-        // 原点(直角)を(vx+120, vy)に、flip=-1, rot=-90？ いや、CCW+90はSVGでは rot=-90。
-        // flip=1, rot=-90: (x,y)->(y,-x)。(0,-120)->(-120,0)。だから60°頂点から直角(0,0)へは(+120,0)[右]、斜辺(+208,0)へは(0,-208)[上]で90°角が上に来る…あ、違う(208,0)はrot=-90で(0,-208)だから (vx+120, vy-208) で斜辺は左上向き(60°)。それなら右向き(0°)と左上向き(60°)？ いや(0,0)->(208,0)が上向きだから、(vx,vy)から直角(vx+120,vy)が右0°、(vx,vy)から(vx+120,vy-208)がatan2(208,120)=60°！
-        // 確認: B={x: vx+120, y: vy, rot:-90, flip:1} の3頂点：
-        // (0,0) -> (vx+120, vy)
-        // (208,0) -> (vx+120, vy-208)
-        // (0,-120) -> (vx+120 + (-120), vy) = (vx, vy)!
-        // 完璧！！ (vx,vy)が60°頂点で、右0°と右上60°に辺がある！
-        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
-        // Aの45°角を60°〜105°にくっつける: A={x: vx+150*cos60, y: vy-150*sin60, rot:-60, flip:-1}
-        ssState.A = { x: vx + 150 * Math.cos(rad(60)), y: vy - 150 * Math.sin(rad(60)), rot: -60, flip: -1 };
+        ssState.B = { x: vx + SS_BH, y: vy, rot: -90, flip: 1 };
+        ssState.A = { x: vx + SS_A * Math.cos(rad(60)), y: vy - SS_A * Math.sin(rad(60)), rot: -60, flip: -1 };
         ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 105 };
         document.getElementById("ssFormula").textContent = "45° ＋ 60° ＝ 105°";
         document.getElementById("ssNote").innerHTML = "青の<span class='num'>45°</span>とオレンジの<span class='num'>60°</span>をぴったりくっつけました。";
       } else if (target === 120) {
-        // 90° + 30°: 左に青の90°(0°〜90°? いや右に30°, 左に90° -> 0°〜120°)
-        // Bの30°角を0°〜30°に置き、Aの直角(0,0)を(vx,vy)に置いてrot=-30, flip=1 (辺は30°と120°)
-        ssState.B = { x: vx + 208, y: vy, rot: 0, flip: -1 };
+        ssState.B = { x: vx + SS_BW, y: vy, rot: 0, flip: -1 };
         ssState.A = { x: vx, y: vy, rot: -30, flip: 1 };
         ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 120 };
         document.getElementById("ssFormula").textContent = "90° ＋ 30° ＝ 120°";
         document.getElementById("ssNote").innerHTML = "青の<span class='num'>90°</span>とオレンジの<span class='num'>30°</span>を合わせました。";
       } else if (target === 135) {
-        // 90° + 45°: 右に青の45°(0°〜45°)、左にオレンジの90°(45°〜135°)
-        ssState.A = { x: vx + 150, y: vy, rot: 0, flip: -1 };
+        ssState.A = { x: vx + SS_A, y: vy, rot: 0, flip: -1 };
         ssState.B = { x: vx, y: vy, rot: -45, flip: 1 };
         ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 135 };
         document.getElementById("ssFormula").textContent = "90° ＋ 45° ＝ 135°";
         document.getElementById("ssNote").innerHTML = "オレンジの<span class='num'>90°</span>と青の<span class='num'>45°</span>を合わせました（<span class='math'>180° − 45°</span>とも考えられます）。";
       } else if (target === 150) {
-        // 90° + 60°: 右にオレンジの60°(0°〜60°)、左に青の90°(60°〜150°)
-        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
+        ssState.B = { x: vx + SS_BH, y: vy, rot: -90, flip: 1 };
         ssState.A = { x: vx, y: vy, rot: -60, flip: 1 };
         ssState.highlight = { vx, vy, startDeg: 0, sweepDeg: 150 };
         document.getElementById("ssFormula").textContent = "90° ＋ 60° ＝ 150°";
         document.getElementById("ssNote").innerHTML = "青の<span class='num'>90°</span>とオレンジの<span class='num'>60°</span>を合わせました（<span class='math'>180° − 30°</span>とも考えられます）。";
       } else if (target === 15) {
-        // 60° - 45° = 15°: Bの60°(0°〜60°)の上にAの45°(0°〜45°)を重ねると、上のすき間が 45°〜60° の 15°！
-        ssState.B = { x: vx + 120, y: vy, rot: -90, flip: 1 };
-        ssState.A = { x: vx + 150, y: vy, rot: 0, flip: -1 };
+        ssState.B = { x: vx + SS_BH, y: vy, rot: -90, flip: 1 };
+        ssState.A = { x: vx + SS_A, y: vy, rot: 0, flip: -1 };
         ssState.highlight = { vx, vy, startDeg: 45, sweepDeg: 15 };
         document.getElementById("ssFormula").textContent = "60° − 45° ＝ 15°";
         document.getElementById("ssNote").innerHTML = "オレンジの<span class='num'>60°</span>に青の<span class='num'>45°</span>を重ねると、のこりのすき間が<span class='num'>15°</span>になります！";
@@ -1656,13 +2782,26 @@
 
   // ==================== TAB 4: クイズ ====================
   const svgQuiz = document.getElementById("svgQuiz");
+  const zoomQuiz = attachSvgZoomPan(svgQuiz, {
+    baseW: 700,
+    baseH: 460,
+    canStartPan: () => true
+  });
   const quizState = {
     mode: "all",
     correct: 0,
     total: 0,
     current: null,
-    answered: false
+    answered: false,
+    autoNextTimer: null
   };
+
+  function clearQuizAutoNext() {
+    if (quizState.autoNextTimer !== null) {
+      clearTimeout(quizState.autoNextTimer);
+      quizState.autoNextTimer = null;
+    }
+  }
 
   function shuffle(arr) {
     const a = arr.slice();
@@ -1702,17 +2841,25 @@
         ? `左側の「0°」（外側の黒い目盛り）から数えると、<strong>${ans}°</strong> です。（${wrong}°は反対側の目盛りなので注意！）`
         : `右側の「0°」（内側の青い目盛り）から数えると、<strong>${ans}°</strong> です。（${wrong}°は反対側の目盛りなので注意！）`,
       draw(svg) {
-        const cx = 320, cy = 285;
+        const cx = 350, cy = 345;
         const startDeg = isLeftOpen ? 180 - ans : 0;
-        el("path", { d: sectorPath(cx, cy, 175, startDeg, ans), fill: "rgba(29,95,167,0.18)" }, svg);
+        el("path", { d: sectorPath(cx, cy, 215, startDeg, ans), fill: "rgba(29, 95, 167, 0.24)" }, svg);
         const g = el("g", { transform: `translate(${cx}, ${cy})` }, svg);
-        renderProtractorBody(g, 165, { noHandles: true });
-        // 辺を分度器の上にくっきり描く
-        const p1 = pt(cx, cy, 200, isLeftOpen ? 180 : 0);
-        const p2 = pt(cx, cy, 200, isLeftOpen ? 180 - ans : ans);
-        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#c23333", "stroke-width": 3 }, svg);
-        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1d5fa7", "stroke-width": 3.5 }, svg);
-        el("circle", { cx, cy, r: 5, fill: "#1f242d" }, svg);
+        renderProtractorBody(g, 215, { noHandles: true });
+        // 辺と測る角の弧を分度器の上にくっきり描く
+        const p1 = pt(cx, cy, 255, isLeftOpen ? 180 : 0);
+        const p2 = pt(cx, cy, 255, isLeftOpen ? 180 - ans : ans);
+        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#c23333", "stroke-width": 3.5 }, svg);
+        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1d5fa7", "stroke-width": 4 }, svg);
+        el("circle", { cx, cy, r: 6, fill: "#1f242d" }, svg);
+        drawTargetArcBadge(svg, cx, cy, 64, startDeg, ans, {
+          color: "#1d5fa7",
+          strokeWidth: 3.6,
+          haloWidth: 7,
+          labelText: "？",
+          labelR: 40,
+          labelDeg: startDeg + ans / 2
+        });
       }
     };
   }
@@ -1731,20 +2878,20 @@
         choices,
         explain: `まっすぐな直線は <span class="math">180°</span> なので、<span class="math">180° − ${a}° ＝ <strong>${ans}°</strong></span> です。`,
         draw(svg) {
-          const cx = 320, cy = 260;
-          el("line", { x1: 110, y1: cy, x2: 530, y2: cy, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
-          const p = pt(cx, cy, 175, a);
-          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
-          el("path", { d: sectorPath(cx, cy, 52, 0, a), fill: "rgba(217,107,27,0.22)" }, svg);
-          el("path", { d: arcPath(cx, cy, 52, 0, a), fill: "none", stroke: "#d96b1b", "stroke-width": 2.4 }, svg);
-          el("path", { d: sectorPath(cx, cy, 52, a, ans), fill: "rgba(29,95,167,0.22)" }, svg);
-          el("path", { d: arcPath(cx, cy, 52, a, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.4 }, svg);
+          const cx = 350, cy = 315;
+          el("line", { x1: 50, y1: cy, x2: 650, y2: cy, stroke: "#1f242d", "stroke-width": 4 }, svg);
+          const p = pt(cx, cy, 235, a);
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 4 }, svg);
+          el("path", { d: sectorPath(cx, cy, 72, 0, a), fill: "rgba(217,107,27,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 72, 0, a), fill: "none", stroke: "#d96b1b", "stroke-width": 2.8 }, svg);
+          el("path", { d: sectorPath(cx, cy, 72, a, ans), fill: "rgba(29,95,167,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 72, a, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.8 }, svg);
 
-          const lp1 = pt(cx, cy, 80, a / 2);
-          el("text", { x: lp1.x, y: lp1.y + 5, "font-family": "Century, serif", "font-size": 20, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = a + "°";
+          const lp1 = pt(cx, cy, 108, a / 2);
+          el("text", { x: lp1.x, y: lp1.y + 7, "font-family": "Century, serif", "font-size": 26, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = a + "°";
 
-          const lp2 = pt(cx, cy, 80, a + ans / 2);
-          el("text", { x: lp2.x, y: lp2.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
+          const lp2 = pt(cx, cy, 108, a + ans / 2);
+          el("text", { x: lp2.x, y: lp2.y + 7, "font-family": '"BIZ UDPMincho", serif', "font-size": 28, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
         }
       };
     } else if (subType === 1) {
@@ -1759,21 +2906,21 @@
         choices,
         explain: `まっすぐな線（<span class="math">180°</span>）に <span class="math">${b}°</span> をたして、<span class="math">180° ＋ ${b}° ＝ <strong>${ans}°</strong></span> です。`,
         draw(svg) {
-          const cx = 320, cy = 205;
-          el("line", { x1: 120, y1: cy, x2: 520, y2: cy, stroke: "#888", "stroke-width": 2, "stroke-dasharray": "6,4" }, svg);
-          el("line", { x1: cx, y1: cy, x2: 510, y2: cy, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
-          const p = pt(cx, cy, 170, 180 + b);
-          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 3.5 }, svg);
+          const cx = 350, cy = 230;
+          el("line", { x1: 60, y1: cy, x2: 640, y2: cy, stroke: "#888", "stroke-width": 2.4, "stroke-dasharray": "6,4" }, svg);
+          el("line", { x1: cx, y1: cy, x2: 625, y2: cy, stroke: "#1f242d", "stroke-width": 4 }, svg);
+          const p = pt(cx, cy, 220, 180 + b);
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#1f242d", "stroke-width": 4 }, svg);
 
-          el("path", { d: sectorPath(cx, cy, 55, 0, 180 + b), fill: "rgba(29,95,167,0.22)" }, svg);
-          el("path", { d: arcPath(cx, cy, 55, 0, 180 + b), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.5 }, svg);
+          el("path", { d: sectorPath(cx, cy, 72, 0, 180 + b), fill: "rgba(29,95,167,0.22)" }, svg);
+          el("path", { d: arcPath(cx, cy, 72, 0, 180 + b), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.8 }, svg);
 
-          el("path", { d: sectorPath(cx, cy, 40, 180, b), fill: "rgba(217,107,27,0.25)" }, svg);
-          const lb = pt(cx, cy, 76, 180 + b / 2);
-          el("text", { x: lb.x, y: lb.y + 6, "font-family": "Century, serif", "font-size": 19, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = b + "°";
+          el("path", { d: sectorPath(cx, cy, 54, 180, b), fill: "rgba(217,107,27,0.25)" }, svg);
+          const lb = pt(cx, cy, 102, 180 + b / 2);
+          el("text", { x: lb.x, y: lb.y + 7, "font-family": "Century, serif", "font-size": 25, "font-weight": "bold", fill: "#d96b1b", "text-anchor": "middle" }, svg).textContent = b + "°";
 
-          const la = pt(cx, cy, 78, 70);
-          el("text", { x: la.x, y: la.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
+          const la = pt(cx, cy, 104, 70);
+          el("text", { x: la.x, y: la.y + 7, "font-family": '"BIZ UDPMincho", serif', "font-size": 28, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = "あ";
         }
       };
     } else {
@@ -1794,27 +2941,27 @@
         choices,
         explain: `${c.text} を合わせているので、<span class="math">${c.a}° ＋ ${c.b}° ＝ <strong>${c.ans}°</strong></span> です。`,
         draw(svg) {
-          const cx = 320, cy = 285;
+          const cx = 350, cy = 345;
           // 左に角度a、右に角度bを並べた図（簡略化した正確な2つの三角形）
-          const pRight = pt(cx, cy, 180, 0);
-          const pMid = pt(cx, cy, 175, c.b);
-          const pLeft = pt(cx, cy, 175, c.b + c.a);
+          const pRight = pt(cx, cy, 245, 0);
+          const pMid = pt(cx, cy, 235, c.b);
+          const pLeft = pt(cx, cy, 235, c.b + c.a);
           el("polygon", {
             points: `${cx},${cy} ${pRight.x.toFixed(1)},${pRight.y.toFixed(1)} ${pMid.x.toFixed(1)},${pMid.y.toFixed(1)}`,
-            fill: "rgba(217,107,27,0.22)", stroke: "#d96b1b", "stroke-width": 2.4
+            fill: "rgba(217,107,27,0.22)", stroke: "#d96b1b", "stroke-width": 2.8
           }, svg);
           el("polygon", {
             points: `${cx},${cy} ${pMid.x.toFixed(1)},${pMid.y.toFixed(1)} ${pLeft.x.toFixed(1)},${pLeft.y.toFixed(1)}`,
-            fill: "rgba(29,95,167,0.22)", stroke: "#1d5fa7", "stroke-width": 2.4
+            fill: "rgba(29,95,167,0.22)", stroke: "#1d5fa7", "stroke-width": 2.8
           }, svg);
-          el("path", { d: arcPath(cx, cy, 52, 0, c.ans), fill: "none", stroke: "#c23333", "stroke-width": 3 }, svg);
-          const lp = pt(cx, cy, 74, c.ans / 2);
-          el("text", { x: lp.x, y: lp.y + 5, "font-family": '"BIZ UDPMincho", serif', "font-size": 22, "font-weight": "bold", fill: "#c23333", "text-anchor": "middle" }, svg).textContent = "あ";
+          el("path", { d: arcPath(cx, cy, 68, 0, c.ans), fill: "none", stroke: "#c23333", "stroke-width": 3.4 }, svg);
+          const lp = pt(cx, cy, 98, c.ans / 2);
+          el("text", { x: lp.x, y: lp.y + 7, "font-family": '"BIZ UDPMincho", serif', "font-size": 28, "font-weight": "bold", fill: "#c23333", "text-anchor": "middle" }, svg).textContent = "あ";
           // それぞれが何の定規かヒントラベル
-          const l1 = pt(cx, cy, 125, c.b / 2);
-          el("text", { x: l1.x, y: l1.y + 4, "font-family": "Century, serif", "font-size": 14, fill: "#b3510a", "text-anchor": "middle" }, svg).textContent = c.b + "°";
-          const l2 = pt(cx, cy, 125, c.b + c.a / 2);
-          el("text", { x: l2.x, y: l2.y + 4, "font-family": "Century, serif", "font-size": 14, fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = c.a + "°";
+          const l1 = pt(cx, cy, 168, c.b / 2);
+          el("text", { x: l1.x, y: l1.y + 5, "font-family": "Century, serif", "font-size": 18, "font-weight": "bold", fill: "#b3510a", "text-anchor": "middle" }, svg).textContent = c.b + "°";
+          const l2 = pt(cx, cy, 168, c.b + c.a / 2);
+          el("text", { x: l2.x, y: l2.y + 5, "font-family": "Century, serif", "font-size": 18, "font-weight": "bold", fill: "#1d5fa7", "text-anchor": "middle" }, svg).textContent = c.a + "°";
         }
       };
     }
@@ -1832,22 +2979,24 @@
       choices,
       explain: `直角（<span class="math">90°</span>）やその半分の <span class="math">45°</span> とくらべると、この角は <strong>${ans}°</strong> にいちばん近いです。`,
       draw(svg) {
-        const cx = 310, cy = 265;
+        const cx = 350, cy = 320;
         // 基準となる90°のうすい補助線を参考に描かない（純粋に見た目当て、ただし正解後用ではなく素直な角）
-        el("path", { d: sectorPath(cx, cy, 52, rot, ans), fill: "rgba(29,95,167,0.22)" }, svg);
-        el("path", { d: arcPath(cx, cy, 52, rot, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.5 }, svg);
-        const p1 = pt(cx, cy, 185, rot);
-        const p2 = pt(cx, cy, 185, rot + ans);
-        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svg);
-        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1f242d", "stroke-width": 3.5, "stroke-linecap": "round" }, svg);
-        el("circle", { cx, cy, r: 5, fill: "#1f242d" }, svg);
+        el("path", { d: sectorPath(cx, cy, 70, rot, ans), fill: "rgba(29,95,167,0.22)" }, svg);
+        el("path", { d: arcPath(cx, cy, 70, rot, ans), fill: "none", stroke: "#1d5fa7", "stroke-width": 2.8 }, svg);
+        const p1 = pt(cx, cy, 245, rot);
+        const p2 = pt(cx, cy, 245, rot + ans);
+        el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#1f242d", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+        el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#1f242d", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+        el("circle", { cx, cy, r: 6, fill: "#1f242d" }, svg);
       }
     };
   }
 
   function loadNextQuestion() {
+    clearQuizAutoNext();
     quizState.answered = false;
     document.getElementById("quizFeedbackArea").style.display = "none";
+    zoomQuiz.reset();
 
     let q;
     const m = quizState.mode;
@@ -1902,12 +3051,20 @@
     fb.style.display = "block";
     const lbl = document.getElementById("quizResultLabel");
     lbl.innerHTML = ok
-      ? '<span class="ok-text">せいかい！ よくできました！</span>'
+      ? '<span class="ok-text">せいかい！ つぎの問題へすすみます…</span>'
       : '<span class="ng-text">おしい！ もういちど確認しよう。</span>';
 
     // 答えは枠線で囲わずにスッキリ表示
     document.getElementById("quizAnswerText").textContent = "こたえ： " + q.ans + "°";
     document.getElementById("quizExplainText").innerHTML = q.explain;
+
+    clearQuizAutoNext();
+    if (ok) {
+      quizState.autoNextTimer = setTimeout(() => {
+        quizState.autoNextTimer = null;
+        loadNextQuestion();
+      }, 1000);
+    }
   }
 
   document.querySelectorAll("#quizModeBtns button").forEach(btn => {
