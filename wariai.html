@@ -3058,6 +3058,15 @@
                 pdfState.formats.size > 0;
         }
 
+        function buildBalancedSequence(items, count) {
+            if (!items || items.length === 0 || count <= 0) return [];
+            const res = [];
+            while (res.length < count) {
+                res.push(...shuffle(items));
+            }
+            return res.slice(0, count);
+        }
+
         function regeneratePdfProblems(preserveExisting = false) {
             if (!hasValidPdfOptionSelection()) {
                 pdfState.problems = [];
@@ -3069,12 +3078,6 @@
             const patterns = Array.from(pdfState.patterns);
             const targets = Array.from(pdfState.targets);
             const formats = Array.from(pdfState.formats).map(Number);
-
-            const pickRandomCombo = () => ({
-                pat: patterns[Math.floor(Math.random() * patterns.length)],
-                tgt: targets[Math.floor(Math.random() * targets.length)],
-                fmt: formats[Math.floor(Math.random() * formats.length)]
-            });
 
             if (pdfState.selectionMode === 'manual') {
                 const orderedKeys = [];
@@ -3096,10 +3099,23 @@
                     });
                 }
 
+                const needCount = orderedKeys.filter(item => !existingByKey.has(item.key)).length;
+                const patSeq = buildBalancedSequence(patterns, needCount);
+                const tgtSeq = buildBalancedSequence(targets, needCount);
+                const fmtSeq = buildBalancedSequence(formats, needCount);
+                let seqIdx = 0;
+
                 const list = orderedKeys.map(item => {
                     if (existingByKey.has(item.key)) return existingByKey.get(item.key);
-                    const c = pickRandomCombo();
-                    return makeWariaiPdfProblem(item.diff, item.idx, c.pat, c.tgt, c.fmt);
+                    const q = makeWariaiPdfProblem(
+                        item.diff,
+                        item.idx,
+                        patSeq[seqIdx],
+                        tgtSeq[seqIdx],
+                        fmtSeq[seqIdx]
+                    );
+                    seqIdx++;
+                    return q;
                 });
 
                 pdfState.problems = preserveExisting ? list : shuffle(list);
@@ -3123,57 +3139,101 @@
                     }
                 }
 
-                const basePairs = [];
-                PDF_DIFF_ORDER.forEach(diff => {
-                    if (!pdfState.difficulties.has(diff)) return;
-                    DATASETS[diff].forEach((_, idx) => {
-                        basePairs.push({ diff, idx, key: `${diff}:${idx}` });
+                const selectedDiffs = PDF_DIFF_ORDER.filter(d => pdfState.difficulties.has(d));
+                const remaining = targetCount - picked.length;
+
+                if (remaining > 0 && selectedDiffs.length > 0) {
+                    const diffSeq = buildBalancedSequence(selectedDiffs, remaining);
+                    const patSeq = buildBalancedSequence(patterns, remaining);
+                    const tgtSeq = buildBalancedSequence(targets, remaining);
+                    const fmtSeq = buildBalancedSequence(formats, remaining);
+
+                    const diffPools = {};
+                    selectedDiffs.forEach(diff => {
+                        diffPools[diff] = shuffle(DATASETS[diff].map((_, idx) => idx));
                     });
-                });
 
-                // 1st pass: prefer distinct [A, ratePct] problem sets
-                for (const pair of shuffle(basePairs)) {
-                    if (picked.length >= targetCount) break;
-                    if (usedSetKeys.has(pair.key)) continue;
-                    const c = pickRandomCombo();
-                    const q = makeWariaiPdfProblem(pair.diff, pair.idx, c.pat, c.tgt, c.fmt);
-                    picked.push(q);
-                    usedUids.add(q.uid);
-                    usedSetKeys.add(pair.key);
-                }
+                    const popUnusedFromDiff = (diff) => {
+                        const pool = diffPools[diff];
+                        while (pool && pool.length > 0) {
+                            const idx = pool.pop();
+                            const key = `${diff}:${idx}`;
+                            if (!usedSetKeys.has(key)) return { diff, idx, key };
+                        }
+                        return null;
+                    };
 
-                // 2nd pass: if targetCount > distinct sets, pick unique (set, pat, tgt, fmt) combos
-                if (picked.length < targetCount) {
-                    const allCombos = [];
-                    basePairs.forEach(pair => {
-                        patterns.forEach(pat => {
-                            targets.forEach(tgt => {
-                                formats.forEach(fmt => {
-                                    allCombos.push({ ...pair, pat, tgt, fmt });
+                    // 1st pass: pick distinct [A, ratePct] sets balanced across selected difficulties & combos
+                    for (let i = 0; i < remaining; i++) {
+                        if (picked.length >= targetCount) break;
+                        let pair = popUnusedFromDiff(diffSeq[i]);
+                        if (!pair) {
+                            for (const altDiff of shuffle(selectedDiffs)) {
+                                pair = popUnusedFromDiff(altDiff);
+                                if (pair) break;
+                            }
+                        }
+                        if (!pair) break;
+
+                        const q = makeWariaiPdfProblem(
+                            pair.diff,
+                            pair.idx,
+                            patSeq[i],
+                            tgtSeq[i],
+                            fmtSeq[i]
+                        );
+                        picked.push(q);
+                        usedUids.add(q.uid);
+                        usedSetKeys.add(pair.key);
+                    }
+
+                    // 2nd pass: if targetCount > distinct sets, pick unique (set, pat, tgt, fmt) combos
+                    if (picked.length < targetCount) {
+                        const basePairs = [];
+                        selectedDiffs.forEach(diff => {
+                            DATASETS[diff].forEach((_, idx) => {
+                                basePairs.push({ diff, idx, key: `${diff}:${idx}` });
+                            });
+                        });
+                        const allCombos = [];
+                        basePairs.forEach(pair => {
+                            patterns.forEach(pat => {
+                                targets.forEach(tgt => {
+                                    formats.forEach(fmt => {
+                                        allCombos.push({ ...pair, pat, tgt, fmt });
+                                    });
                                 });
                             });
                         });
+                        for (const item of shuffle(allCombos)) {
+                            if (picked.length >= targetCount) break;
+                            const q = makeWariaiPdfProblem(item.diff, item.idx, item.pat, item.tgt, item.fmt);
+                            if (!usedUids.has(q.uid)) {
+                                picked.push(q);
+                                usedUids.add(q.uid);
+                            }
+                        }
+                    }
+
+                    // 3rd pass: pad if even full combo space is smaller than targetCount
+                    const fallbackPairs = [];
+                    selectedDiffs.forEach(diff => {
+                        DATASETS[diff].forEach((_, idx) => {
+                            fallbackPairs.push({ diff, idx });
+                        });
                     });
-                    for (const item of shuffle(allCombos)) {
-                        if (picked.length >= targetCount) break;
-                        const q = makeWariaiPdfProblem(item.diff, item.idx, item.pat, item.tgt, item.fmt);
-                        if (!usedUids.has(q.uid)) {
-                            picked.push(q);
-                            usedUids.add(q.uid);
+                    while (picked.length < targetCount && fallbackPairs.length > 0) {
+                        for (const pair of shuffle(fallbackPairs)) {
+                            if (picked.length >= targetCount) break;
+                            const pat = patterns[Math.floor(Math.random() * patterns.length)];
+                            const tgt = targets[Math.floor(Math.random() * targets.length)];
+                            const fmt = formats[Math.floor(Math.random() * formats.length)];
+                            picked.push(makeWariaiPdfProblem(pair.diff, pair.idx, pat, tgt, fmt));
                         }
                     }
                 }
 
-                // 3rd pass: pad if even full combo space is smaller than targetCount
-                while (picked.length < targetCount && basePairs.length > 0) {
-                    for (const pair of shuffle(basePairs)) {
-                        if (picked.length >= targetCount) break;
-                        const c = pickRandomCombo();
-                        picked.push(makeWariaiPdfProblem(pair.diff, pair.idx, c.pat, c.tgt, c.fmt));
-                    }
-                }
-
-                pdfState.problems = picked;
+                pdfState.problems = preserveExisting ? picked : shuffle(picked);
             }
 
             computePdfPagesMeta();
@@ -3974,19 +4034,22 @@
                 regeneratePdfProblems(false);
             });
 
-            const bindSetCheckboxes = (selector, targetSet) => {
+            const bindSetCheckboxes = (selector, stateKey) => {
                 document.querySelectorAll(selector).forEach(cb => {
                     cb.addEventListener('change', () => {
-                        if (cb.checked) targetSet.add(cb.value);
-                        else targetSet.delete(cb.value);
-                        regeneratePdfProblems(true);
+                        const nextSet = new Set();
+                        document.querySelectorAll(selector).forEach(input => {
+                            if (input.checked) nextSet.add(input.value);
+                        });
+                        pdfState[stateKey] = nextSet;
+                        regeneratePdfProblems(false);
                     });
                 });
             };
-            bindSetCheckboxes('.pdf-diff-cb', pdfState.difficulties);
-            bindSetCheckboxes('.pdf-pat-cb', pdfState.patterns);
-            bindSetCheckboxes('.pdf-target-cb', pdfState.targets);
-            bindSetCheckboxes('.pdf-fmt-cb', pdfState.formats);
+            bindSetCheckboxes('.pdf-diff-cb', 'difficulties');
+            bindSetCheckboxes('.pdf-pat-cb', 'patterns');
+            bindSetCheckboxes('.pdf-target-cb', 'targets');
+            bindSetCheckboxes('.pdf-fmt-cb', 'formats');
 
             document.querySelectorAll('.pdf-manual-filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
