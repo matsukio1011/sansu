@@ -44,19 +44,13 @@
   </script>
 
   <style>
-    /* PC No-Scroll Guarantee */
+    /* Scrollable layout on all screen sizes */
     html, body {
-      height: 100vh;
-      max-height: 100vh;
+      min-height: 100vh;
       overflow-y: auto;
+      overflow-x: hidden;
       margin: 0;
       padding: 0;
-    }
-
-    @media (min-width: 1024px) {
-      html, body {
-        overflow: hidden;
-      }
     }
 
     /* Subtle background grid */
@@ -84,10 +78,10 @@
     }
   </style>
 </head>
-<body class="bg-amber-50/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 math-grid-bg flex flex-col min-h-screen lg:h-screen lg:max-h-screen">
+<body class="bg-amber-50/40 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-200 math-grid-bg flex flex-col min-h-screen">
 
   <!-- ==================== HEADER ==================== -->
-  <header class="w-full border-b border-orange-200/80 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur px-6 py-3 shrink-0 z-30 shadow-xs">
+  <header class="sticky top-0 w-full border-b border-orange-200/80 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur px-6 py-3 shrink-0 z-30 shadow-xs">
     <div class="max-w-6xl mx-auto flex items-center justify-between">
       
       <div class="flex items-center space-x-3">
@@ -116,19 +110,19 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col justify-center items-center min-h-0">
+  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col items-center">
 
     <!-- Title & Instruction -->
-    <div class="text-center mb-4 shrink-0">
+    <div class="text-center mb-5 shrink-0">
       <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-1 flex items-center justify-center gap-2">
         <span>どの算数トレーニングを始めますか？</span>
       </h2>
       <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">9</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">0</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
+        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">9</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">0</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Q</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
       </p>
     </div>
 
-    <!-- App Cards Grid (10 Cards) -->
+    <!-- App Cards Grid (11 Cards) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-3 w-full shrink-0 animate-pop">
 
       <!-- APP 1: 分数・整数マスター -->
@@ -501,6 +495,43 @@
         </div>
       </a>
 
+      <!-- APP 11: 小5 図形の面積マスター -->
+      <a href="menseki.html" id="cardMenseki" class="app-card group glass-card rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-rose-500 dark:hover:border-rose-500 shadow-md hover:shadow-xl hover:shadow-rose-500/10 p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden cursor-pointer">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base sm:text-lg shadow-inner group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-draw-polygon"></i>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/80 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+              小5 算数・全412問
+            </span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-rose-600 group-hover:text-white text-slate-500 dark:text-slate-300 font-mono font-black text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors shadow-xs">
+              Q
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-1 mb-2.5">
+          <h3 class="text-sm sm:text-base font-black tracking-tight group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors flex items-center gap-1.5">
+            <span>小5 図形の面積マスター</span>
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+            4択クイズ＆プリント作成！三角形・平行四辺形・台形・ひし形・道のある図形・逆算まで完全対応。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1 mb-3">
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">4択クイズ</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">底辺・高さ逆算</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">プリント印刷</span>
+        </div>
+
+        <div class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 group-hover:from-rose-700 group-hover:to-orange-600 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition-all">
+          <span>面積マスターへ</span>
+          <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+
     </div>
 
   </main>
@@ -511,10 +542,10 @@
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-700 dark:text-slate-300">算数トレーニング道場</span>
         <span>•</span>
-        <span>全10アプリ収録</span>
+        <span>全11アプリ収録</span>
       </div>
       <div class="text-[11px] text-slate-400">
-        キーボードショートカット対応 (1〜9, 0 / 矢印 / Enter / F)
+        キーボードショートカット対応 (1〜9, 0, Q / 矢印 / Enter / F)
       </div>
     </div>
   </footer>
@@ -531,6 +562,7 @@
       cardTani: document.getElementById('cardTani'),
       cardFlashcard: document.getElementById('cardFlashcard'),
       cardKakudo: document.getElementById('cardKakudo'),
+      cardMenseki: document.getElementById('cardMenseki'),
       themeToggleBtn: document.getElementById('themeToggleBtn'),
       themeIcon: document.getElementById('themeIcon'),
       fullscreenToggleBtn: document.getElementById('fullscreenToggleBtn'),
@@ -548,13 +580,17 @@
       el.cardWariai,
       el.cardTani,
       el.cardFlashcard,
-      el.cardKakudo
+      el.cardKakudo,
+      el.cardMenseki
     ];
 
     function updateCardFocus() {
       cards.forEach((c, idx) => {
         if (idx === selectedIndex) {
           c.classList.add('focused');
+          if (typeof c.scrollIntoView === 'function') {
+            c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
         } else {
           c.classList.remove('focused');
         }
@@ -644,6 +680,9 @@
       } else if (e.key === '0') {
         e.preventDefault();
         window.location.href = 'kakudo.html';
+      } else if (e.key === 'q' || e.key === 'Q') {
+        e.preventDefault();
+        window.location.href = 'menseki.html';
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         selectedIndex = (selectedIndex - 1 + cards.length) % cards.length;
