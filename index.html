@@ -118,11 +118,11 @@
         <span>どの算数トレーニングを始めますか？</span>
       </h2>
       <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
-        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">9</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">0</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Q</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
+        カードをクリックするか、キーボードの <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">1</kbd> 〜 <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">9</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">0</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Q</kbd>・<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">W</kbd> または矢印キーで選んで <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono font-bold text-slate-700 dark:text-slate-300">Enter</kbd> でスタートできます
       </p>
     </div>
 
-    <!-- App Cards Grid (11 Cards) -->
+    <!-- App Cards Grid (12 Cards) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-3 w-full shrink-0 animate-pop">
 
       <!-- APP 1: 分数・整数マスター -->
@@ -532,6 +532,43 @@
         </div>
       </a>
 
+      <!-- APP 12: 小学生チェックテスト マスター -->
+      <a href="checktest.html" id="cardChecktest" class="app-card group glass-card rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 shadow-md hover:shadow-xl hover:shadow-emerald-500/10 p-3 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden cursor-pointer">
+        <div class="flex items-center justify-between mb-2">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base sm:text-lg shadow-inner group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              全3,390問
+            </span>
+            <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 group-hover:bg-emerald-600 group-hover:text-white text-slate-500 dark:text-slate-300 font-mono font-black text-xs flex items-center justify-center border border-slate-200 dark:border-slate-700 transition-colors shadow-xs">
+              W
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-1 mb-2.5">
+          <h3 class="text-sm sm:text-base font-black tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+            <span>小学生チェックテスト マスター</span>
+          </h3>
+          <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
+            全単元・類題つきの4択特訓！練習・テストモード、履歴保存、A4プリント＆PDF作成まで対応。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-1 mb-3">
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">本題・類題</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">練習・テスト</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">PDF作成</span>
+        </div>
+
+        <div class="w-full py-1.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 group-hover:from-emerald-700 group-hover:to-teal-600 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition-all">
+          <span>チェックテストへ</span>
+          <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+        </div>
+      </a>
+
     </div>
 
   </main>
@@ -542,10 +579,10 @@
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-700 dark:text-slate-300">算数トレーニング道場</span>
         <span>•</span>
-        <span>全11アプリ収録</span>
+        <span>全12アプリ収録</span>
       </div>
       <div class="text-[11px] text-slate-400">
-        キーボードショートカット対応 (1〜9, 0, Q / 矢印 / Enter / F)
+        キーボードショートカット対応 (1〜9, 0, Q, W / 矢印 / Enter / F)
       </div>
     </div>
   </footer>
@@ -563,6 +600,7 @@
       cardFlashcard: document.getElementById('cardFlashcard'),
       cardKakudo: document.getElementById('cardKakudo'),
       cardMenseki: document.getElementById('cardMenseki'),
+      cardChecktest: document.getElementById('cardChecktest'),
       themeToggleBtn: document.getElementById('themeToggleBtn'),
       themeIcon: document.getElementById('themeIcon'),
       fullscreenToggleBtn: document.getElementById('fullscreenToggleBtn'),
@@ -581,7 +619,8 @@
       el.cardTani,
       el.cardFlashcard,
       el.cardKakudo,
-      el.cardMenseki
+      el.cardMenseki,
+      el.cardChecktest
     ];
 
     function updateCardFocus() {
@@ -683,6 +722,9 @@
       } else if (e.key === 'q' || e.key === 'Q') {
         e.preventDefault();
         window.location.href = 'menseki.html';
+      } else if (e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        window.location.href = 'checktest.html';
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         selectedIndex = (selectedIndex - 1 + cards.length) % cards.length;
