@@ -380,18 +380,18 @@
     </header>
 
     <!-- FILTER BAR (Compact 1-row on PC) -->
-    <div id="filterBar" class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl shadow-xs border border-slate-200 dark:border-slate-800 shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs transition-opacity">
-      <div class="flex flex-wrap items-center gap-1.5">
+    <div id="filterBar" class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-md px-3 py-1.5 rounded-2xl shadow-xs border border-slate-200 dark:border-slate-800 shrink-0 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="filter-lock-group flex flex-wrap items-center gap-1.5 transition-opacity">
         <label class="flex items-center gap-1">
           <span class="text-[11px] font-bold text-slate-400">章:</span>
-          <select id="filterChapter" onchange="onFilterChapterChange()" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs outline-none focus:border-emerald-500 max-w-[165px]">
+          <select id="filterChapter" onchange="onFilterChapterChange()" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs outline-none focus:border-emerald-500 max-w-[145px]">
             <option value="all">すべての章</option>
           </select>
         </label>
         <div class="flex items-center gap-1">
           <span class="text-[11px] font-bold text-slate-400">頁:</span>
           <button id="btnPrevPage" type="button" onclick="stepFilterPage(-1)" title="前のページ" class="px-1.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-bold cursor-pointer disabled:opacity-40 disabled:pointer-events-none">◀</button>
-          <select id="filterPage" onchange="onFilterPageChange()" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs outline-none focus:border-emerald-500 max-w-[205px]">
+          <select id="filterPage" onchange="onFilterPageChange()" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs outline-none focus:border-emerald-500 max-w-[185px]">
             <option value="all">全ページ</option>
           </select>
           <button id="btnNextPage" type="button" onclick="stepFilterPage(1)" title="次のページ" class="px-1.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-bold cursor-pointer disabled:opacity-40 disabled:pointer-events-none">▶</button>
@@ -399,40 +399,43 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <div class="flex items-center gap-1">
-          <span class="text-[11px] font-bold text-slate-400">区分:</span>
-          <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
-            <button type="button" onclick="setFilter('section', 'all')" id="btn-sec-all" class="px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer">全て</button>
-            <button type="button" onclick="setFilter('section', 'A問題')" id="btn-sec-A問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">A問題</button>
-            <button type="button" onclick="setFilter('section', 'B問題')" id="btn-sec-B問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">B問題</button>
-            <button type="button" onclick="setFilter('section', 'C問題')" id="btn-sec-C問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">C問題</button>
-            <button type="button" onclick="setFilter('section', 'test')" id="btn-sec-test" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">テスト</button>
+        <div class="filter-lock-group flex flex-wrap items-center gap-1.5 transition-opacity">
+          <div class="flex items-center gap-1" title="複数選択できます（例：A問題＋B問題）">
+            <span class="text-[11px] font-bold text-slate-400">区分:</span>
+            <div class="inline-flex gap-0.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
+              <button type="button" onclick="toggleSectionFilter('all')" id="btn-sec-all" class="px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer">全て</button>
+              <button type="button" onclick="toggleSectionFilter('A問題')" id="btn-sec-A問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">A問題</button>
+              <button type="button" onclick="toggleSectionFilter('B問題')" id="btn-sec-B問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">B問題</button>
+              <button type="button" onclick="toggleSectionFilter('C問題')" id="btn-sec-C問題" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">C問題</button>
+              <button type="button" onclick="toggleSectionFilter('test')" id="btn-sec-test" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">テスト</button>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-1">
+            <select id="filterType" onchange="onFilterTypeChange()" aria-label="種別" class="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-[11px] outline-none focus:border-emerald-500">
+              <option value="all">全種別</option>
+              <option value="計算">計算</option>
+              <option value="文章題">文章題</option>
+              <option value="図形">図形</option>
+              <option value="標準">標準</option>
+            </select>
+          </label>
+
+          <div class="flex items-center gap-1">
+            <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
+              <button type="button" onclick="setFilter('scope', 'all')" id="btn-scope-all" class="px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer">全部</button>
+              <button type="button" onclick="setFilter('scope', 'orig')" id="btn-scope-orig" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">本題</button>
+              <button type="button" onclick="setFilter('scope', 'variant')" id="btn-scope-variant" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">類題</button>
+            </div>
           </div>
         </div>
 
-        <label class="flex items-center gap-1">
-          <select id="filterType" onchange="onFilterTypeChange()" aria-label="種別" class="px-2 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-[11px] outline-none focus:border-emerald-500">
-            <option value="all">全種別</option>
-            <option value="計算">計算</option>
-            <option value="文章題">文章題</option>
-            <option value="図形">図形</option>
-            <option value="標準">標準</option>
-          </select>
-        </label>
-
         <div class="flex items-center gap-1">
-          <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
-            <button type="button" onclick="setFilter('scope', 'all')" id="btn-scope-all" class="px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer">全部</button>
-            <button type="button" onclick="setFilter('scope', 'orig')" id="btn-scope-orig" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">本題</button>
-            <button type="button" onclick="setFilter('scope', 'variant')" id="btn-scope-variant" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer">類題</button>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1">
-          <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl">
-            <button type="button" onclick="setShowHint(true)" id="btn-hint-show" class="px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer" title="ヒント表示">ヒントON</button>
-            <button type="button" onclick="setShowHint(false)" id="btn-hint-hide" class="px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer" title="ヒント非表示">OFF</button>
-          </div>
+          <input type="text" id="geminiToneInput" oninput="setGeminiTone(this.value, 'bar')" placeholder="口調（例：優しい先生、関西弁）" aria-label="ジェミニの口調" title="ジェミニの説明の口調を指定できます（空欄なら標準）" class="select-text w-32 sm:w-36 px-2 py-1 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-[11px] font-semibold outline-none focus:border-indigo-500 disabled:opacity-40 disabled:pointer-events-none">
+          <button type="button" onclick="askGemini()" id="btn-ask-gemini" class="px-2.5 py-1 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xs transition-all cursor-pointer flex items-center gap-1 whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none" title="この問題の解き方を質問するプロンプトをコピーしてGeminiを開きます">
+            <span>✨</span><span id="btn-ask-gemini-label">ジェミニに質問</span>
+          </button>
+          <button type="button" onclick="openGeminiHelpModal()" id="btn-gemini-help" class="w-6 h-6 rounded-full border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 font-black text-xs flex items-center justify-center transition-colors cursor-pointer shrink-0 disabled:opacity-40 disabled:pointer-events-none" title="ジェミニに質問の使い方を見る" aria-label="ジェミニに質問の使い方">?</button>
         </div>
 
         <span id="filteredCountBadge" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap">3,390問</span>
@@ -520,6 +523,45 @@
     </main>
   </div>
 
+  <!-- GEMINI COPY TOAST -->
+  <div id="geminiToast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900/95 dark:bg-slate-800/95 text-white text-xs sm:text-sm font-bold shadow-xl border border-indigo-400/40 backdrop-blur-md"></div>
+
+  <!-- GEMINI HELP MODAL -->
+  <div id="geminiHelpModal" onclick="if(event.target===this) closeGeminiHelpModal()" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col max-h-[88vh] animate-pop" role="dialog" aria-modal="true" aria-label="ジェミニに質問の使い方">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60">
+        <div class="font-black text-base text-slate-800 dark:text-white flex items-center gap-1.5"><span>✨</span><span>ジェミニに質問の使い方</span></div>
+        <button type="button" onclick="closeGeminiHelpModal()" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer">✕ 閉じる</button>
+      </div>
+      <div class="p-5 flex flex-col gap-3 overflow-y-auto text-sm text-slate-700 dark:text-slate-200">
+        <ol class="space-y-2.5">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div><strong class="text-slate-900 dark:text-white">口調を入力（任意）</strong><br><span class="text-xs text-slate-500 dark:text-slate-400">横の欄に好きな口調（例：優しい先生、関西弁）を入れます。空欄なら標準です。</span></div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div><strong class="text-slate-900 dark:text-white">「✨ ジェミニに質問」を押す</strong><br><span class="text-xs text-slate-500 dark:text-slate-400">今の問題の質問文が自動コピーされ、別タブで Gemini が開きます。</span></div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div><strong class="text-slate-900 dark:text-white">貼り付けて送信</strong><br><span class="text-xs text-slate-500 dark:text-slate-400">開いた Gemini の入力欄で <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono text-[11px]">Ctrl</kbd>+<kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-mono text-[11px]">V</kbd>（スマホは長押し→貼り付け）して送信します。</span></div>
+          </li>
+        </ol>
+        <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 px-3.5 py-2.5 text-xs space-y-1">
+          <div class="font-extrabold text-indigo-700 dark:text-indigo-300">特徴</div>
+          <ul class="list-disc pl-4 space-y-0.5 text-slate-600 dark:text-slate-300">
+            <li>中学生以上向け（方程式・文字式）で解説</li>
+            <li>答えの数字は出さず、<strong>答えが出る手前まで</strong>を案内</li>
+            <li>図がある問題も自動で図の情報を添付</li>
+          </ul>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">※ テストモード中は使用できません。</p>
+        <button type="button" onclick="closeGeminiHelpModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-sm shadow cursor-pointer">わかった！</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PASS MODAL (連続10問合格) -->
   <div id="passModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div id="passContent" class="bg-white dark:bg-slate-800 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-emerald-300 dark:border-emerald-500/50 text-center transform scale-95 transition-transform duration-200">
@@ -559,24 +601,23 @@
         <div class="grid grid-cols-2 gap-2.5">
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">章</span>
-            <select id="testChapterSelect" onchange="syncPageOptions('testChapterSelect', 'testPageSelect'); updateSessionModalCounts();" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
+            <select id="testChapterSelect" onchange="syncPageOptions('testChapterSelect', 'testPageSelect'); onSessionModalPageChange('test');" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ページ（1ページ単位）</span>
-            <select id="testPageSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
+            <select id="testPageSelect" onchange="onSessionModalPageChange('test')" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
           </label>
         </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">区分（A/B/C問題・複数選択可）</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="test-sec-cb accent-emerald-600" value="A問題" checked onchange="updateSessionModalCounts()"> A問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="test-sec-cb accent-emerald-600" value="B問題" checked onchange="updateSessionModalCounts()"> B問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="test-sec-cb accent-emerald-600" value="C問題" checked onchange="updateSessionModalCounts()"> C問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="test-sec-cb accent-emerald-600" value="test" checked onchange="updateSessionModalCounts()"> テスト</label>
+          </div>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">区分（A/B/C問題）</span>
-            <select id="testSectionSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
-              <option value="all">すべて</option>
-              <option value="A問題">A問題</option>
-              <option value="B問題">B問題</option>
-              <option value="C問題">C問題</option>
-              <option value="test">チェック・直前テスト</option>
-            </select>
-          </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">種別</span>
             <select id="testTypeSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
@@ -587,8 +628,6 @@
               <option value="標準">標準</option>
             </select>
           </label>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 items-end">
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">出題範囲</span>
             <select id="testScopeSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
@@ -597,8 +636,8 @@
               <option value="variant">類題のみ</option>
             </select>
           </label>
-          <div id="testPoolCountMsg" class="text-xs font-bold text-right pb-2 text-emerald-600 dark:text-emerald-400">対象：3,390問</div>
         </div>
+        <div id="testPoolCountMsg" class="text-xs font-bold text-right text-emerald-600 dark:text-emerald-400">対象：3,390問</div>
         <p class="text-xs text-slate-500 dark:text-slate-400">※ ヒントは非表示になり、<strong>連続10問正解</strong>で合格・履歴保存されます。</p>
         <button id="startTestBtn" type="button" onclick="startTestMode()" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold text-sm shadow cursor-pointer">テスト開始！</button>
       </div>
@@ -626,24 +665,23 @@
         <div class="grid grid-cols-2 gap-2.5">
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">章</span>
-            <select id="practiceChapterSelect" onchange="syncPageOptions('practiceChapterSelect', 'practicePageSelect'); updateSessionModalCounts();" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
+            <select id="practiceChapterSelect" onchange="syncPageOptions('practiceChapterSelect', 'practicePageSelect'); onSessionModalPageChange('practice');" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
           </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ページ（1ページ単位）</span>
-            <select id="practicePageSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
+            <select id="practicePageSelect" onchange="onSessionModalPageChange('practice')" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none"></select>
           </label>
         </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">区分（A/B/C問題・複数選択可）</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="practice-sec-cb accent-emerald-600" value="A問題" checked onchange="updateSessionModalCounts()"> A問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="practice-sec-cb accent-emerald-600" value="B問題" checked onchange="updateSessionModalCounts()"> B問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="practice-sec-cb accent-emerald-600" value="C問題" checked onchange="updateSessionModalCounts()"> C問題</label>
+            <label class="flex items-center justify-center gap-1 py-1.5 px-1 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="practice-sec-cb accent-emerald-600" value="test" checked onchange="updateSessionModalCounts()"> テスト</label>
+          </div>
+        </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <label class="flex flex-col gap-1">
-            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">区分（A/B/C問題）</span>
-            <select id="practiceSectionSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
-              <option value="all">すべて</option>
-              <option value="A問題">A問題</option>
-              <option value="B問題">B問題</option>
-              <option value="C問題">C問題</option>
-              <option value="test">チェック・直前テスト</option>
-            </select>
-          </label>
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">種別</span>
             <select id="practiceTypeSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
@@ -654,8 +692,6 @@
               <option value="標準">標準</option>
             </select>
           </label>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 items-end">
           <label class="flex flex-col gap-1">
             <span class="text-xs font-bold text-slate-500 dark:text-slate-400">出題範囲</span>
             <select id="practiceScopeSelect" onchange="updateSessionModalCounts()" class="px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-xs font-semibold outline-none">
@@ -664,19 +700,12 @@
               <option value="variant">類題のみ</option>
             </select>
           </label>
-          <div id="practicePoolCountMsg" class="text-xs font-bold text-right pb-2 text-emerald-600 dark:text-emerald-400">対象：3,390問</div>
         </div>
-        <div class="flex flex-col gap-1">
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ヒント表示</span>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-bold text-xs cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60 has-[:checked]:text-emerald-700 dark:has-[:checked]:text-emerald-300">
-              <input type="radio" name="practiceHint" value="show" checked class="accent-emerald-600"> 表示
-            </label>
-            <label class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 font-bold text-xs cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60 has-[:checked]:text-emerald-700 dark:has-[:checked]:text-emerald-300">
-              <input type="radio" name="practiceHint" value="hide" class="accent-emerald-600"> 非表示
-            </label>
-          </div>
-        </div>
+        <div id="practicePoolCountMsg" class="text-xs font-bold text-right text-emerald-600 dark:text-emerald-400">対象：3,390問</div>
+        <label class="flex flex-col gap-1">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">✨ ジェミニの口調（任意）</span>
+          <input type="text" id="practiceGeminiToneInput" oninput="setGeminiTone(this.value, 'practice')" placeholder="例：優しい先生、関西弁、明るい口調（空欄なら標準）" class="select-text px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 text-xs font-semibold outline-none focus:border-indigo-500">
+        </label>
         <p class="text-xs text-slate-500 dark:text-slate-400">※「⏹ 練習終了」でいつでも終了でき、結果と解答履歴が保存されます。</p>
         <button id="startPracticeBtn" type="button" onclick="startPracticeMode()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold text-sm shadow cursor-pointer">練習開始！</button>
       </div>
@@ -797,8 +826,11 @@
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <div class="text-[10px] font-bold text-slate-500 mb-1">種別</div>
+                <div id="pdfTypeGroup" class="transition-opacity">
+                  <div class="text-[10px] font-bold text-slate-500 mb-1 flex items-center justify-between gap-1">
+                    <span>種別</span>
+                    <span id="pdfTypeDisabledNote" class="hidden text-[9px] text-amber-600 dark:text-amber-400">ページ指定時は不可</span>
+                  </div>
                   <div class="grid grid-cols-2 gap-1">
                     <label class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="pdf-type-cb accent-emerald-600" value="計算" checked> 計算</label>
                     <label class="flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:has-[:checked]:bg-emerald-950/60"><input type="checkbox" class="pdf-type-cb accent-emerald-600" value="文章題" checked> 文章題</label>
@@ -808,9 +840,13 @@
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-slate-500 mb-1">出題範囲</div>
-                  <div class="grid grid-cols-1 gap-1">
+                  <div id="pdfScopeMultiGroup" class="grid grid-cols-1 gap-1">
                     <label class="flex items-center justify-center gap-1 py-1 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60"><input type="checkbox" class="pdf-scope-cb accent-blue-600" value="orig" checked> 本題</label>
                     <label class="flex items-center justify-center gap-1 py-1 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60"><input type="checkbox" class="pdf-scope-cb accent-blue-600" value="variant" checked> 類題①〜⑤</label>
+                  </div>
+                  <div id="pdfScopeSingleGroup" class="hidden grid grid-cols-1 gap-1">
+                    <label class="flex items-center justify-center gap-1 py-1 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60"><input type="radio" name="pdfPageScope" class="pdf-page-scope-rb accent-blue-600" value="orig" checked> 本題</label>
+                    <label class="flex items-center justify-center gap-1 py-1 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-bold cursor-pointer has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50 dark:has-[:checked]:bg-blue-950/60"><input type="radio" name="pdfPageScope" class="pdf-page-scope-rb accent-blue-600" value="variant"> 類題（各1問）</label>
                   </div>
                 </div>
               </div>
@@ -858,6 +894,7 @@
               </div>
             </div>
             <div id="pdfManualCountNote" class="hidden text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-1.5"></div>
+            <div id="pdfPageModeCountNote" class="hidden text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-500/10 border border-blue-500/20 rounded-xl px-3 py-1.5"></div>
 
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
               <div class="flex items-center justify-between mb-1">
@@ -939,7 +976,7 @@
     const LOCAL_TEST_HISTORY_KEY = 'sct-local-test-history';
     const LOCAL_PRACTICE_HISTORY_KEY = 'sct-local-practice-history';
     const DARK_KEY = 'sct-dark-mode';
-    const HINT_KEY = 'sct-show-hint';
+    const GEMINI_TONE_KEY = 'sct-gemini-tone';
 
     const ALL_TYPES = ['計算', '文章題', '図形', '標準'];
     const FONT_JP_PRINT = '"BIZ UDPMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif';
@@ -1018,14 +1055,15 @@
     // ====================================================
     // STATE
     // ====================================================
-    const savedHint = localStorage.getItem(HINT_KEY);
     const state = {
       chapter: 'all',
-      page: 'all',     // 'all' | 'P.90' .. 'P.127'
-      section: 'all',  // 'all' | 'A問題' | 'B問題' | 'C問題' | 'test'
+      page: 'all',         // 'all' | 'P.90' .. 'P.127'
+      sections: new Set(), // empty Set = '全て'; otherwise subset of ALL_SECTIONS
       type: 'all',
-      scope: 'all',    // 'all' | 'orig' | 'variant'
-      showHint: savedHint !== null ? savedHint === 'true' : true,
+      scope: 'all',        // 'all' | 'orig' | 'variant' ('all' auto-normalizes to 'orig' when page !== 'all')
+      pageQueue: [],
+      pageQueueIndex: -1,
+      showHint: true,
       streak: 0,
       totalCount: 0,
       correctCount: 0,
@@ -1055,8 +1093,6 @@
     let practiceTotalAnswered = 0;
     let practiceCorrectCount = 0;
     let practiceWrongCount = 0;
-    let practiceHintShown = true;
-    let savedHintBeforePractice = true;
     let practiceHistoryItems = [];
 
     let rosterLoaded = false;
@@ -1245,20 +1281,36 @@
       else pSel.value = 'all';
     }
 
-    function normalizeSectionForPage(pageVal, secVal) {
-      if (pageVal === 'all' || secVal === 'all') return secVal;
+    function getValidSectionsForPage(pageVal) {
+      if (pageVal === 'all') return ALL_SECTIONS;
       const pinfo = PAGE_MAP[pageVal];
-      if (!pinfo) return secVal;
-      if (secVal === 'test' && pinfo.hasABC) return 'all';
-      if (secVal !== 'test' && !pinfo.hasABC) return 'all';
-      return secVal;
+      if (!pinfo) return ALL_SECTIONS;
+      return pinfo.hasABC ? ['A問題', 'B問題', 'C問題'] : ['test'];
+    }
+
+    function normalizeSectionsForPage(pageVal, secSet) {
+      if (!secSet || secSet.size === 0) return new Set();
+      if (pageVal === 'all') {
+        return secSet.size === ALL_SECTIONS.length ? new Set() : new Set(secSet);
+      }
+      const valid = getValidSectionsForPage(pageVal);
+      const filtered = new Set([...secSet].filter(s => valid.includes(s)));
+      if (filtered.size === 0 || filtered.size === valid.length) return new Set();
+      return filtered;
+    }
+
+    function normalizeScopeForPage(pageVal, scopeVal) {
+      return (pageVal !== 'all' && scopeVal === 'all') ? 'orig' : scopeVal;
     }
 
     function getFilteredProblems(opts = state) {
+      const secs = opts.sections;
+      const hasSecSet = secs && secs instanceof Set;
+      if (opts.strictEmptySections && hasSecSet && secs.size === 0) return [];
       return PROBLEMS.filter(p => {
         if (opts.chapter !== 'all' && p.chapter !== opts.chapter) return false;
         if (opts.page && opts.page !== 'all' && p.page !== opts.page) return false;
-        if (opts.section && opts.section !== 'all' && sectionBucket(p.section) !== opts.section) return false;
+        if (hasSecSet && secs.size > 0 && !secs.has(sectionBucket(p.section))) return false;
         if (opts.type !== 'all' && p.type !== opts.type) return false;
         if (opts.scope === 'orig' && p.variant !== 0) return false;
         if (opts.scope === 'variant' && p.variant === 0) return false;
@@ -1266,12 +1318,62 @@
       });
     }
 
+    function getQuizPageOriginals(opts = state) {
+      if (!opts.page || opts.page === 'all') return [];
+      const secs = opts.sections;
+      const hasSecSet = secs && secs instanceof Set;
+      if (opts.strictEmptySections && hasSecSet && secs.size === 0) return [];
+      return PROBLEMS.filter(p => {
+        if (p.page !== opts.page || p.variant !== 0) return false;
+        if (hasSecSet && secs.size > 0 && !secs.has(sectionBucket(p.section))) return false;
+        if (opts.type !== 'all' && p.type !== opts.type) return false;
+        return true;
+      });
+    }
+
+    function resetPageQueue(prevQueue = []) {
+      state.pageQueueIndex = -1;
+      if (state.page === 'all') {
+        state.pageQueue = [];
+        return;
+      }
+      const origs = getQuizPageOriginals(state);
+      if (state.scope === 'variant') {
+        const variantsByKey = new Map();
+        PROBLEMS.forEach(p => {
+          if (p.page === state.page && p.variant > 0) {
+            const key = getProblemSubKey(p);
+            if (!variantsByKey.has(key)) variantsByKey.set(key, []);
+            variantsByKey.get(key).push(p);
+          }
+        });
+        const prevByKey = new Map();
+        (prevQueue || []).forEach(p => {
+          if (p && p.page === state.page) prevByKey.set(getProblemSubKey(p), p);
+        });
+        state.pageQueue = origs.map(op => {
+          const key = getProblemSubKey(op);
+          const candidates = variantsByKey.get(key) || [];
+          if (candidates.length === 0) return op;
+          const prev = prevByKey.get(key);
+          const pool = (candidates.length > 1 && prev)
+            ? candidates.filter(v => v.id !== prev.id)
+            : candidates;
+          return pool[Math.floor(Math.random() * pool.length)];
+        });
+      } else {
+        state.pageQueue = origs.slice();
+      }
+    }
+
     function onFilterChapterChange() {
       if (isTestMode || isPracticeMode) return;
       state.chapter = document.getElementById('filterChapter').value;
       syncPageOptions('filterChapter', 'filterPage');
       state.page = document.getElementById('filterPage').value;
-      state.section = normalizeSectionForPage(state.page, state.section);
+      state.sections = normalizeSectionsForPage(state.page, state.sections);
+      state.scope = normalizeScopeForPage(state.page, state.scope);
+      resetPageQueue();
       updateFilterUI();
       nextQuestion();
     }
@@ -1279,7 +1381,9 @@
     function onFilterPageChange() {
       if (isTestMode || isPracticeMode) return;
       state.page = document.getElementById('filterPage').value;
-      state.section = normalizeSectionForPage(state.page, state.section);
+      state.sections = normalizeSectionsForPage(state.page, state.sections);
+      state.scope = normalizeScopeForPage(state.page, state.scope);
+      resetPageQueue();
       updateFilterUI();
       nextQuestion();
     }
@@ -1292,7 +1396,9 @@
       if (nextIdx === pSel.selectedIndex) return;
       pSel.selectedIndex = nextIdx;
       state.page = pSel.value;
-      state.section = normalizeSectionForPage(state.page, state.section);
+      state.sections = normalizeSectionsForPage(state.page, state.sections);
+      state.scope = normalizeScopeForPage(state.page, state.scope);
+      resetPageQueue();
       updateFilterUI();
       nextQuestion();
     }
@@ -1300,32 +1406,36 @@
     function onFilterTypeChange() {
       if (isTestMode || isPracticeMode) return;
       state.type = document.getElementById('filterType').value;
+      resetPageQueue();
+      updateFilterUI();
+      nextQuestion();
+    }
+
+    function toggleSectionFilter(sec) {
+      if (isTestMode || isPracticeMode) return;
+      if (sec === 'all') {
+        state.sections = new Set();
+      } else {
+        const next = new Set(state.sections);
+        if (next.has(sec)) next.delete(sec);
+        else next.add(sec);
+        state.sections = normalizeSectionsForPage(state.page, next);
+      }
+      resetPageQueue();
       updateFilterUI();
       nextQuestion();
     }
 
     function setFilter(kind, value) {
       if (isTestMode || isPracticeMode) return;
+      if (kind === 'scope') value = normalizeScopeForPage(state.page, value);
       state[kind] = value;
+      resetPageQueue();
       updateFilterUI();
       nextQuestion();
     }
 
-    function setShowHint(show) {
-      if (isTestMode || isPracticeMode) return;
-      state.showHint = show;
-      try { localStorage.setItem(HINT_KEY, show ? 'true' : 'false'); } catch (e) {}
-      updateHintUI();
-    }
-
     function updateHintUI() {
-      const btnShow = document.getElementById('btn-hint-show');
-      const btnHide = document.getElementById('btn-hint-hide');
-      const activeCls = 'px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer bg-white dark:bg-slate-700 shadow-xs text-emerald-600 dark:text-emerald-400';
-      const idleCls = 'px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-300';
-      if (btnShow) btnShow.className = state.showHint ? activeCls : idleCls;
-      if (btnHide) btnHide.className = !state.showHint ? activeCls : idleCls;
-
       const hintEl = document.getElementById('hint-text');
       if (hintEl && state.currentProblem) {
         if (state.showHint) {
@@ -1335,6 +1445,161 @@
           hintEl.classList.add('hidden');
         }
       }
+    }
+
+    const GEMINI_URL = 'https://gemini.google.com/app';
+    let geminiBtnTimer = null;
+    let geminiToastTimer = null;
+    let geminiTone = '';
+    try { geminiTone = localStorage.getItem(GEMINI_TONE_KEY) || ''; } catch (e) {}
+
+    function getGeminiTone() {
+      const barEl = document.getElementById('geminiToneInput');
+      const raw = barEl ? barEl.value : geminiTone;
+      return String(raw || '').trim();
+    }
+
+    function syncGeminiToneInputs(exclude = '') {
+      if (exclude !== 'bar') {
+        const barEl = document.getElementById('geminiToneInput');
+        if (barEl && barEl.value !== geminiTone) barEl.value = geminiTone;
+      }
+      if (exclude !== 'practice') {
+        const pracEl = document.getElementById('practiceGeminiToneInput');
+        if (pracEl && pracEl.value !== geminiTone) pracEl.value = geminiTone;
+      }
+    }
+
+    function setGeminiTone(value, source = '') {
+      geminiTone = String(value || '');
+      try { localStorage.setItem(GEMINI_TONE_KEY, geminiTone); } catch (e) {}
+      syncGeminiToneInputs(source);
+    }
+
+    function buildGeminiPrompt(prob, customTone) {
+      if (!prob) return '';
+      const metaParts = [prob.chapter, prob.unit].filter(Boolean);
+      if (prob.section) metaParts.push(prob.section);
+      const tone = String(customTone !== undefined ? customTone : getGeminiTone()).trim();
+      const lines = [
+        '以下の算数の問題の解き方を教えてください。',
+        '',
+        '【説明のルール】',
+        '- 説明は中学生以上向けにしてください。',
+        '- 方程式や文字式（x など）を使って、論理的で分かりやすく解説してください。',
+        ...(tone ? [
+          `- 説明の口調は「${tone}」にしてください。できるだけそのキャラクターや話し方の口調を再現してください（ただし数式や計算の正確さは崩さないでください）。`,
+          `- 「${tone}」が知らないキャラクターや人物の場合は、質問に答える前に必ずそのキャラクターのことを検索して特徴や口調を調べてから回答してください。`,
+          '- 検索しても分からない場合は、最初に「ジェミニの想像で話します」と伝えてから、想像した口調で説明してください。'
+        ] : []),
+        '- 答えの数字（最終的な解答）は絶対に教えないでください。',
+        '- 方程式を立てて整理し、最後の計算をすれば答えが出る「一歩手前」（値を代入して計算する直前や、あと1ステップで解が出る式）までを教えて止めてください。',
+        '- 途中の計算結果がそのまま答えになってしまう場合は、その計算を行う手前で止めてください。',
+        '',
+        `【単元】${metaParts.join(' ／ ')}`
+      ];
+      if (prob.prompt && prob.prompt.trim()) {
+        lines.push(`【問題文の条件】${prob.prompt.trim()}`);
+      }
+      lines.push('【問題】', String(prob.q || '').trim());
+      if (prob.svg && prob.svg.trim()) {
+        lines.push(
+          '',
+          '【図（SVG）】',
+          '問題に付属している図のSVGコードです。位置関係・長さ・角度などを読み取って解説してください。',
+          '```svg',
+          prob.svg.trim(),
+          '```'
+        );
+      }
+      return lines.join('\n');
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showGeminiToast(copied) {
+      const toast = document.getElementById('geminiToast');
+      if (!toast) return;
+      toast.textContent = copied
+        ? '✨ プロンプトをコピーしました！開いたGeminiに貼り付けて送信してください'
+        : '⚠️ 自動コピーに失敗しました。ブラウザのクリップボード権限をご確認ください';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      if (geminiToastTimer) clearTimeout(geminiToastTimer);
+      geminiToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    async function askGemini() {
+      if (isTestMode || !state.currentProblem) return;
+      const prompt = buildGeminiPrompt(state.currentProblem);
+      const copied = await copyTextToClipboard(prompt);
+      window.open(GEMINI_URL, '_blank', 'noopener,noreferrer');
+
+      const labelEl = document.getElementById('btn-ask-gemini-label');
+      if (labelEl) {
+        labelEl.textContent = copied ? 'コピー済！' : 'コピー失敗';
+        if (geminiBtnTimer) clearTimeout(geminiBtnTimer);
+        geminiBtnTimer = setTimeout(() => {
+          labelEl.textContent = 'ジェミニに質問';
+        }, 1800);
+      }
+      showGeminiToast(copied);
+    }
+
+    function openGeminiHelpModal() {
+      if (isTestMode) return;
+      toggleFlexModal('geminiHelpModal', true);
+    }
+    function closeGeminiHelpModal() {
+      toggleFlexModal('geminiHelpModal', false);
+    }
+
+    function updateFilteredCountBadge() {
+      const badge = document.getElementById('filteredCountBadge');
+      if (!badge) return;
+      if (state.page !== 'all') {
+        const total = state.pageQueue.length || getQuizPageOriginals(state).length;
+        const pos = (state.pageQueue.length > 0 && state.pageQueueIndex >= 0)
+          ? `${state.pageQueueIndex + 1}/${total}問`
+          : `${total}問`;
+        badge.textContent = pos;
+        badge.className = total === 0
+          ? 'text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-2 py-0.5 rounded-full whitespace-nowrap'
+          : 'text-[11px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2 py-0.5 rounded-full whitespace-nowrap';
+        return;
+      }
+      const cnt = getFilteredProblems().length;
+      badge.textContent = `${cnt.toLocaleString()}問`;
+      badge.className = cnt === 0
+        ? 'text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-2 py-0.5 rounded-full whitespace-nowrap'
+        : 'text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap';
     }
 
     function updateFilterUI() {
@@ -1354,37 +1619,48 @@
       const tSel = document.getElementById('filterType');
       if (tSel) tSel.value = state.type;
 
-      const activeCls = 'px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer bg-white dark:bg-slate-700 shadow-xs text-emerald-600 dark:text-emerald-400';
+      const activeCls = 'px-1.5 py-0.5 rounded-lg font-bold transition-all cursor-pointer bg-white dark:bg-slate-700 shadow-xs ring-1 ring-emerald-400/50 text-emerald-600 dark:text-emerald-400';
       const idleCls = 'px-1.5 py-0.5 rounded-lg font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-300';
-      ['all', ...ALL_SECTIONS].forEach(sec => {
+      const allSecBtn = document.getElementById('btn-sec-all');
+      if (allSecBtn) allSecBtn.className = state.sections.size === 0 ? activeCls : idleCls;
+      ALL_SECTIONS.forEach(sec => {
         const b = document.getElementById(`btn-sec-${sec}`);
         if (b) {
-          b.className = state.section === sec ? activeCls : idleCls;
+          b.className = state.sections.has(sec) ? activeCls : idleCls;
           // Dim A/B/C on non-ABC page (and テスト on ABC page) as visual cue
           const pinfo = state.page !== 'all' ? PAGE_MAP[state.page] : null;
-          const dim = pinfo && ((sec === 'test' && pinfo.hasABC) || (sec !== 'all' && sec !== 'test' && !pinfo.hasABC));
+          const dim = pinfo && ((sec === 'test' && pinfo.hasABC) || (sec !== 'test' && !pinfo.hasABC));
           b.classList.toggle('opacity-35', Boolean(dim));
         }
       });
+      const scopeAllBtn = document.getElementById('btn-scope-all');
+      if (scopeAllBtn) scopeAllBtn.classList.toggle('hidden', state.page !== 'all');
       ['all', 'orig', 'variant'].forEach(s => {
         const b = document.getElementById(`btn-scope-${s}`);
         if (b) b.className = state.scope === s ? activeCls : idleCls;
       });
       updateHintUI();
-      const cnt = getFilteredProblems().length;
-      const badge = document.getElementById('filteredCountBadge');
-      if (badge) {
-        badge.textContent = `${cnt.toLocaleString()}問`;
-        badge.className = cnt === 0
-          ? 'text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-2 py-0.5 rounded-full whitespace-nowrap'
-          : 'text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 rounded-full whitespace-nowrap';
-      }
+      updateFilteredCountBadge();
     }
 
     // ====================================================
     // QUESTION LOADING & RENDERING
     // ====================================================
-    function pickRandomProblem() {
+    function pickNextProblem() {
+      if (state.page !== 'all') {
+        if (state.pageQueue.length === 0) resetPageQueue();
+        if (state.pageQueue.length > 0) {
+          state.pageQueueIndex++;
+          if (state.pageQueueIndex >= state.pageQueue.length) {
+            const prev = state.pageQueue;
+            resetPageQueue(prev);
+            state.pageQueueIndex = 0;
+          }
+          const chosen = state.pageQueue[state.pageQueueIndex];
+          state.lastProblemId = chosen.id;
+          return chosen;
+        }
+      }
       let pool = getFilteredProblems();
       if (pool.length === 0) pool = PROBLEMS;
       if (pool.length === 0) return null;
@@ -1408,7 +1684,7 @@
         expAnsSvg.classList.add('hidden');
       }
 
-      const prob = pickRandomProblem();
+      const prob = pickNextProblem();
       state.currentProblem = prob;
       if (!prob) return;
 
@@ -1450,8 +1726,12 @@
         vBadge.textContent = `類題${'①②③④⑤'[prob.variant - 1]}`;
         vBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800';
       }
-      document.getElementById('badge-page').textContent = `${prob.page} ${prob.label}`;
+      const pinfo = PAGE_MAP[prob.page];
+      document.getElementById('badge-page').textContent = (pinfo && !pinfo.hasABC)
+        ? `${prob.page} [${prob.number}] ${prob.label}`
+        : `${prob.page} ${prob.label}`;
       updateHintUI();
+      updateFilteredCountBadge();
 
       // SVG layout (enlarged 2-col layout for geometry/counting/mushikui SVGs)
       const svgWrap = document.getElementById('question-svg-wrap');
@@ -1801,7 +2081,10 @@
 
     function buildSessionLabels() {
       const course = state.page !== 'all' ? formatPageLabel(PAGE_MAP[state.page]) : (state.chapter === 'all' ? '全章' : state.chapter);
-      const secLabel = state.section === 'all' ? '全区分' : (state.section === 'test' ? 'チェック・直前テスト' : state.section);
+      const secNames = { 'A問題': 'A問題', 'B問題': 'B問題', 'C問題': 'C問題', 'test': 'チェック・直前テスト' };
+      const secLabel = state.sections.size === 0
+        ? '全区分'
+        : ALL_SECTIONS.filter(s => state.sections.has(s)).map(s => secNames[s]).join('・');
       const typeLabel = state.type === 'all' ? '全種別' : state.type;
       const scopeLabel = state.scope === 'orig' ? '本題のみ' : (state.scope === 'variant' ? '類題のみ' : '本題＋類題');
       return { course, category: `${secLabel} / ${typeLabel} / ${scopeLabel}` };
@@ -1841,7 +2124,7 @@
         name: practiceUserName,
         course: labels.course,
         category: labels.category,
-        calc: practiceHintShown ? 'ヒント表示' : 'ヒント非表示',
+        calc: '通常',
         totalAnswered: practiceTotalAnswered,
         correctCount: practiceCorrectCount,
         wrongCount: practiceWrongCount,
@@ -1863,34 +2146,81 @@
       el.classList.toggle('flex', open);
     }
 
+    function getModalSections(cbClass) {
+      const set = new Set();
+      document.querySelectorAll(`.${cbClass}:checked`).forEach(cb => set.add(cb.value));
+      return set;
+    }
+
+    function setModalSections(cbClass, secSet) {
+      const allOn = !secSet || secSet.size === 0;
+      document.querySelectorAll(`.${cbClass}`).forEach(cb => {
+        cb.checked = allOn || secSet.has(cb.value);
+      });
+    }
+
+    function syncModalScopeForPage(pageSelId, scopeSelId) {
+      const pageVal = document.getElementById(pageSelId).value;
+      const scopeSel = document.getElementById(scopeSelId);
+      if (!scopeSel) return;
+      const allOpt = scopeSel.querySelector('option[value="all"]');
+      const isPage = pageVal !== 'all';
+      if (allOpt) {
+        allOpt.hidden = isPage;
+        allOpt.disabled = isPage;
+      }
+      if (isPage && scopeSel.value === 'all') scopeSel.value = 'orig';
+    }
+
+    function onSessionModalPageChange(kind) {
+      const pageSelId = kind === 'test' ? 'testPageSelect' : 'practicePageSelect';
+      const scopeSelId = kind === 'test' ? 'testScopeSelect' : 'practiceScopeSelect';
+      const cbClass = kind === 'test' ? 'test-sec-cb' : 'practice-sec-cb';
+      const pageVal = document.getElementById(pageSelId).value;
+      syncModalScopeForPage(pageSelId, scopeSelId);
+      const valid = getValidSectionsForPage(pageVal);
+      const cur = getModalSections(cbClass);
+      const hasOverlap = [...cur].some(s => valid.includes(s));
+      if (!hasOverlap) setModalSections(cbClass, new Set(valid));
+      updateSessionModalCounts();
+    }
+
     function updateSessionModalCounts() {
-      const tCnt = getFilteredProblems({
+      const tPage = document.getElementById('testPageSelect').value;
+      syncModalScopeForPage('testPageSelect', 'testScopeSelect');
+      const tOpts = {
         chapter: document.getElementById('testChapterSelect').value,
-        page: document.getElementById('testPageSelect').value,
-        section: document.getElementById('testSectionSelect').value,
+        page: tPage,
+        sections: getModalSections('test-sec-cb'),
+        strictEmptySections: true,
         type: document.getElementById('testTypeSelect').value,
         scope: document.getElementById('testScopeSelect').value
-      }).length;
+      };
+      const tCnt = tPage !== 'all' ? getQuizPageOriginals(tOpts).length : getFilteredProblems(tOpts).length;
       const tMsg = document.getElementById('testPoolCountMsg');
       const tBtn = document.getElementById('startTestBtn');
       if (tMsg) {
-        tMsg.textContent = `対象：${tCnt.toLocaleString()}問`;
-        tMsg.className = tCnt === 0 ? 'text-xs font-bold text-right pb-2 text-rose-600' : 'text-xs font-bold text-right pb-2 text-emerald-600 dark:text-emerald-400';
+        tMsg.textContent = tPage !== 'all' ? `対象：${tCnt.toLocaleString()}問（番号順）` : `対象：${tCnt.toLocaleString()}問`;
+        tMsg.className = tCnt === 0 ? 'text-xs font-bold text-right text-rose-600' : 'text-xs font-bold text-right text-emerald-600 dark:text-emerald-400';
       }
       if (tBtn) tBtn.disabled = tCnt === 0;
 
-      const pCnt = getFilteredProblems({
+      const pPage = document.getElementById('practicePageSelect').value;
+      syncModalScopeForPage('practicePageSelect', 'practiceScopeSelect');
+      const pOpts = {
         chapter: document.getElementById('practiceChapterSelect').value,
-        page: document.getElementById('practicePageSelect').value,
-        section: document.getElementById('practiceSectionSelect').value,
+        page: pPage,
+        sections: getModalSections('practice-sec-cb'),
+        strictEmptySections: true,
         type: document.getElementById('practiceTypeSelect').value,
         scope: document.getElementById('practiceScopeSelect').value
-      }).length;
+      };
+      const pCnt = pPage !== 'all' ? getQuizPageOriginals(pOpts).length : getFilteredProblems(pOpts).length;
       const pMsg = document.getElementById('practicePoolCountMsg');
       const pBtn = document.getElementById('startPracticeBtn');
       if (pMsg) {
-        pMsg.textContent = `対象：${pCnt.toLocaleString()}問`;
-        pMsg.className = pCnt === 0 ? 'text-xs font-bold text-right pb-2 text-rose-600' : 'text-xs font-bold text-right pb-2 text-emerald-600 dark:text-emerald-400';
+        pMsg.textContent = pPage !== 'all' ? `対象：${pCnt.toLocaleString()}問（番号順）` : `対象：${pCnt.toLocaleString()}問`;
+        pMsg.className = pCnt === 0 ? 'text-xs font-bold text-right text-rose-600' : 'text-xs font-bold text-right text-emerald-600 dark:text-emerald-400';
       }
       if (pBtn) pBtn.disabled = pCnt === 0;
     }
@@ -1901,9 +2231,10 @@
       document.getElementById('testChapterSelect').value = state.chapter;
       syncPageOptions('testChapterSelect', 'testPageSelect');
       document.getElementById('testPageSelect').value = state.page;
-      document.getElementById('testSectionSelect').value = state.section;
+      setModalSections('test-sec-cb', state.sections);
       document.getElementById('testTypeSelect').value = state.type;
-      document.getElementById('testScopeSelect').value = state.scope;
+      document.getElementById('testScopeSelect').value = normalizeScopeForPage(state.page, state.scope);
+      syncModalScopeForPage('testPageSelect', 'testScopeSelect');
       updateSessionModalCounts();
       toggleFlexModal('testModal', true);
       loadRosterFromSheet();
@@ -1917,9 +2248,11 @@
       document.getElementById('practiceChapterSelect').value = state.chapter;
       syncPageOptions('practiceChapterSelect', 'practicePageSelect');
       document.getElementById('practicePageSelect').value = state.page;
-      document.getElementById('practiceSectionSelect').value = state.section;
+      setModalSections('practice-sec-cb', state.sections);
       document.getElementById('practiceTypeSelect').value = state.type;
-      document.getElementById('practiceScopeSelect').value = state.scope;
+      document.getElementById('practiceScopeSelect').value = normalizeScopeForPage(state.page, state.scope);
+      syncModalScopeForPage('practicePageSelect', 'practiceScopeSelect');
+      syncGeminiToneInputs();
       updateSessionModalCounts();
       toggleFlexModal('practiceModal', true);
       loadRosterFromSheet();
@@ -1933,15 +2266,14 @@
         const el = document.getElementById(id);
         if (el) el.disabled = inSession;
       });
-      ['pdfBtn', 'historyBtn', 'theme-btn', 'mobileThemeBtn'].forEach(id => {
+      ['pdfBtn', 'historyBtn', 'theme-btn', 'mobileThemeBtn', 'btn-ask-gemini', 'geminiToneInput', 'btn-gemini-help'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = isTestMode;
       });
-      const fb = document.getElementById('filterBar');
-      if (fb) {
-        fb.classList.toggle('opacity-50', inSession);
-        fb.classList.toggle('pointer-events-none', inSession);
-      }
+      document.querySelectorAll('#filterBar .filter-lock-group').forEach(el => {
+        el.classList.toggle('opacity-50', inSession);
+        el.classList.toggle('pointer-events-none', inSession);
+      });
       const badge = document.getElementById('sessionBadge');
       if (badge) {
         badge.classList.toggle('hidden', !inSession);
@@ -1966,10 +2298,10 @@
       }
       state.chapter = document.getElementById('testChapterSelect').value;
       state.page = document.getElementById('testPageSelect').value;
-      state.section = document.getElementById('testSectionSelect').value;
+      state.sections = normalizeSectionsForPage(state.page, getModalSections('test-sec-cb'));
       state.type = document.getElementById('testTypeSelect').value;
-      state.scope = document.getElementById('testScopeSelect').value;
-      if (getFilteredProblems().length === 0) return;
+      state.scope = normalizeScopeForPage(state.page, document.getElementById('testScopeSelect').value);
+      if ((state.page !== 'all' ? getQuizPageOriginals(state).length : getFilteredProblems().length) === 0) return;
       savedHintBeforeTest = state.showHint;
       state.showHint = false;
 
@@ -1983,6 +2315,7 @@
       secretClickCount = 0;
 
       document.getElementById('sessionBadge').textContent = `🔥 ${testUserName}｜連続 0 / 10`;
+      resetPageQueue();
       updateFilterUI();
       updateModeLocks();
       closeTestModal();
@@ -1998,14 +2331,10 @@
       }
       state.chapter = document.getElementById('practiceChapterSelect').value;
       state.page = document.getElementById('practicePageSelect').value;
-      state.section = document.getElementById('practiceSectionSelect').value;
+      state.sections = normalizeSectionsForPage(state.page, getModalSections('practice-sec-cb'));
       state.type = document.getElementById('practiceTypeSelect').value;
-      state.scope = document.getElementById('practiceScopeSelect').value;
-      if (getFilteredProblems().length === 0) return;
-      const hintVal = document.querySelector('input[name="practiceHint"]:checked').value;
-      savedHintBeforePractice = state.showHint;
-      practiceHintShown = hintVal === 'show';
-      state.showHint = practiceHintShown;
+      state.scope = normalizeScopeForPage(state.page, document.getElementById('practiceScopeSelect').value);
+      if ((state.page !== 'all' ? getQuizPageOriginals(state).length : getFilteredProblems().length) === 0) return;
 
       isPracticeMode = true;
       practiceUserName = name;
@@ -2016,6 +2345,7 @@
       practiceHistoryItems = [];
 
       document.getElementById('sessionBadge').textContent = `📘 ${practiceUserName}｜練習中 0/0`;
+      resetPageQueue();
       updateFilterUI();
       updateModeLocks();
       closePracticeModal();
@@ -2084,7 +2414,6 @@
       practiceUserName = '';
       practiceStartTime = null;
       practiceHistoryItems = [];
-      state.showHint = savedHintBeforePractice;
       updateFilterUI();
       updateModeLocks();
 
@@ -2347,6 +2676,7 @@
       sections: new Set(ALL_SECTIONS),
       types: new Set(ALL_TYPES),
       scopes: new Set(['orig', 'variant']),
+      pageScope: 'orig', // 'orig' | 'variant' (used when page !== 'all')
       manualSelectedIds: new Set(),
       totalCount: 8,
       perPage: 6,
@@ -2396,6 +2726,24 @@
       return copy;
     }
 
+    function isPdfPageMode() {
+      return pdfState.selectionMode === 'auto' && pdfState.page !== 'all';
+    }
+
+    function getProblemSubKey(p) {
+      const parts = String(p.id || '').split('__');
+      return `${p.origId}__${parts.length > 1 ? parts[1] : p.label}`;
+    }
+
+    function getPdfPageOriginals() {
+      if (pdfState.page === 'all') return [];
+      return PROBLEMS.filter(p =>
+        p.page === pdfState.page &&
+        p.variant === 0 &&
+        pdfState.sections.has(sectionBucket(p.section))
+      );
+    }
+
     function getPdfPool() {
       return PROBLEMS.filter(p => {
         if (pdfState.chapter !== 'all' && p.chapter !== pdfState.chapter) return false;
@@ -2410,15 +2758,18 @@
 
     function hasValidPdfSelection() {
       if (pdfState.selectionMode === 'manual') return pdfState.manualSelectedIds.size > 0;
+      if (isPdfPageMode()) return pdfState.sections.size > 0 && getPdfPageOriginals().length > 0;
       return pdfState.sections.size > 0 && pdfState.types.size > 0 && pdfState.scopes.size > 0 && getPdfPool().length > 0;
     }
 
     function syncPdfFromApp() {
       pdfState.chapter = state.chapter;
       pdfState.page = state.page;
-      pdfState.sections = state.section === 'all' ? new Set(ALL_SECTIONS) : new Set([state.section]);
+      pdfState.sections = state.sections.size === 0 ? new Set(ALL_SECTIONS) : new Set(state.sections);
       pdfState.types = state.type === 'all' ? new Set(ALL_TYPES) : new Set([state.type]);
       pdfState.scopes = state.scope === 'all' ? new Set(['orig', 'variant']) : new Set([state.scope]);
+      pdfState.pageScope = state.scope === 'variant' ? 'variant' : 'orig';
+      autoAdjustPdfSectionsForLocation();
     }
 
     function syncPdfInputs() {
@@ -2428,6 +2779,7 @@
       document.querySelectorAll('.pdf-sec-cb').forEach(cb => cb.checked = pdfState.sections.has(cb.value));
       document.querySelectorAll('.pdf-type-cb').forEach(cb => cb.checked = pdfState.types.has(cb.value));
       document.querySelectorAll('.pdf-scope-cb').forEach(cb => cb.checked = pdfState.scopes.has(cb.value));
+      document.querySelectorAll('.pdf-page-scope-rb').forEach(rb => rb.checked = (rb.value === pdfState.pageScope));
       document.getElementById('pdfShowExpCheck').checked = pdfState.showExplanation;
       const totInp = document.getElementById('pdfTotalCountInput');
       if (totInp && document.activeElement !== totInp) totInp.value = pdfState.totalCount;
@@ -2451,9 +2803,18 @@
     function getPdfHeaderSummaryText() {
       if (pdfState.selectionMode === 'manual') return `個別選択 (${pdfState.problems.length}問)`;
       const parts = [];
+      const secNames = { 'A問題': 'A問題', 'B問題': 'B問題', 'C問題': 'C問題', 'test': 'テスト' };
+      if (isPdfPageMode()) {
+        parts.push(formatPageLabel(PAGE_MAP[pdfState.page]));
+        const availSecs = new Set();
+        PROBLEMS.forEach(p => { if (p.page === pdfState.page) availSecs.add(sectionBucket(p.section)); });
+        const secs = ALL_SECTIONS.filter(s => availSecs.has(s) && pdfState.sections.has(s)).map(s => secNames[s]);
+        if (secs.length > 0 && secs.length < availSecs.size) parts.push(secs.join('・'));
+        parts.push(pdfState.pageScope === 'orig' ? '本題' : '類題');
+        return parts.join(' ／ ');
+      }
       const loc = pdfState.page !== 'all' ? formatPageLabel(PAGE_MAP[pdfState.page]) : (pdfState.chapter === 'all' ? '全章' : pdfState.chapter);
       parts.push(loc);
-      const secNames = { 'A問題': 'A問題', 'B問題': 'B問題', 'C問題': 'C問題', 'test': 'テスト' };
       const secs = ALL_SECTIONS.filter(s => pdfState.sections.has(s)).map(s => secNames[s]);
       if (secs.length > 0 && secs.length < ALL_SECTIONS.length) parts.push(secs.join('・'));
       const types = ALL_TYPES.filter(t => pdfState.types.has(t));
@@ -2475,6 +2836,37 @@
       if (pdfState.selectionMode === 'manual') {
         const list = PROBLEMS.filter(p => pdfState.manualSelectedIds.has(p.id));
         pdfState.problems = preserve ? list : shuffleArr(list);
+      } else if (isPdfPageMode()) {
+        const origs = getPdfPageOriginals();
+        if (pdfState.pageScope === 'orig') {
+          pdfState.problems = origs.slice();
+        } else {
+          const variantsByKey = new Map();
+          PROBLEMS.forEach(p => {
+            if (p.page === pdfState.page && p.variant > 0) {
+              const key = getProblemSubKey(p);
+              if (!variantsByKey.has(key)) variantsByKey.set(key, []);
+              variantsByKey.get(key).push(p);
+            }
+          });
+          const prevByKey = new Map();
+          pdfState.problems.forEach(p => {
+            if (p && p.page === pdfState.page) prevByKey.set(getProblemSubKey(p), p);
+          });
+          pdfState.problems = origs.map(op => {
+            const key = getProblemSubKey(op);
+            const candidates = variantsByKey.get(key) || [];
+            const prev = prevByKey.get(key);
+            if (preserve && prev && prev.variant > 0 && candidates.some(v => v.id === prev.id)) {
+              return prev;
+            }
+            if (candidates.length === 0) return op;
+            const pool = (candidates.length > 1 && prev)
+              ? candidates.filter(v => v.id !== prev.id)
+              : candidates;
+            return pool[Math.floor(Math.random() * pool.length)];
+          });
+        }
       } else {
         const pool = getPdfPool();
         const target = Math.max(1, Math.min(100, pdfState.totalCount));
@@ -2530,6 +2922,7 @@
 
     function updatePdfUI() {
       const isMan = pdfState.selectionMode === 'manual';
+      const isPageMode = isPdfPageMode();
       document.getElementById('pdfModeAutoBtn').className = !isMan
         ? 'py-1.5 px-2 rounded-lg text-xs font-extrabold cursor-pointer bg-white dark:bg-slate-900 text-emerald-600 shadow-sm'
         : 'py-1.5 px-2 rounded-lg text-xs font-bold cursor-pointer text-slate-500';
@@ -2538,14 +2931,36 @@
         : 'py-1.5 px-2 rounded-lg text-xs font-bold cursor-pointer text-slate-500';
       document.getElementById('pdfAutoPanel').classList.toggle('hidden', isMan);
       document.getElementById('pdfManualPanel').classList.toggle('hidden', !isMan);
-      document.getElementById('pdfTotalSection').classList.toggle('hidden', isMan);
+      document.getElementById('pdfTotalSection').classList.toggle('hidden', isMan || isPageMode);
       const mn = document.getElementById('pdfManualCountNote');
       mn.classList.toggle('hidden', !isMan);
       mn.textContent = `☑️ 個別選択中：${pdfState.manualSelectedIds.size}問`;
+      const pn = document.getElementById('pdfPageModeCountNote');
+      if (pn) {
+        pn.classList.toggle('hidden', !isPageMode);
+        pn.textContent = `📄 ページ問題数で出題：${pdfState.problems.length}問（${pdfState.pageScope === 'orig' ? '本題' : '各本題に対応する類題を1問ずつ'}）`;
+      }
+
+      const typeGrp = document.getElementById('pdfTypeGroup');
+      if (typeGrp) {
+        typeGrp.classList.toggle('opacity-45', isPageMode);
+        typeGrp.classList.toggle('pointer-events-none', isPageMode);
+      }
+      document.querySelectorAll('.pdf-type-cb').forEach(cb => { cb.disabled = isPageMode; });
+      const typeNote = document.getElementById('pdfTypeDisabledNote');
+      if (typeNote) typeNote.classList.toggle('hidden', !isPageMode);
+
+      const scopeMulti = document.getElementById('pdfScopeMultiGroup');
+      const scopeSingle = document.getElementById('pdfScopeSingleGroup');
+      if (scopeMulti) scopeMulti.classList.toggle('hidden', isPageMode);
+      if (scopeSingle) scopeSingle.classList.toggle('hidden', !isPageMode);
+      document.querySelectorAll('.pdf-page-scope-rb').forEach(rb => { rb.checked = (rb.value === pdfState.pageScope); });
 
       document.getElementById('pdfSelectedSummary').textContent = isMan
         ? `選択 ${pdfState.manualSelectedIds.size}問`
-        : `出題 ${pdfState.problems.length}問（候補 ${getPdfPool().length}問）`;
+        : isPageMode
+          ? `出題 ${pdfState.problems.length}問（${pdfState.pageScope === 'orig' ? '本題' : '類題'}）`
+          : `出題 ${pdfState.problems.length}問（候補 ${getPdfPool().length}問）`;
 
       document.querySelectorAll('.pdf-total-btn').forEach(b => {
         const act = parseInt(b.dataset.pdfTotal, 10) === pdfState.totalCount;
@@ -2567,10 +2982,23 @@
       });
 
       const valid = hasValidPdfSelection() && pdfState.pagesMeta.length > 0;
-      ['btnPdfRegenerate', 'btnPdfDownload', 'btnPdfPrint'].forEach(id => {
+      ['btnPdfDownload', 'btnPdfPrint'].forEach(id => {
         const b = document.getElementById(id);
         if (b) b.disabled = !valid;
       });
+      const regenBtn = document.getElementById('btnPdfRegenerate');
+      if (regenBtn) {
+        if (isPageMode && pdfState.pageScope === 'orig') {
+          regenBtn.textContent = '📌 本題（ページ順で固定）';
+          regenBtn.disabled = true;
+        } else if (isPageMode && pdfState.pageScope === 'variant') {
+          regenBtn.textContent = '🔄 類題を選び直す';
+          regenBtn.disabled = !valid;
+        } else {
+          regenBtn.textContent = '🔄 問題をシャッフル';
+          regenBtn.disabled = !valid;
+        }
+      }
       const sumEl = document.getElementById('pdfPageCountSummary');
       if (!hasValidPdfSelection()) {
         sumEl.textContent = '※ 問題または条件を1つ以上選択してください';
@@ -3060,6 +3488,7 @@
         pdfState.chapter = 'all'; pdfState.page = 'all';
         pdfState.sections = new Set(ALL_SECTIONS);
         pdfState.types = new Set(ALL_TYPES); pdfState.scopes = new Set(['orig', 'variant']);
+        pdfState.pageScope = 'orig';
         syncPdfInputs();
         regeneratePdfProblems(false, true);
       });
@@ -3082,11 +3511,17 @@
         regeneratePdfProblems(false, true);
       }));
       document.querySelectorAll('.pdf-type-cb').forEach(cb => cb.addEventListener('change', () => {
+        if (isPdfPageMode()) return;
         if (cb.checked) pdfState.types.add(cb.value); else pdfState.types.delete(cb.value);
         regeneratePdfProblems(false, true);
       }));
       document.querySelectorAll('.pdf-scope-cb').forEach(cb => cb.addEventListener('change', () => {
         if (cb.checked) pdfState.scopes.add(cb.value); else pdfState.scopes.delete(cb.value);
+        regeneratePdfProblems(false, true);
+      }));
+      document.querySelectorAll('.pdf-page-scope-rb').forEach(rb => rb.addEventListener('change', () => {
+        if (!rb.checked) return;
+        pdfState.pageScope = rb.value === 'variant' ? 'variant' : 'orig';
         regeneratePdfProblems(false, true);
       }));
       document.getElementById('pdfManualPageFilter').addEventListener('change', renderManualList);
@@ -3194,7 +3629,7 @@
     // ====================================================
     function isAnyModalOpen() {
       const passOpen = !document.getElementById('passModal').classList.contains('pointer-events-none');
-      return passOpen || ['testModal', 'practiceModal', 'sessionResultModal', 'historyModal', 'pdfModal'].some(id => !document.getElementById(id).classList.contains('hidden'));
+      return passOpen || ['testModal', 'practiceModal', 'sessionResultModal', 'historyModal', 'pdfModal', 'geminiHelpModal'].some(id => !document.getElementById(id).classList.contains('hidden'));
     }
 
     window.addEventListener('keydown', e => {
@@ -3203,6 +3638,7 @@
         if (!document.getElementById('historyModal').classList.contains('hidden')) closeHistory();
         if (!document.getElementById('testModal').classList.contains('hidden')) closeTestModal();
         if (!document.getElementById('practiceModal').classList.contains('hidden')) closePracticeModal();
+        if (!document.getElementById('geminiHelpModal').classList.contains('hidden')) closeGeminiHelpModal();
         return;
       }
       const tag = e.target && e.target.tagName;
@@ -3223,6 +3659,7 @@
       syncPageOptions('filterChapter', 'filterPage');
       syncPageOptions('testChapterSelect', 'testPageSelect');
       syncPageOptions('practiceChapterSelect', 'practicePageSelect');
+      syncGeminiToneInputs();
       updateFilterUI();
       updateModeLocks();
       updateHistoryBtnCount();
